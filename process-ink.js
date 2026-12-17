@@ -1,6 +1,11 @@
 "use strict";
 // Orthographic drafting for the process studies. A mark is a 3D path with its own
 // line weight, hierarchy and drawing order. Only explanatory geometry is plotted.
+function timberTransform([x,y,z],values){
+  const t=Math.max(0,Math.min(1,y/2.4));
+  const a=t*values[1]*Math.PI/180,m=1+t*(values[2]/100-1);
+  return [m*(x*Math.cos(a)-(z+.8)*Math.sin(a)),y,m*(x*Math.sin(a)+(z+.8)*Math.cos(a))-.8];
+}
 const processDrawing=(()=>{
  const {sin,cos,PI,abs,min,max,hypot}=Math;
  const tau=2*PI,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
@@ -20,7 +25,8 @@ const processDrawing=(()=>{
    const side=[ca,0,-sa];
    const projection=([x,y,z])=>[x*ca-z*sa,(x*sa+z*ca)*sb-y*cb,(x*sa+z*ca)*cb+y*sb];
    const marks=[],leaders=[[],[],[],[]];
-   let visibleThrough=0;
+   let visibleThrough=0,grip;
+   const handle=p=>{grip=projection(p)};
    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
    function mark(group,path,style={}){
      if(!path.length||style.opacity===0)return;
@@ -110,7 +116,7 @@ const processDrawing=(()=>{
      const s=plate?target:mix(fit,target,state.opening||0);
      // With the notes tucked away, balance the wide buildings in the phone's portrait view.
      const settle=compact&&h>w&&(kind==="screen"||kind==="station")?
-       max(0,min(82,(h-sy*s)*.38))*(1-ease(k*4))*(1-opening):0;
+       max(0,min(22,(h-sy*s)*.15))*(1-ease(k*4))*(1-opening):0;
      const cx=w*.5+state.dx-(x0+x1)*s/2+frame*offset*opening,cy=h*.5+settle+state.dy-(y0+y1)*s/2;
      const ratio=canvas.width/w;
      ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -162,7 +168,8 @@ const processDrawing=(()=>{
          for(let j=1;j<ny;j++)for(let i=1;i<nx;i++){
            ctx.moveTo(i+r,j);ctx.arc(i,j,r,0,tau);
          }
-         const glow=ctx.createLinearGradient(0,0,nx*.48,ny);
+         const bias=(v[2]/56)*nx*.68,vertical=(v[3]-30)/100*ny;
+         const glow=ctx.createLinearGradient(-bias*.35,vertical,nx*.48+bias,ny+vertical);
          glow.addColorStop(0,"#151a1d");glow.addColorStop(.29,"#283137");
          glow.addColorStop(.5,accent);glow.addColorStop(.56,light);
          glow.addColorStop(.75,"#323132");glow.addColorStop(1,"#091013");
@@ -175,17 +182,17 @@ const processDrawing=(()=>{
        }
      }
      ctx.globalAlpha=1;ctx.setLineDash([]);
-     return {w,h,scale:s,visibleThrough,layers:leaders.map(points=>({x:cx,y:cy,points:points.length?points:[0,0]}))};
+     return {w,h,scale:s,grip:grip&&screen(grip),visibleThrough,layers:leaders.map(points=>({x:cx,y:cy,points:points.length?points:[0,0]}))};
    }
 
    if(kind==="screen"||kind==="station"){
-     drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,anchor,dot,projection,seq,sample,lerp,mix,clamp,ease,soft,hair,bold,axis});
+     drawBuilding({kind,accent,light,state,k,v,handle,sa,ca,sb,mark,line,face,anchor,dot,projection,seq,sample,lerp,mix,clamp,ease,soft,hair,bold,axis});
    }
 
    if(kind==="ridge"){
      // Points ordered along the full scale piping study. A tube bends in the
      // local normal plane, so a common angle turns differently along the path.
-     const at=t=>{const [x,z,y]=sample(studyShapes.ridge,t);return [x+4.2,y,2.8-z];};
+     const at=t=>{const [x,z,y]=sample(studyShapes.ridge,t);return [x+4.2,y*(1+(v[3]*.01-1)*sin(PI*clamp(t))),2.8-z];};
      const t=state.phase??1;
      const growth=state.playing?ease((t-.32)/.4):1;
      const show=1;
@@ -242,6 +249,7 @@ const processDrawing=(()=>{
        }
      }
      if(tops.length){
+       handle(tops[Math.floor(tops.length*.5)]);
        line(0,tops,{...bold,color:accent,halo:true,opacity:.8+.2*k,lift:2});
      }
      if(tops.length&&k>.03){
@@ -267,13 +275,17 @@ const processDrawing=(()=>{
        const scatter=group===1?[0,0,0]:[cos(i*2.4),sin(i*.81),sin(i*2.4)];
        return add(mul(add(direction,fan),f),mul(scatter,separation));
      }
+     // Map timber corners and cord anchors through a common height-dependent twist.
+     const warp=p=>timberTransform(p,v);
+     let upper=-Infinity;
      function member([p,u,v,w],i,panel){
        const high=(p[2]<-1.07&&p[0]<.32)||(p[0]<-.62&&p[1]>.55);
        const g=high?0:p[0]>.4?3:2;
-       const move=drift(g,p,i),c=add(p,move);
+       const move=drift(g,warp(p),i),c=add(warp(p),move);
+       if(!panel&&p[1]>upper){upper=p[1];handle(c)}
        const corners=[];
        for(const z of [-1,1])for(const y of [-1,1])for(const x of [-1,1])
-         corners.push(add(add(add(c,mul(u,x)),mul(v,y)),mul(w,z)));
+         corners.push(add(warp(add(add(add(p,mul(u,x)),mul(v,y)),mul(w,z))),move));
        const depth=corners.map(q=>projection(q)[2]);
        const near=depth.indexOf(max(...depth));
        for(const [j,l] of [[1,2],[1,4],[2,4]]){
@@ -281,9 +293,9 @@ const processDrawing=(()=>{
          face(g,indices.map(x=>corners[x]),{ink:panel?70:112,width:panel?.9:.65,fill:panel?231:j===2?241:251});
        }
        if(i%4===0&&k>.05){
-         line(-1,[p,c],{...axis,lift:-90,opacity:.58*k});
+         line(-1,[warp(p),c],{...axis,lift:-90,opacity:.58*k});
          dot(g,corners[near],1.55,{opacity:k,lift:.15});
-         dot(-1,p,1,{color:"#c1caca",opacity:.62*k,lift:-95});
+         dot(-1,warp(p),1,{color:"#c1caca",opacity:.62*k,lift:-95});
        }
      }
      wood.forEach((box,i)=>member(box,i,false));
@@ -291,9 +303,11 @@ const processDrawing=(()=>{
      cord.forEach(([p,q],i)=>{
        if((i*.6180339%1)>v[0]/100)return;
        const lift=drift(1,lerp(p,q,.5),i);
-       const left=add(p,lift),right=add(q,lift);
+       const left=add(warp(p),lift),right=add(warp(q),lift);
+       const sag=v[3]*.01*hypot(...add(right,mul(left,-1)));
+       const strand=sag?seq(13,t=>add(lerp(left,right,t),[0,-4*t*(1-t)*sag,0])):[left,right];
        const hot=i%5<2;
-       line(1,[left,right],{color:hot?accent:light,width:hot?.98:.64,opacity:hot?.92:.77,lift:.025});
+       line(1,strand,{color:hot?accent:light,width:hot?.98:.64,opacity:hot?.92:.77,lift:.025});
        if(i%7===0)for(const end of [left,right])dot(1,end,1.48,{lift:.15});
        if(i%27===0&&k>.1){dot(1,left,1.28,{opacity:k});dot(1,right,1.28,{opacity:k});}
      });
@@ -325,7 +339,7 @@ const processDrawing=(()=>{
        line(0,opening,{...bold,color:light,lift:.09});
      }
      const rays=seq(101,s=>{
-       const slope=Math.tan((s-.5)*1.17);
+       const slope=Math.tan((v[2]+(s-.5)*v[3])*PI/180);
        let distance=min(z+5,slope>0?(3-x)/slope:slope<0?(-3-x)/slope:100);
        for(const [Z,L,R,B,T] of frame){
          const X=x+slope*(z-Z);
@@ -347,6 +361,7 @@ const processDrawing=(()=>{
      const contour=[[-.07,1.45],[-.16,1.39],[-.22,1.18],[-.24,.91],[-.21,.83],[-.18,.92],[-.13,1.16],[-.14,.82],[-.1,.43],[-.12,.02],[-.03,.02],[.01,.48],[.01,.77],[.06,.44],[.12,.02],[.22,.02],[.15,.44],[.14,.84],[.12,1.2],[.17,1.08],[.22,.9],[.26,.9],[.2,1.28],[.16,1.39],[.05,1.45]];
      face(2,contour.map(p=>body(...p)),{fill:108,ink:80,width:.64,lift:18});
      face(2,seq(21,t=>body(.005+.096*cos(t*tau),1.565+.136*sin(t*tau))),{fill:106,ink:78,lift:18});
+     handle(pt);
      dot(2,pt,2.6,{ink:42,lift:20});
      anchor(2,body(-.12,.91));anchor(1,...rays);anchor(0,[-.9,2.55,2.64]);anchor(3,[3,base,5]);
    }

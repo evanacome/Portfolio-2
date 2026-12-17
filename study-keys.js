@@ -23,8 +23,10 @@ function studyKey(spec,part,values) {
     if(part<2){
       for(let j=0;j<3;j++){
         rect(1+38*j,1,34,38,part?hot:low,.8);
-        for(let y=0;y<5;y++)for(let x=0;x<4;x++)
-          dot(7.5+x*7+38*j,6+y*7,7*Math.sqrt(values[0]*.01/PI),y===j+1&&!part?hot:silver);
+        const count=Math.max(3,Math.round(values[1]*.4)),pitch=28/count;
+        for(let y=0;y<count;y++)for(let x=0;x<count;x++)
+          dot(4+pitch*(x+.5)+38*j,6+pitch*(y+.5),pitch*Math.sqrt(values[0]*.01/PI),
+            y===Math.floor(count*values[3]/90)&&!part?hot:silver);
       }
     } else {
       for(let i=0;i<2;i++){
@@ -37,14 +39,18 @@ function studyKey(spec,part,values) {
       if(part===3)path([[27,33],[86,33]],hot,1);
     }
   } else if(spec.kind==="station"){
-    const roof=t=>{const p=sample(studyShapes.roof,Math.acos(1-2*t)/PI);return [3+t*107,17-(p[7]-24)*1.03*values[0]/100]};
+    const rows=values[2];
+    const roof=t=>{
+      const p=sample(studyShapes.roof,Math.acos(1-2*t)/PI);
+      return [3+t*107,20-(limenLevel(p[7],t,values[0]/100,values[1]/100)-24)*.77];
+    };
     path([[1,32],[113,32]],low);
-    const rail=seq(33,(t,i)=>{
+    const rail=seq(rows+1,(t,i)=>{
       const [x,y]=roof(t);
       if(part===1)path([[x,y+10],[x-1,y],[x-4,y-4]],i%4?silver:hot,.9);
       if(!part)path([[x,y],[x,32]],low,.7);
-      if(part===2&&i<32){
-        const [u,v]=roof((i+1)/32);
+      if(part===2&&i<rows){
+        const [u,v]=roof((i+1)/rows);
         for(const n of [0,1])path([[x,y-6+12*n],[u,v+6-12*n]],n?hot:silver);
       }
       if(!part&&i%4===0)dot(x,y);
@@ -68,7 +74,7 @@ function studyKey(spec,part,values) {
     const series=seq(n,(f,i)=>{
       const t=f+values[1]*.01*sin(2*PI*f)/(2*PI);
       const [,z,h]=sample(studyShapes.ridge,t);
-      const x=4+104*t,y=37-h*2.67;
+      const x=4+104*t,y=37-h*2.4*(1+(values[3]*.01-1)*sin(t*PI));
       if(part===2){dot(x,20+z*1.7,1.05);return [x,20+z*1.7]}
       const turn=values[2]*.012*(.58+.42*cos(t*PI*4));
       const curve=seq(15,r=>[x+turn*13*r*r,37+(y-37)*r]);
@@ -80,7 +86,10 @@ function studyKey(spec,part,values) {
   } else if(spec.kind==="timber"){
     if(part===1){
       const n=8+Math.floor(values[0]/2);
-      seq(n,t=>path([[2+t*110,1],[57+55*cos(t*PI),39]],t>.47&&t<.64?hot:silver,.68,.84));
+      seq(n,t=>{
+        const a=57+(t-.5)*Math.min(110,values[2]),b=57+55*cos(t*PI+values[1]*PI/180);
+        path(seq(8,u=>[a+(b-a)*u,1+u*38+values[3]*u*(1-u)]),t>.47&&t<.64?hot:silver,.68,.84);
+      });
     }else{
       // Trace the centre axis of each real member in this frame.
       const lines=[];
@@ -89,7 +98,7 @@ function studyKey(spec,part,values) {
         if((high?0:p[0]>.4?3:2)!==part)continue;
         const a=axes.sort((u,v)=>Math.hypot(...v)-Math.hypot(...u))[0];
         lines.push([-1,1].map(d=>{
-          const [x,y,z]=p.map((v,i)=>v+a[i]*d);
+          const [x,y,z]=timberTransform(p.map((v,i)=>v+a[i]*d),values);
           return [x-.58*z,-y+.25*z+.16*x];
         }));
       }
@@ -102,7 +111,10 @@ function studyKey(spec,part,values) {
   } else {
     const eye=spec.kind==="room"?[values[0]*.28,39-values[1]*.135]:[2,22];
     for(let i=0;i<3;i++)rect(36+24*i,2+i*3,16,36-i*6,i===part?hot:silver);
-    for(const v of [2,11,20,29,38])path([eye,[112,v]],part===1||part===2?hot:low);
+    for(const s of [-.5,-.25,0,.25,.5]){
+      const y=20+(values[2]+s*values[3])*.31;
+      path([eye,[112,y]],part===1||part===2?hot:low);
+    }
     if(part===3)path([[1,39],[113,39]],hot,1.5);
     dot(...eye,2.5);
   }

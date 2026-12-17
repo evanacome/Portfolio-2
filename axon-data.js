@@ -15,7 +15,7 @@ const studyTitles={
   "designed-friction":["Framing","a view","One vanishing point"]
 };
 function roomView(room,subject,parts){
-  return {room,subject,parts,kind:"rooms",front:[-22,21],view:[-34,24],controls:[],
+  return {room,subject,parts,kind:"rooms",front:[-22,21],view:[-34,24],controls:[["View across",-75,75,0,"%"],["Eye height",-60,60,0,"%"],["Room depth",45,175,100,"%"],["Lens",55,155,100,"%"]],
     phases:["Opening the room","Separating the planes","Bringing in color"]};
 }
 const frictionViews={
@@ -39,7 +39,7 @@ const frictionViews={
   ]),
   sightlines:{
     subject:"Body and sightlines",front:[-9,19],view:[31,25],crop:[.88,.055],kind:"room",
-    controls:[["Position",0,100,22,"%"],["Eye level",95,185,157," cm"]],
+    controls:[["Position",0,100,22,"%"],["Eye level",95,185,157," cm"],["Direction",-38,38,0,"°"],["Field of view",15,95,67,"°"]],
     phases:["Gridding the room","Placing the body","Testing what comes into view"],
     parts:[
       ["Offset openings","An opening in one plane conceals part of the next. The room comes into view in stages."],
@@ -52,10 +52,10 @@ const frictionViews={
 const assemblies={
   "sana-nova":{
     subject:"Perforated screen",front:[44,19],view:[60,17],crop:[.88,.19],kind:"screen",
-    controls:[["Open area",10,60,29,"%"]],
+    controls:[["Open area",10,60,29,"%"],["Panel columns",6,18,11,""],["Sun angle",-56,56,0,"°"],["Altitude",8,70,30,"°"]],
     phases:["Façade study","Lifting the screen","Panel detail"],
     parts:[
-      ["Perforation","The centers stay fixed. Enlarge the holes to let more light through the screen and open the view out."],
+      ["Perforation","At a given spacing, larger holes admit more light. Move the sun to trace its path through the panel."],
       ["Panel joints","The pattern stops short of each panel edge, leaving a solid margin at the joint."],
       ["Screen profile","The screen steps up with the two wings and opens at the greenhouse, where glass turns the corner."],
       ["Garden level","A glazed bridge joins the two wings above the garden. Slender columns keep the path below open."]
@@ -63,7 +63,7 @@ const assemblies={
   },
   "wave-station":{
     subject:"Graph Mapper and diagrid",front:[-134,27],view:[-115,21],crop:[.9,-.22],kind:"station",
-    controls:[["Graph height",0,140,100,"%"]],
+    controls:[["Graph height",0,140,100,"%"],["Crest position",12,88,50,"%"],["Rows",12,52,32,""],["Bays",4,16,8,""]],
     phases:["Station axon","Mapping the section heights","Weaving the diamond grid"],
     parts:[
       ["Graph Mapper","Read the curve from end to end. Each point sets the rise at a corresponding section of the hall."],
@@ -83,7 +83,7 @@ const assemblies={
   },
   "the-rise":{
     subject:"Chimney Rock memorial",front:[-24,17],view:[-42,24],crop:[.85,0],kind:"ridge",
-    controls:[["Tubes",20,100,64,""],["Spacing",-80,80,0,"%"],["Bend",-100,100,0,"°"]],
+    controls:[["Tubes",20,100,64,""],["Spacing",-80,80,0,"%"],["Bend",-100,100,0,"°"],["Crest height",50,165,100,"%"]],
     phases:["Tracing the river edge","Dividing the curve","Bending the tubes"],
     parts:[
       ["Ridge line","A sequence of heights carries the mountain profile across the memorial."],
@@ -94,11 +94,11 @@ const assemblies={
   },
   paramorphic:{
     subject:"Timber and tension",front:[-22,20],view:[6,25],crop:[.84,.18],kind:"timber",
-    controls:[["String density",8,100,48,"%"]],
+    controls:[["String density",8,100,48,"%"],["Twist",-75,75,0,"°"],["Top width",55,145,100,"%"],["String sag",0,40,0,"%"]],
     phases:["Timber and string","Separating the frames","Tracing the connections"],
     parts:[
       ["Rotating members","Each timber turns a little farther than the last. Together they wrap the frame around the seat."],
-      ["Tensioned string","Straight strands connect points on different members. Shifting their endpoints makes the surface appear to curve."],
+      ["Tensioned string","Each strand joins two members. Turn the upper frame or let the strands sag to change the surface between them."],
       ["Seat and shade","The spacing opens above a place to sit. The same family of members rises to carry the shade."],
       ["Demonstration","A second frame turns toward the group, bringing the display and demonstration surface together."]
     ]

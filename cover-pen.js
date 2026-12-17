@@ -2,22 +2,36 @@
 // Each entry is a single stroke with its start and finish in milliseconds.
 (() => {
   const drawing = document.querySelector(".cover-drawing");
+  // SVG <use> clones do not reliably inherit Web Animations. Trace both sheets
+  // in the same animation pass so their strokes remain in register on scroll.
+  const inverseSection = document.querySelector("section#computations");
+  const targets = [drawing];
+  if (inverseSection) {
+    const clip = document.createElement("div");
+    const negative = drawing.cloneNode(false);
+    clip.className = "inverse-lines";
+    clip.append(negative);
+    inverseSection.prepend(clip);
+    targets.push(negative);
+  }
   const duration = 12000;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const strokes = [];
   const animations = [];
 
   function plot(layer, curves) {
-    const group = document.createElementNS(drawing.namespaceURI, "g");
-    group.setAttribute("class", layer);
-    for (const [d, start, end] of curves) {
-      const path = document.createElementNS(drawing.namespaceURI, "path");
-      path.setAttribute("d", d);
-      path.setAttribute("pathLength", "1");
-      group.append(path);
-      strokes.push({path, start, end});
+    for (const target of targets) {
+      const group = document.createElementNS(drawing.namespaceURI, "g");
+      group.setAttribute("class", layer);
+      for (const [d, start, end] of curves) {
+        const path = document.createElementNS(drawing.namespaceURI, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("pathLength", "1");
+        group.append(path);
+        strokes.push({path, start, end});
+      }
+      target.append(group);
     }
-    drawing.append(group);
   }
 
   function setMotion() {

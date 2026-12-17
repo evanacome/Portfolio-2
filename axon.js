@@ -6,7 +6,6 @@ const openAssembly=(()=>{
   dialog.innerHTML=`
     <header class="axon-head">
       <div><h2 id="axon-title"></h2><span id="axon-state"></span></div>
-      <section id="study-inputs" aria-label="Design variables"></section>
       <nav aria-label="Project references">
         <button id="axon-sheet">Original drawing</button>
         <a id="axon-book">Portfolio</a>
@@ -25,6 +24,7 @@ const openAssembly=(()=>{
       <div id="axon-status" role="status"></div>
     </div>
     <div class="axon-notes" aria-label="Assembly parts"></div>
+    <section id="design-bench" aria-label="Design variables"></section>
     <div class="axon-foot">
       <div class="axon-motion">
         <button id="axon-replay">Replay</button>
@@ -46,36 +46,39 @@ const openAssembly=(()=>{
   drawing.setAttribute("aria-hidden","true");
   drawing.hidden=true;
   canvas.after(drawing);
-  const variables=q("#study-inputs"),replay=q("#axon-replay");
+  const variables=q("#design-bench"),replay=q("#axon-replay");
   let values=[];
   function updateKeys(){
     Array.from(notes.children).forEach((note,j)=>note.firstElementChild.replaceWith(studyKey(spec,j,values)));
   }
-  function setVariables(){
+  let bench,facade;
+  function setVariables(saved){
+    bench?.stop();bench=null;
     variables.replaceChildren();
-    const fields=spec.controls||[];
-    values=fields.map(c=>c[3]);
-    fields.forEach(([title,lo,hi,value,units],i)=>{
-      const label=document.createElement("label"),input=document.createElement("input"),readout=document.createElement("output");
-      const text=document.createElement("span");
-      text.textContent=title;
-      input.type="range";input.min=lo;input.max=hi;input.value=value;
-      input.setAttribute("aria-label",title);
-      const sync=()=>{
-        values[i]=Number(input.value);
-        readout.textContent=input.value+units;
-        input.setAttribute("aria-valuetext",readout.textContent);
-      };
-      input.oninput=()=>{
-        if(!model)return;
-        finishMotion();sync();
-        updateKeys();
-        focus=-1;markFocus();update();
-      };
-      label.append(text,input,readout);variables.append(label);sync();
+    dialog.classList.toggle("has-variables",!!spec.kind);
+    values=(spec.controls||[]).map((c,i)=>saved?.[i]??c[3]);
+    if(!spec.tower)bench=experiment.mount(variables,spec,values,()=>{
+      if(!model)return;
+      if(motion?.kind==="open")finishMotion();
+      if(!notes.hidden)updateKeys();
+      update();
     });
-    dialog.classList.toggle("has-variables",fields.length>0);
-    dialog.classList.toggle("triple",fields.length===3);
+  }
+  function setupFacade(mesh,restore){
+    bench=facade=facadeLab(dialog,variables,mesh,restore?.facade,{
+      redraw:update,
+      edit(base){
+        motion=null;typing=0;focus=-1;model=base;state=fresh();
+        notes.hidden=invite.hidden=true;
+        svg.replaceChildren();
+        q("#axon-state").textContent="Drag a point, then wrap the façade";
+        draw();
+      },
+      wrap(shell,run){model=shell;if(run)play()},
+      compare(shell){finishMotion();model=shell;draw()}
+    });
+    if(!restore||restore.facade?.editing){facade.edit();return true}
+    facade.wrap(false);return false;
   }
   const narrow=matchMedia("(max-width:900px), (max-height:530px)");
   const reduced=matchMedia("(prefers-reduced-motion:reduce)");
@@ -84,7 +87,7 @@ const openAssembly=(()=>{
   const points=new Map();
   let engine,model,spec,work,request=0,focus=-1,pose,serial=0,typing=0,motion,arrival;
   let state;
-  const fresh=()=>({yaw:spec.view[0],pitch:spec.view[1],amount:0,zoom:1,dx:0,dy:0});
+  const fresh=()=>({yaw:facade?.angle??spec.view[0],pitch:spec.view[1],amount:0,zoom:1,dx:0,dy:0});
   const stamp=()=>performance.now();
   const noteSide=i=>spec.tower?i>1:i%2===1;
   function label() {
@@ -104,6 +107,10 @@ const openAssembly=(()=>{
       const data=spec.phases;
       const phase=motion?.kind==="intro"?state.phase:null;
       q("#axon-state").textContent=phase!=null?data[phase<.24?0:phase<.59?1:2]:amount>.99?spec.subject:amount>.01?"Process study":studyTitles[work.slug].slice(0,2).join(" ");
+    }
+    if(wrapped&&spec.kind&&!q(".model-grip").hidden){
+      const tip={room:"Drag the eye point",rooms:"Drag the eye point",screen:"Drag the sun point",station:"Drag the roof point",ridge:"Drag the ridge point",timber:"Drag the frame point"};
+      q("#axon-state").textContent=tip[spec.kind];
     }
     if(spec.kind==="room"){
       const n=pose.visibleThrough;
@@ -145,7 +152,7 @@ const openAssembly=(()=>{
     if(done)typing=0;
   }
   function reveal(animate){
-    notes.hidden=false;
+    updateKeys();notes.hidden=false;
     typing=stamp();
     typeNotes(animate&&!reduced.matches?typing:Infinity);
     if(typing)queue();
@@ -260,9 +267,13 @@ const openAssembly=(()=>{
       pose=processDrawing.draw(drawing,spec,{...state,values,playing:motion?.kind==="intro"},w,viewport,narrow.matches,focus);
       const edge=Math.max(0,(w-Math.min(w*.94,h*700/1340))*.5);
       drawing.style.clipPath=state.opening?"inset(0 "+(edge*state.opening)+"px)":"";
-      guides();label();return;
+      bench.locate(pose.grip,!!motion||focus>=0);guides();label();return;
     }
     pose=axonInk.project(model,spec,state,w,h,narrow.matches);
+    if(facade?.editing){
+      velareWrap.draw(paper,facade.base[0],pose,0);
+      facade.locate();return;
+    }
     const opening=state.opening||0;
     const edge=Math.max(0,(w-Math.min(w*.94,h*700/1340))*.5);
     canvas.style.clipPath=opening?"inset(0 "+(edge*opening)+"px)":"";
@@ -273,7 +284,7 @@ const openAssembly=(()=>{
       pose.scale*=ratio;
       for(const l of pose.layers){l.y*=ratio;l.x=w*.5+(l.x-w*.5)*ratio;}
     }
-    if(motion?.kind==="wrap" && motion.elapsed<3680)velareWrap.draw(paper,model[0],pose,motion.elapsed);
+    if(motion?.kind==="wrap" && motion.elapsed<3680)velareWrap.draw(paper,facade.base[0],pose,motion.elapsed,facade.angle);
     else paper.hidden=true;
     if(motion?.kind!=="wrap"||motion.elapsed>=2930)engine.draw(model,pose,focus);
     guides();label();
@@ -328,6 +339,7 @@ const openAssembly=(()=>{
   }
   function play(fromCard=false){
     if(!model)return;
+    if(facade&&q(".compare-design").getAttribute("aria-pressed")==="true")q(".compare-design").click();
     focus=-1;markFocus();typing=0;notes.hidden=true;
     state=fresh();
     if(spec.tower){
@@ -390,7 +402,7 @@ const openAssembly=(()=>{
   };
   q("#axon-reset").onclick=()=>{
     if(!model)return;
-    finishMotion();focus=-1;state={...fresh(),amount:state.amount};markFocus();setVariables();updateKeys();
+    finishMotion();focus=-1;state={...fresh(),amount:state.amount};markFocus();updateKeys();
     if(state.amount>.05)reveal(false);draw();
   };
   for(const [id,amount] of [["in",1.25],["out",.8]])q("#axon-"+id).onclick=()=>{
@@ -445,7 +457,7 @@ const openAssembly=(()=>{
   };
   q(".close").onclick=()=>dialog.close();
   q("#axon-sheet").onclick=()=>{
-    finishMotion();draw();
+    bench?.stopSweep?.();finishMotion();draw();
     if(work.book){
       journey.go(spec.room?"studies.html?room="+spec.room+"#designed-friction":work.book);
       return;
@@ -454,6 +466,7 @@ const openAssembly=(()=>{
     openPlates(collection.map(work=>({work,sheet:studies[work.slug].computation})),collection.indexOf(work));
   };
   dialog.onclose=()=>{
+    bench?.stop();bench=facade=null;
     serial++;cancelAnimationFrame(request);request=0;motion=null;model=null;
     points.clear();typing=0;paper.hidden=true;invite.hidden=true;velareWrap.release();arrival?.remove();arrival=null;
     engine?.clear();canvas.width=canvas.height=1;drawing.width=drawing.height=1;
@@ -500,10 +513,10 @@ const openAssembly=(()=>{
     canvas.style.opacity=spec.kind?"0":"1";
     canvas.setAttribute("aria-label",work.title+". Click, tap or press Enter to explode. Drag to orbit. Use arrow keys to orbit, Shift and arrow keys to pan, plus or minus to zoom.");
     if(!rooms.hidden)roomChoice(restore?.room||"lobby");
-    setVariables();
+    setVariables(restore?.values);
     q("#axon-status").textContent="";
     createNotes();
-    dialog.showModal();
+    dialog.showModal();dialog.scrollTop=0;
     const loading=setTimeout(()=>{if(ticket===serial)q("#axon-state").textContent="Loading geometry";},750);
     try{
       const [mesh]=await Promise.all([spec.kind?studyShapes:axonInk.load(work.slug),restore?null:arriving(button)]);
@@ -511,11 +524,9 @@ const openAssembly=(()=>{
       arrival?.remove();arrival=null;
       if(!spec.kind)engine??=axonInk.renderer(canvas);
       model=mesh;
+      if(spec.tower&&setupFacade(mesh,restore))return;
       if(!restore){play(true);return}
       state={...fresh(),...restore.camera};
-      Array.from(variables.querySelectorAll("input")).forEach((input,i)=>{
-        input.value=restore.values[i];input.oninput();
-      });
       focus=restore.focus;markFocus();
       if(state.amount>.05)reveal(false);
       draw();
@@ -530,7 +541,7 @@ const openAssembly=(()=>{
     if(!dialog.open||!model)return null;
     const {yaw,pitch,amount,dx,dy,zoom}=state;
     const room=Object.keys(frictionViews).find(key=>frictionViews[key]===spec);
-    return {slug:work.slug,room,values:[...values],focus,camera:{yaw,pitch,amount,dx,dy,zoom}};
+    return {slug:work.slug,room,facade:facade?.snapshot(),values:[...values],focus,camera:{yaw,pitch,amount,dx,dy,zoom}};
   };
   return open;
 })();

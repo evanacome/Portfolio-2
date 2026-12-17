@@ -6,7 +6,9 @@ const photos = [...strip.querySelectorAll(".view")];
 const labels = [...document.querySelectorAll("#view-names button")];
 const pair = document.getElementById("paired");
 const reset = document.getElementById("all-views");
+const coverMotion = createCoverMotion({feature, strip, photos, labels, pair});
 let current, activeView = -1;
+let coverRequest = 0;
 
 function setView(n) {
   const study = studies[current.slug], sheet = study.cover[n]?.[1];
@@ -25,7 +27,7 @@ function setView(n) {
     const action = selected ? "Return to all views" : "Show " + drawing.title;
     photos[i].disabled = !!sheet && !selected;
     photos[i].setAttribute("aria-label", label + ". " + action);
-    labels[i].textContent = label;
+    labels[i].firstChild.nodeValue = label;
     labels[i].setAttribute("aria-label", label + ". " + action);
     labels[i].setAttribute("aria-pressed", String(selected));
   });
@@ -35,13 +37,39 @@ function setView(n) {
   field("portfolio").href = projectLink(current) + (sheet ? "&page=" + sheet.page : "");
 }
 
+// Settle any earlier gesture before handling a new one. A slow decode must
+// never replace a more recent choice or the view restored by Back.
+async function chooseView(i) {
+  coverMotion.finish();
+  const request = ++coverRequest;
+  selected = featured.indexOf(current);
+  const n = i===activeView ? -1 : i;
+  if (n>=0) {
+    const sheet = new Image();
+    sheet.src = studies[current.slug].cover[n][1].src;
+    const pending = [sheet.decode()];
+    if (activeView>=0) {
+      // Retrace the old sheet while the next one decodes.
+      pending.push(new Promise(resolve => coverMotion.section(activeView,-1,()=>setView(-1),resolve)));
+    }
+    await Promise.allSettled(pending);
+    if (coverRequest!==request) return;
+  }
+  coverMotion.section(activeView,n,()=>setView(n));
+}
 photos.forEach((button, i) => {
-  labels[i].onclick = button.onclick = () => setView(activeView === i ? -1 : i);
+  labels[i].onclick = button.onclick = () => chooseView(i);
+  button.onpointerenter = () => labels[i].classList.add("aim");
+  button.onpointerleave = () => labels[i].classList.remove("aim");
 });
-pair.onclick = () => openPlates(studies[current.slug].cover.map(([, sheet]) => ({work: current, sheet})), activeView);
+pair.onclick = () => {
+  coverMotion.finish();
+  if (activeView<0) return;
+  openPlates(studies[current.slug].cover.map(([, sheet]) => ({work: current, sheet})), activeView);
+};
 reset.onclick = () => {
   const prior = activeView;
-  setView(-1);
+  chooseView(-1);
   photos[prior]?.focus({preventScroll:true});
 };
 
@@ -67,30 +95,36 @@ function spreadImage(project, view) {
   return typeof view === "number" ? asset(project, view - 1) : "assets/" + project.slug + "-" + view + ".webp";
 }
 
-function preload(project) {
-  return arrangement(project).map(([view]) => {
-    const img = new Image();
-    img.src = spreadImage(project, view);
+function spreadPhotos(project, initial) {
+  return arrangement(project).map(([view, focus, alt], i) => {
+    const img = initial ? photos[i].firstElementChild : new Image();
+    const path = spreadImage(project, view);
+    if (path !== img.getAttribute("src")) img.src = path;
+    img.alt = alt ?? project.views[view - 1];
+    img.classList.toggle("side",i!==1);
+    img.style.objectPosition = focus + "% center";
     return img;
   });
 }
 
 async function selectProject(n, initial = false) {
+  if (current) coverMotion.finish();
+  const request = ++coverRequest;
+  const forward = n>selected;
   selected = (n + featured.length) % featured.length;
   const project = featured[selected];
-  if (!initial) {
-    const pending = preload(project);
-    await Promise.allSettled(pending.map(img => img.decode()));
-    if (featured[selected] !== project) return;
-  }
+  const images = spreadPhotos(project, initial);
+  if (initial) return showProject(project, images);
+  if (project===current) return;
+  await Promise.allSettled(images.map(img => img.decode()));
+  if (request!==coverRequest) return;
+  coverMotion.project(current, project, images, activeView, forward, ()=>showProject(project, images));
+}
+
+function showProject(project, images) {
   current = project;
-  const views = arrangement(project);
-  views.forEach(([view, focus, alt], i) => {
-    const img = photos[i].firstElementChild;
-    const path = spreadImage(project, view);
-    if (path !== img.getAttribute("src")) img.src = path;
-    img.alt = alt ?? project.views[view - 1];
-    img.style.objectPosition = focus + "% center";
+  photos.forEach((button,i) => {
+    if (button.firstElementChild!==images[i]) button.replaceChildren(images[i]);
   });
   setView(-1);
   field("type").textContent = project.type;
@@ -162,6 +196,7 @@ function showMode(next) {
 modeButtons.forEach(button => button.onclick = () => showMode(button.dataset.mode));
 
 selectProject(selected, true);
+coverMotion.arrive();
 const requestedView = new URLSearchParams(location.search).get("view");
 if (requestedView === "drawings") showMode(requestedView);
 feature.querySelector(".previous").onclick = () => selectProject(selected - 1);
@@ -180,6 +215,7 @@ let startTouch;
 strip.addEventListener("touchstart", e => {
   startTouch = e.touches.length === 1 ? e.touches[0] : null;
 }, { passive: true });
+strip.addEventListener("touchcancel", () => { startTouch = null; }, { passive:true });
 strip.addEventListener("touchend", e => {
   if (!startTouch) return;
   const dx = e.changedTouches[0].clientX - startTouch.clientX;
@@ -192,7 +228,7 @@ strip.addEventListener("touchend", e => {
 }, { passive: false });
 
 
-journey.remember("home",()=>({selected,activeView,mode,layout:gallery.dataset.layout,left:gallery.scrollLeft,
+journey.remember("home",()=>({selected:featured.indexOf(current),activeView,mode,layout:gallery.dataset.layout,left:gallery.scrollLeft,
     paired:reader.open&&sequence.length===3,sheet:reader.open&&!document.querySelector("#axon[open]")?position:null}),
   data=>{
     selectProject(data.selected,true);setView(data.activeView);showMode(data.mode);

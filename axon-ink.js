@@ -57,10 +57,11 @@ const axonInk = (() => {
       gl.attachShader(program,shader);
       gl.deleteShader(shader);
     }
-    compile(gl.VERTEX_SHADER,'precision highp float; layout(location=0) in vec3 point; uniform mat3 view; uniform vec3 shift,scale; out vec3 eye,local; void main(){ local=point; eye=view*point; gl_Position=vec4(eye*scale+shift,1.0); }');
+    compile(gl.VERTEX_SHADER,'precision highp float; layout(location=0) in vec3 point; layout(location=1) in float displacement; out float effect; uniform mat3 view; uniform vec3 shift,scale; out vec3 eye,local; void main(){ effect=displacement; local=point; eye=view*point; gl_Position=vec4(eye*scale+shift,1.0); }');
     compile(gl.FRAGMENT_SHADER,`
       precision highp float;
       in vec3 eye,local;
+      in float effect;
       uniform float line,fade;
       uniform vec3 accent;
       out vec4 ink;
@@ -68,7 +69,7 @@ const axonInk = (() => {
         vec3 bg=vec3(11.,12.,13.)/255.;
         vec3 tone;
         if(line>0.){
-          float sill=1.-smoothstep(.02,.13,abs(local.y+.29));
+          float sill=effect<0.?1.-smoothstep(.02,.13,abs(local.y+.29)):effect;
           tone=line<.5?mix(vec3(.86,.88,.85),accent,sill):vec3(.78,.83,.85);
         }else{
           vec3 n=normalize(cross(dFdx(eye),dFdy(eye)));
@@ -92,13 +93,13 @@ const axonInk = (() => {
     const vertex=gl.ARRAY_BUFFER,element=gl.ELEMENT_ARRAY_BUFFER;
     let parts=[],last;
     const clear=()=>{
-      for(const part of parts)for(const b of [part.v,part.f,part.e])gl.deleteBuffer(b);
+      for(const part of parts)for(const b of [part.v,part.f,part.e,part.delta])if(b)gl.deleteBuffer(b);
       parts=[];last=null;
     };
     function draw(model,pose,focus){
       if(last!==model){
         clear();last=model;
-        parts=model.map(m=>({v:buffer(vertex,m.vertices),f:buffer(element,m.faces),e:buffer(element,m.edges),
+        parts=model.map(m=>({v:buffer(vertex,m.vertices),delta:m.displacement&&buffer(vertex,m.displacement),f:buffer(element,m.faces),e:buffer(element,m.edges),
           type:m.faces.BYTES_PER_ELEMENT===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT}));
       }
       gl.viewport(0,0,canvas.width,canvas.height);
@@ -117,6 +118,13 @@ const axonInk = (() => {
           gl.uniform1f(u.line,pass?(i===0?.44:.58):0);
           gl.uniform1f(u.fade,focus<0||focus===i?0:.885);
           gl.bindBuffer(vertex,part.v);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+          if(part.delta){
+            gl.enableVertexAttribArray(1);
+            gl.bindBuffer(vertex,part.delta);
+            gl.vertexAttribPointer(1,1,gl.FLOAT,false,0,0);
+          }else{
+            gl.disableVertexAttribArray(1);gl.vertexAttrib1f(1,-1);
+          }
           gl.bindBuffer(element,pass?part.e:part.f);
           gl.drawElements(pass?gl.LINES:gl.TRIANGLES,pass?model[i].edges.length:model[i].faces.length,part.type,0);
         });
@@ -161,12 +169,12 @@ const axonInk = (() => {
       });
       model.forEach(({edges},i)=>{
         if(pose.shellOnly&&i!==0)return;
-        const v=pose.layers[i].projected;
+        const v=pose.layers[i].projected,delta=model[i].displacement;
         for(let j=0;j<edges.length;j+=2){
           const a=edges[j]*3,d=edges[j+1]*3,dx=v[d]-v[a],dy=v[d+1]-v[a+1],dz=v[d+2]-v[a+2],n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))));
           for(let k=0;k<=n;k++){
             const x=Math.round(v[a]+dx*k/n),y=Math.round(v[a+1]+dy*k/n),p=y*W+x;
-            if(x>=0&&x<W&&y>=0&&y<H&&v[a+2]+dz*k/n+.65>=depth[p])put(p,focus>=0&&focus!==i?43:i===0?217:192,i===0&&focus<=0&&Math.abs(model[i].vertices[a+1]+.29)<.082);
+            if(x>=0&&x<W&&y>=0&&y<H&&v[a+2]+dz*k/n+.65>=depth[p])put(p,focus>=0&&focus!==i?43:i===0?217:192,i===0&&focus<=0&&(delta?delta[a/3]>.25:Math.abs(model[i].vertices[a+1]+.29)<.082));
           }
         }
       });
@@ -181,12 +189,14 @@ const axonInk = (() => {
     let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
     const layers=model.map(({samples:p},i)=>{
       const t=(1.5-i)*amount*spec.step;
-      let X=0,Y=t,Z=0;
+      // A point can face any azimuth. Separate the tower layers in the
+      // viewing plane so a side-on point never hides one part behind another.
+      let x=0,y=-t*cb,z=t*sb;
       if(spec.tower){
-        X=compact?(i%2?-.47:.47)*amount:t;
-        Y=compact?(i<2?.64:-.64)*amount:.13*t;
+        x=compact?(i%2?.42:-.42)*amount:-.86*t;
+        y=compact?(i<2?-.625:.625)*amount:-.11*t;
+        z=0;
       }
-      const x=X*ca-Z*sa,y=-(-X*sa*sb+Y*cb-Z*ca*sb),z=X*sa*cb+Y*sb+Z*ca*cb;
       const points=[];
       for(let j=0;j<p.length;j+=3){
         const u=ca*p[j]-sa*p[j+2],v=sa*sb*p[j]-cb*p[j+1]+ca*sb*p[j+2];

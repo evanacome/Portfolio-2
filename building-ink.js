@@ -1,6 +1,13 @@
 "use strict";
 // Additional architectural outlines for the two façade studies, in model coordinates.
-function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,anchor,dot,projection,seq,sample,lerp,mix,clamp,ease,soft,hair,bold,axis}){
+function limenLevel(y,s,height,crest){
+  function peak(c){
+    const t=s<c?s/c:(1-s)/(1-c);
+    return t*t*(3-2*t);
+  }
+  return 24+height*(y-24+13*(peak(crest)-peak(.5)));
+}
+function drawBuilding({kind,accent,light,state,k,v,handle,sa,ca,sb,mark,line,face,anchor,dot,projection,seq,sample,lerp,mix,clamp,ease,soft,hair,bold,axis}){
  const {abs,hypot,sin,cos,PI,min,max}=Math;
  const level=(ring,h)=>ring.map(([x,z])=>[x,h,z]);
  const loop=p=>p.concat([p[0]]);
@@ -124,7 +131,7 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
        for(let j=0;j<n;j++){
          const l=mix(u0,u1,j/n),r=mix(u0,u1,(j+1)/n),a=pos(l,y1),b=pos(r,y1);
          const d=(front?480:-102)+mid(a,b);
-         face(2,[a,b,pos(r,y0),pos(l,y0)],{fill:239,holes:{nx:4,ny},ink:134,width:.66,depth:d});
+         face(2,[a,b,pos(r,y0),pos(l,y0)],{fill:239,holes:{nx:Math.max(3,Math.round(v[1]*4/11)),ny:Math.max(2,Math.round(ny*v[1]/11))},ink:134,width:.66,depth:d});
          for(let y=8.52;y<y1;y+=4.26)if(y>y0+.7)line(2,[pos(l,y),pos(r,y)],{...grey,depth:d+.05});
        }
      };
@@ -143,6 +150,25 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
    screen([-21.16,7.32],[-21.44,21.47],7.2,26.46,sa<0);
      // Lift one bay further into a legible detail at a different scale.
      const detail=ease((k-.17)/.83);
+     const nx=v[1],ny=Math.round(nx*1.82);
+     // The same unit light vector drives both the screen and its receiving plane.
+     const phi=(53+v[2])*PI/180,alt=v[3]*PI/180;
+     const sun=[sin(phi)*cos(alt),sin(alt),cos(phi)*cos(alt)];
+     const cast=(p,d)=>p.map((x,i)=>x-sun[i]*d);
+     if(k<.76){
+       const opacity=1-ease(k/.76);
+       const point=[20.9,22+split,-33];
+       const origin=cast(point,-20);
+       handle(origin);
+       for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+         const through=[point[0],point[1]+i*3,point[2]+j*3];
+         const start=cast(through,-20),end=cast(through,8);
+         line(2,[start,through],{width:.8,color:accent,depth:530,opacity:opacity*.78,anchor:false});
+         line(2,[through,end],{width:.6,dash:[2,2],color:light,depth:531,opacity:opacity*.5,anchor:false});
+         dot(2,through,1.25,{color:light,depth:532,opacity,anchor:false});
+       }
+       dot(2,origin,3.2,{color:light,opacity,depth:533,anchor:false});
+     }
      if(detail>0){
        const angle=53*PI/180;
        const panel=(u,y,fold)=>lerp([20+u*.10,y,-37+u*.21],
@@ -151,21 +177,22 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
        for(let j=0;j<3;j++){
          const start=left+16*j+.5,depth=[-.7,1.6,-1][j];
          const points=[panel(start,top,depth),panel(start+14.8,top,depth-.9),panel(start+14.8,btm,depth-.9),panel(start,btm,depth)];
-         face(j===2?1:0,points,{holes:{nx:11,ny:20},fill:242,ink:76,width:1,opacity:detail,depth:620});
+         face(j===2?1:0,points,{holes:{nx,ny},fill:242,ink:76,width:1,opacity:detail,depth:620});
          // Transfer the aperture centres to an offset plane to show alignment.
          const at=(u,v)=>lerp(lerp(points[0],points[1],u),lerp(points[3],points[2],u),v);
-         const back=(u,v)=>{const [x,y,z]=at(u,v);return [x-10*detail,y-10*detail,z-14*detail]};
+         const back=(u,v)=>cast(at(u,v),20*detail);
+         if(j===1&&k>=.76)handle(back(.5,.5));
          const near=projection(back(0,0))[2]>projection(points[0])[2];
-         for(let row=0;row<=20;row+=2){
-           line(0,[back(0,row/20),back(1,row/20)],{...hair,depth:615,opacity:detail*.45,anchor:false});
+         for(let row=0;row<=ny;row+=2){
+           line(0,[back(0,row/ny),back(1,row/ny)],{...hair,depth:615,opacity:detail*.45,anchor:false});
          }
-         for(let col=0;col<=11;col++){
-           const u=col/11;
+         for(let col=0;col<=nx;col++){
+           const u=col/nx;
            line(0,[back(u,0),back(u,1)],{...hair,depth:615,opacity:detail*.51,anchor:false});
-           if(!col||col===11)continue;
-           for(let row=2;row<20;row+=2){
-             const v=row/20,p=at(u,v),q=back(u,v);
-             const lit=Math.abs(v+u*.14-.59)<.16;
+           if(!col||col===nx)continue;
+           for(let row=2;row<ny;row+=2){
+             const v=row/ny,p=at(u,v),q=back(u,v);
+             const lit=Math.abs(v+u*.14-(.23+sun[1]*.72))<.16;
              if(lit||col%4===0)line(0,[p,q],{color:lit?accent:"#dbe0e2",width:lit?.74:.49,depth:near?623:616,opacity:detail*(lit?.6:.23),anchor:false});
              dot(0,q,lit?1.38:.85,{width:0,depth:617,color:lit?light:"#c6d1d5",opacity:detail,anchor:false});
            }
@@ -187,16 +214,18 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
    const cross=state.playing?ease((t-.41)/.28):k;
    const weave=state.playing?ease((t-.55)/.38):1;
    const height=v[0]*.01*(state.playing?mix(1,.25+weave*.75,plot):1);
-   const raise=y=>24+(y-24)*height;
+   // A Hermite peak moves along the station. A neutral mapper exactly retains the original sections.
+   const crest=v[1]/100;
+   const raise=(y,s)=>limenLevel(y,s,height,crest);
    function at(s,u,lift=0){
      // Samples are cosine spaced to retain both rounded ends of the station.
      const row=sample(roof,Math.acos(1-2*clamp(s))/PI),level=u*8,i=min(7,Math.floor(level));
      const y=mix(row[i+3],row[i+4],level-i);
-     return [mix(row[1],row[2],u),raise(y)+lift,row[0]+17];
+     return [mix(row[1],row[2],u),raise(y,s)+lift,row[0]+17];
    }
-   const rows=32,bays=8;
+   const rows=v[2],bays=v[3];
    const across=(s,lift=0)=>seq(9,u=>at(s,u,lift));
-   const edge=(u,lift=0)=>roof.map(row=>[row[1+u],raise(row[3+u*8])+lift,row[0]+17]);
+   const edge=(u,lift=0)=>roof.map((row,i)=>[row[1+u],raise(row[3+u*8],(1-cos(PI*i/(roof.length-1)))*.5)+lift,row[0]+17]);
    const rim=[...edge(0),...edge(1).reverse()];
    const lip=hem.map(([x,y,z],i)=>[x,min(rim[i][1]-.32,y+(height-1)*.35*(y-17)),z+17]);
    // A section cut through the rail corridor leaves the crossing and platforms legible.
@@ -305,6 +334,7 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
    line(3,loop(rim),{ink:100,width:.91,depth:310});
    anchor(3,[-70,0,-6],[66,0,-6]);
    const lattice=53*k,sections=99*k;
+   handle(at(crest,.5,lattice));
    const border=edge(0,lattice).concat(across(1,lattice),edge(1,lattice).reverse(),across(0,lattice).reverse());
    const lower=border.map(([x,y,z])=>[x,y-1.25,z]);
    face(2,lower,{fill:236,ink:141,width:.61,depth:321});
@@ -318,7 +348,7 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
        for(let i=j%2;i<rows;i+=2){
          const p=at(i/rows,j/bays,lattice),q=at((i+1)/rows,end/bays,lattice);
          const f=state.playing?max(original,clamp((weave*1.37-i/rows-(dir<0?.13:0))*5)):1;
-         const hot=dir===1&&i>8&&i<24;
+         const hot=dir===1&&Math.abs(i/rows-crest)<.25;
          line(2,[p,lerp(p,q,f)],{ink:dir===1?86:110,color:hot?light:null,width:dir===1?1.18:.91,depth:325,opacity:.11+.89*f});
          if(dir===1&&i%3===0)dot(2,p,1.6,{depth:327,opacity:f,color:hot?accent:"#fff8e5"});
          if(f>.1){
@@ -331,16 +361,16 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
      }
    }
    if(k>0){
-     for(let i=0;i<=16;i++){
-       const s=i/16;
+     for(let i=0;i<=rows;i+=2){
+       const s=i/rows;
        line(1,across(s,sections),{ink:78,width:.92,opacity:cross,depth:380});
-       if(i<16)line(1,across(s+1/32,sections),{...hair,opacity:cross,depth:380});
+       if(i<rows)line(1,across(s+1/rows,sections),{...hair,opacity:cross,depth:380});
        for(const u of [0,.5,1])dot(1,at(s,u,sections),1.58,{color:u===.5?accent:"#dfdfdb",opacity:cross,depth:382});
-       if(i%2===0){
+       if(i%4===0){
          line(-1,[at(s,.5,lattice),at(s,.5,sections)],{...axis,opacity:k*.72,depth:319});
          line(-1,[at(s,1,sections),at(s,1,lattice)],{...hair,opacity:k*.55,depth:319});
        }
-       if(!(i%4))line(-1,[at(s,0,lattice),at(s,0,sections)],{...axis,opacity:k*.54,depth:-380});
+       if(!(i%8))line(-1,[at(s,0,lattice),at(s,0,sections)],{...axis,opacity:k*.54,depth:-380});
      }
      for(const u of [0,1]){
        line(1,edge(u,sections),{...hair,opacity:cross,depth:380});
@@ -348,6 +378,7 @@ function drawBuilding({kind,accent,light,state,k,v,sa,ca,sb,mark,line,face,ancho
      }
      const G=s=>{const [,y,z]=at(s,.5);return [0,24+144*k+(y-24)*2.35,z]};
      const bottom=s=>[0,24+144*k,G(s)[2]];
+     if(k>.55)handle(G(crest));
      line(0,[bottom(0),bottom(1)],{ink:132,width:.72,opacity:plot,depth:395});
      for(let i=0;i<=16;i++){
        const s=i/16;

@@ -7,35 +7,44 @@
     if (new URLSearchParams(location.search).get("view") === "computation") {
       location.replace("index.html#computations");
     }
+    // Start in the first pose, even while the cover photographs are decoding.
+    if ((!location.hash || location.hash === "#top") && !history.state?.position &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("cover-enter");
+      setTimeout(() => document.documentElement.classList.remove("cover-enter"), 4200);
+    }
   </script>
   <title>Evan Acome | Architecture Portfolio</title>
   <meta name="description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte and architectural intern at Cline Design Associates.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/sana-nova-2.webp">
   <link rel="stylesheet" href="portfolio.css?v=46">
-  <link rel="stylesheet" href="studies.css?v=40">
+  <link rel="stylesheet" href="studies.css?v=49">
   <link rel="stylesheet" href="axon.css?v=40">
   <link rel="stylesheet" href="signature.css">
   <script defer src="journey.js?v=46"></script>
-  <script defer src="cover-pen.js?v=2"></script>
+  <script defer src="cover-pen.js?v=48"></script>
   <script defer src="signature.js?v=2"></script>
   <script defer src="projects.js?v=47"></script>
   <script defer src="studies.js?v=42"></script>
-  <script defer src="home.js?v=46"></script>
+  <script defer src="cover-motion.js?v=49"></script>
+  <script defer src="home.js?v=49"></script>
   <script defer src="study-colors.js"></script>
-  <script defer src="axon-data.js?v=40"></script>
-  <script defer src="axon-ink.js?v=40"></script>
-  <script defer src="axon-wrap.js?v=40"></script>
+  <script defer src="axon-data.js?v=48"></script>
+  <script defer src="axon-ink.js?v=48"></script>
+  <script defer src="axon-wrap.js?v=48"></script>
   <script defer src="study-shapes.js?v=2"></script>
-  <script defer src="building-ink.js?v=40"></script>
+  <script defer src="building-ink.js?v=48"></script>
   <script defer src="room-plates.js"></script>
-  <script defer src="room-ink.js?v=40"></script>
-  <script defer src="process-ink.js?v=40"></script>
-  <script defer src="study-keys.js?v=40"></script>
-  <script defer src="axon.js?v=46"></script>
+  <script defer src="room-ink.js?v=48"></script>
+  <script defer src="process-ink.js?v=48"></script>
+  <script defer src="study-keys.js?v=48"></script>
+  <script defer src="experiments.js?v=48"></script>
+  <script defer src="axon.js?v=48"></script>
   <script defer src="computation.js?v=46"></script>
   <link rel="stylesheet" href="navigation.css?v=46">
   <script defer src="navigation.js?v=46"></script>
+  <link rel="stylesheet" href="experiments.css?v=48">
 </head>
 <body id="top">
   <a class="skip" href="#projects">Skip to projects</a>
@@ -73,9 +82,9 @@
             </button>
           </div>
           <div id="view-names" role="group" aria-label="View drawings">
-            <button type="button" aria-controls="paired">Greenhouse</button>
-            <button type="button" aria-controls="paired">Street edge</button>
-            <button type="button" aria-controls="paired">Garden path</button>
+            <button type="button" aria-controls="paired">Greenhouse<i aria-hidden="true"></i></button>
+            <button type="button" aria-controls="paired">Street edge<i aria-hidden="true"></i></button>
+            <button type="button" aria-controls="paired">Garden path<i aria-hidden="true"></i></button>
           </div>
           <button class="move next" type="button" aria-label="Next project" aria-controls="triptych">
             <svg width="32" height="20" viewBox="0 0 32 20" fill="none" aria-hidden="true"><path d="M1 10h29M22 2l8 8-8 8"/></svg>

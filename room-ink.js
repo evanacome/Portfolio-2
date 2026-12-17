@@ -78,20 +78,27 @@ const roomDrawing=(()=>{
     const {marks,center,strokes}=cache.get(spec.room);
     const ctx=canvas.getContext("2d",{alpha:false}),dpi=canvas.width/w;
     const k=state.amount,align=ease(k/.79);
+    const [across,eye,length,lens]=state.values||[0,0,100,100];
+    const vx=across*2.6,vy=-eye*2.4,stretch=length/100;
+    const modified=across||eye||length!==100||lens!==100;
     const a=(state.yaw-align*spec.view[0])*PI/180,b=(state.pitch-align*spec.view[1])*PI/180;
     const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
     const persp=align*((1+ca*cb)/2)**9;
-    const flat=ease((persp-.98)/.02)*ease((k-.84)/.16);
+    const flat=modified?0:ease((persp-.98)/.02)*ease((k-.84)/.16);
     let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
     const leaders=[[],[],[],[]];
     const projected=marks.map(m=>{
       const travel=ease((k-m.delay)/.78),delta=m.shift.map((x,i)=>x*(1-travel)-center[i]);
       let depth=0,count=0;
       const rings=m.rings.map(ring=>ring.map(([x,y,z])=>{
-        x+=delta[0];y+=delta[1];z+=delta[2];
-        const d=z*ca-x*sa,depthZ=d*cb+y*sb+center[2];
-        const mult=1/max(.52,1+persp*depthZ/f);
-        const u=(x*ca+z*sa+center[0])*mult,v=(y*cb-d*sb+center[1])*mult;
+        x+=delta[0];y+=delta[1];z=(z+delta[2])*stretch;
+        const d=z*ca-x*sa,depthZ=d*cb+y*sb+center[2]*stretch;
+        const oblique=(1-persp)*(100/lens-1)*(depthZ-center[2]*stretch)/(f*3);
+        const mult=1/max(.52,1+persp*depthZ/(f*lens/100)+oblique);
+        // A shifted eye changes the perspective rays. Trace those rays to their new point.
+        const parallax=lerp(z/(f*2),1-mult,persp);
+        const u=(x*ca+z*sa+center[0])*mult+vx*parallax;
+        const v=(y*cb-d*sb+center[1])*mult+vy*parallax;
         x0=min(x0,u);x1=max(x1,u);y0=min(y0,v);y1=max(y1,v);
         depth+=depthZ;count++;
         if(m.zone!=="Room")leaders[m.part].push(u,v);
@@ -113,7 +120,7 @@ const roomDrawing=(()=>{
       for(const {rings,m} of projected){
         if(!m.active&&m.zone!=="Room")continue;
         for(const ring of rings)for(const [x,y] of ring){
-          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(1.32*x,1.32*y);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(vx,vy);ctx.lineTo(x+.32*(x-vx),y+.32*(y-vy));ctx.stroke();
         }
       }
       ctx.restore();
@@ -151,7 +158,11 @@ const roomDrawing=(()=>{
       }
       if(flat>.01){ctx.globalAlpha=alpha*flat;screen(ctx,m,x,y,r,b);}
     }
-    return {w,h,scale,layers:leaders.map(points=>({x:cx,y:cy,points}))};
+    if(modified){
+      ctx.globalAlpha=.95;ctx.beginPath();ctx.arc(vx,vy,4.5/scale,0,2*PI);
+      ctx.strokeStyle=spec.palette.light;ctx.lineWidth=1/scale;ctx.stroke();
+    }
+    return {w,h,scale,grip:[cx+scale*vx,cy+scale*vy],layers:leaders.map(points=>({x:cx,y:cy,points}))};
   }
   return {draw};
 })();

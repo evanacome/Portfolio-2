@@ -1,0 +1,39 @@
+#reader #chapters button { font-size: 1rem; line-height: 1.25; }
+#chapters button[aria-current] { text-decoration: underline; text-underline-offset: .23em; }
+#chapters button span { min-width: 5ch; font-weight: 400; }
+#folio { font-size: 1em; }
+#story-note { text-wrap: balance; }
+
+@media (max-width:719px), (max-aspect-ratio: 11/10) {
+  .book-head nav { gap: clamp(12px, 4vw, 20px); }
+  .book-head { gap: 8px; }
+  .book-foot { gap: 6px; }
+  .story { padding: 14px 46px 4px; }
+  #story-name { font-size: 1rem; }
+  #story-note { margin-top: 7px; }
+}
+@media (max-width:365px) {
+  .book-foot { padding-inline: 12px; }
+  #reader #chapters button { gap: 10px; }
+}
+@media (max-height:680px) and (max-aspect-ratio:11/10) {
+  .book-head { padding: 0 12px; min-height: 46px; grid-template-columns: auto 1fr; }
+  #reader .book-head .signature { display: none; }
+  .book-head h1 { grid-area: auto; text-align: left; font-size: 18px; }
+  .book-head nav { gap: 10px; }
+  .book-foot { gap: 3px; padding-bottom: 4px; }
+  .story { padding-block: 12px 2px; }
+  #story-note { margin: 5px -39px 0; }
+}
+@media (max-height:560px) and (max-width:719px) {
+  .book-foot { grid-template-columns: auto 1fr auto; }
+}
+.book-head nav { white-space: nowrap; }
+.book-head h1 { text-wrap: balance; }
+@media (min-width:941px) {
+  .book-head h1 { max-width: 47vw; }
+}
+@media (max-height:680px) and (max-aspect-ratio:11/10), (max-height:560px) and (max-width:719px) {
+  .book-head nav a:last-child { display: none; }
+  .book-head h1 { padding-block: 5px; }
+}

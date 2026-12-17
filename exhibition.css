@@ -1,0 +1,41 @@
+/* Stills and sheets only. Controls and 3D viewers keep their own layouts. */
+.detail { --ink: #11110f; --muted: #62625e; --inset: clamp(24px, 3.05vw, 78px); }
+.detail .masthead { padding-block: clamp(16px, 3.2svh, 60px); }
+.detail .mark { gap: 11px; font-weight: 600; font-size: clamp(20px, 1.7vw, 31px); letter-spacing: -.055em; }
+.detail .mark span { display: none; }
+.detail .mark::before { content: ""; width: 2.23em; height: 1.72em; background: center / contain no-repeat url("assets/velare-linework.png"); }
+.detail .mark::before, .book-head .signature img { filter: invert(1) brightness(4) invert(1); }
+.detail .masthead nav { gap: clamp(18px, 2vw, 42px); }
+.detail .link { font-size: clamp(15px, 1.12vw, 21px); text-transform: none; letter-spacing: -.025em; }
+.detail .presentation { grid-template-columns: minmax(0, 1fr) minmax(315px, 28vw); gap: 5vw; margin-top: 3svh; }
+.detail .description h1 { font-family: inherit; font-size: clamp(44px, 4.1vw, 94px); font-weight: 600; letter-spacing: -.067em; line-height: .98; }
+.detail .project-type { letter-spacing: -.032em; margin: 12px 0 24px; }
+.detail .modes { border-block: 1px solid #dbdbd7; font-size: clamp(14px, 1.1vw, 18px); letter-spacing: -.02em; }
+.detail .modes > * { min-height: 46px; }
+.detail .modes a { text-decoration: none; }
+.detail .modes a:hover { text-decoration: underline; }
+.detail #to-book { margin-left: 0; }
+.detail .modes { gap: clamp(12px,1.1vw,20px); white-space: nowrap; }
+.sheets .enlarge #view { height:100%; max-height:100%; object-fit:contain; }
+#count { white-space:nowrap; }
+@media(max-width: 385px) { .detail .modes { gap: 10px; flex-wrap: wrap; } }
+.detail #views { margin-top: 20px; }
+.detail #views button { border-color: #ededeb; }
+.detail #views img { display: block; }
+.detail #text { letter-spacing: -.012em; line-height: 1.48; }
+.detail figcaption { font-size: clamp(14px, 1vw, 18px); letter-spacing: -.012em; }
+@media (max-width:900px) {
+  .detail .presentation { grid-template-columns: 1fr; margin-top: 12px; gap: 36px; }
+  .detail .description { max-width: none; }
+  .detail .description h1 { font-size: clamp(40px, 8vw, 65px); }
+  .detail #text { max-width: 60ch; }
+  .detail #views { max-width: 510px; }
+  .detail .mark { font-size: 19px; gap: 7px; }
+  .detail .link { font-size: 14px; }
+}
+@media (max-width:520px) {
+  .detail .mark { font-size: 0; }
+  .detail .mark::before { width: 42px; height: 32px; }
+  .detail .masthead nav { gap: 16px; }
+  .detail .modes { gap: 16px; }
+}

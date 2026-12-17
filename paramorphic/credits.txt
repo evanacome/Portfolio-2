@@ -1,0 +1,35 @@
+Paramorphic    /    Schoolyard study
+
+The architecture, exhibit designs, graphics and project references are from the Paramorphic studio files.
+Surface and environment assets adapted from Poly Haven, CC0
+
+Tree Small 02    https://polyhaven.com/a/tree_small_02
+Wood Table    https://polyhaven.com/a/wood_table
+Plywood    https://polyhaven.com/a/plywood
+Leafy Grass    https://polyhaven.com/a/leafy_grass
+Smooth Concrete Floor    https://polyhaven.com/a/smooth_concrete_floor
+Suburban Soccer Park    https://polyhaven.com/a/suburban_soccer_park
+
+Interactive viewer    Three.js r180
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

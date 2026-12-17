@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script defer src="../moment-link.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2303919B'/%3E%3Cpath fill='%23E6F4BE' d='M8 12h24v5H13v3h19v12H8v-5h19v-3H8z'/%3E%3C/svg%3E">
+<title>Sana Nova | The Pearl, Charlotte</title>
+<style>
+@font-face{font-family:"Helvetica Neue";font-style:normal;font-weight:400;src:local("Helvetica Neue LT Pro 55 Roman"),local("Helvetica Neue LT Pro"),local("Helvetica Neue"),local("HelveticaNeue");font-display:swap}
+@font-face{font-family:"Helvetica Neue";font-style:normal;font-weight:500;src:local("Helvetica Neue LT Pro 65 Medium"),local("Helvetica Neue Medium"),local("HelveticaNeue-Medium");font-display:swap}
+@font-face{font-family:"Helvetica Neue";font-style:normal;font-weight:700;src:local("Helvetica Neue LT Pro 75 Bold"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");font-display:swap}
+:root{--teal:#03919B;--ice:#BCEAF6;--lime:#B4CF68;--leaf:#E6F4BE;--marine:#006771;--deep:#103c42;--type:"Helvetica Neue","Helvetica Neue LT Pro",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--type);font-size:14px;color:#222e29;background:#eeefe9;--ink:var(--deep);--accent:var(--teal);--cream:#fffff8;--g:clamp(22px,3.25vw,68px);overflow:hidden}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;gap:9px;transition:opacity .2s,transform .25s}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+[hidden]{display:none!important}
+#app,#stage,#poster,#pins,#intro,#lightbox{position:fixed;inset:0}#stage{height:100%;width:100%;touch-action:none;cursor:grab;outline:none;opacity:0;transition:opacity .45s}
+#stage:active{cursor:grabbing}#app{isolation:isolate;background:radial-gradient(ellipse at 46% 36%,#fafaf5 0,#eeeeea 56%,#e0e2dd 100%)}
+#poster{display:grid;place-content:center;text-align:center;pointer-events:none;transition:opacity .35s;z-index:1}
+#poster span{font-size:12px;letter-spacing:2px}#poster i{display:block;width:128px;height:2px;background:#bbc5b9;margin:16px auto;overflow:hidden}
+#poster i:after{content:'';display:block;width:60%;height:100%;background:var(--teal);animation:load 1.1s ease-in-out infinite alternate}
+@keyframes load{from{transform:translateX(-25%)}to{transform:translateX(90%)}}
+body.ready #stage{opacity:1}body.ready #poster{display:none}
+header{position:absolute;left:var(--g);top:var(--g);pointer-events:none}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2,.display{font-family:var(--type);letter-spacing:-.053em;line-height:1}
+h1{font-size:clamp(45px,4.7vw,92px);margin:14px 0 9px;color:#1c2924}
+.subtitle{font-size:14px;letter-spacing:.015em;color:#505d55}
+.micro{font-family:var(--type);text-transform:uppercase;font-size:10px;font-weight:600;letter-spacing:.165em}
+#project{pointer-events:auto;line-height:20px;color:#45574d}
+#project:hover,.textbtn:hover{color:#62977a}
+nav{position:absolute;right:var(--g);top:var(--g);display:flex;align-items:center;gap:12px}
+.glass{background:#fffffbdf;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #27322214;box-shadow:0 4px 18px #33422909,0 1px 3px #46523a0a;color:var(--ink);border-radius:24px}
+.circle,.pill,.dock button{height:44px;border-radius:24px}
+.circle,.dock button{width:44px}
+.pill{padding:0 18px;font-weight:500;font-size:13px}
+.pill b{font-size:11px;color:#718075;font-weight:400}
+.circle:hover,.pill:hover,.dock button:hover{background:#f7f8f1}
+button[aria-pressed=true].state,button[aria-expanded=true].pill,.primary,.dock button.selected{background:var(--ink);color:white}
+button[aria-expanded=true].pill b{color:#b9c7bc}
+#menu{position:absolute;top:56px;right:0;min-width:267px;padding:8px;border-radius:17px}
+#menu button{width:100%;justify-content:flex-start;gap:14px;border-radius:12px;padding:9px 10px;text-align:left}
+#menu button:hover,#menu button.active{background:#dce1d8}
+#menu img{width:56px;height:43px;object-fit:cover;border-radius:6px}
+#menu small{color:#68776e;display:block;font-variant-numeric:tabular-nums;margin-bottom:4px}
+#pins{pointer-events:none;transition:opacity .3s}#pins.fade{opacity:0}
+#pins.fade button{pointer-events:none}
+.pin{pointer-events:auto;position:absolute;top:-16px;left:-16px;width:32px;height:32px;border-radius:50%;border:1px solid #fff9;background:#213e34eb;color:#fff;box-shadow:0 0 0 5px #ffffff65,0 1px 6px #20271a44;will-change:transform;font-size:12px;font-weight:500;transition:opacity .25s,background .25s;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.pin:hover,.pin:focus-visible{background:#0b2d20;z-index:2}
+.pin span{pointer-events:none;position:absolute;left:39px;top:0;display:block;white-space:nowrap;color:white;background:#162d24ed;border-radius:20px;padding:0 15px;line-height:32px;opacity:0;transform:translateX(-4px);transition:.2s}
+.pin.reverse span{left:auto;right:39px}
+.pin:hover span,.pin:focus-visible span{opacity:1;transform:translateX(0)}
+#base{position:absolute;bottom:var(--g);left:var(--g);display:flex;align-items:center;gap:17px}
+#dial{width:60px;height:60px;transform:rotate(0deg);stroke-width:1.1}
+#dial text{font:10px var(--type);fill:var(--ink);stroke:none;letter-spacing:1px;text-anchor:middle}
+#dial circle{stroke:#2c47386b}
+#base p{font-size:12px;margin-bottom:4px}#base small{font-size:11px;color:#33493c}#base>div{padding:7px 11px;background:#fffff8bc;border-radius:11px;backdrop-filter:blur(12px)}
+#tray{position:absolute;bottom:var(--g);left:50%;transform:translateX(-50%)}
+.dock{border-radius:40px;display:flex;padding:5px;gap:1px;align-items:center}
+.dock hr{width:1px;background:#28382b24;height:20px;border:none;margin:0 5px}
+.dock button{position:relative;width:42px;height:42px}
+.dock button:hover{background:#e2e9de;color:var(--ink)}
+.dock button:hover:after{position:absolute;content:attr(aria-label);bottom:calc(100% + 13px);padding:7px 10px;background:#1e2e25;color:white;border-radius:7px;font-size:11px;line-height:1.3;white-space:nowrap}
+#lighting{position:absolute;right:var(--g);bottom:var(--g);height:52px;display:flex;align-items:center;gap:11px;padding:0 16px;border-radius:30px}
+#lighting output{font-size:12px;font-variant-numeric:tabular-nums;min-width:53px;text-align:center}
+#sun{width:104px;height:18px;accent-color:var(--teal);border:0;background:none;margin:0}
+#sun::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#ddb47a,#ffe7a4,#eb9b56);border-radius:4px}
+#sun::-webkit-slider-thumb{margin-top:-6px}
+#detail{position:absolute;left:var(--g);bottom:calc(var(--g) + 86px);width:min(286px,30vw);overflow:hidden;border-radius:15px}
+#detail h2{font-size:30px;line-height:1.06;margin-top:8px}
+.detailtext{padding:18px 19px 15px}
+#momentText{margin:11px 0 0;line-height:1.5;color:#4d5a53;font-size:13px}
+#detailnav{display:flex;align-items:center;justify-content:space-between;padding:0 12px 9px 18px}
+#detailnav button{font-size:12px}
+#detailnav .circle{width:32px;height:32px}
+.photo{width:100%;position:relative;display:block;height:auto;overflow:hidden;background:#25342c}
+.photo img{width:100%;display:block;height:155px;object-fit:cover;transition:transform .5s}
+.photo:hover img{transform:scale(1.04)}
+.photo span{position:absolute;left:11px;bottom:10px;padding:7px 11px;background:#183125df;color:#fff;font-size:11px;border-radius:20px;display:flex;align-items:center;gap:9px}
+.photo svg{width:14px;height:14px}
+#closeFocus{width:28px;height:28px;position:absolute;top:10px;right:10px;background:#fffffaee;border-radius:50%}
+#lightbox,#intro{z-index:10}
+#lightbox{background:#14221deF;padding:clamp(12px,3vw,45px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:white}
+#lightbox img{width:100%;height:calc(100% - 74px);object-fit:contain}
+#lightbox footer{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#lfCaption{font-size:clamp(22px,2.2vw,46px);padding-left:5px}
+#intro{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;color:white;text-align:left;padding:calc(var(--g) * 1.55);background:#2c332c;cursor:pointer}
+#intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#intro:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0f211bc4,#11231618 50%,#0000)}
+#intro>span{position:relative;z-index:2}
+#intro .display{font-size:clamp(66px,9vw,155px);display:block;margin-top:11px}
+#intro .pill{color:var(--ink);background:#fffffa;display:inline-flex;align-items:center;gap:14px;padding:0 23px;height:53px}
+#intro:hover .pill{transform:translateY(-4px)}
+#tip{position:absolute;bottom:calc(var(--g) + 70px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:12px 17px;max-width:90vw;line-height:1.7;width:max-content;border-radius:12px;font-size:13px}
+#hintClose{align-self:flex-start}
+@media(max-width:1030px){#base>div{display:none}#sun{width:70px}#lighting{gap:4px;padding:0 12px}}
+@media(max-width:770px),(max-height:560px){body{--g:18px}#base{display:none}#tray{bottom:max(env(safe-area-inset-bottom),var(--g))}#lighting{height:36px;bottom:calc(max(env(safe-area-inset-bottom),var(--g)) + 63px);right:50%;transform:translateX(50%);gap:10px}#sun{width:96px}.dock button{width:37px;height:37px}.dock hr{margin:0 2px}.dock button:hover:after{display:none}#detail{left:50%;bottom:calc(max(env(safe-area-inset-bottom),var(--g)) + 60px);width:min(392px,90vw);transform:translateX(-50%);display:grid;grid-template-columns:34% 66%}#detail .photo{grid-row:span 2}#detail .photo img{height:100%;position:absolute;inset:0}#detail .photo span{font-size:10px;gap:5px;left:5px}#detail h2{font-size:23px}#detailnav{padding:0 12px 6px}#closeFocus{top:4px;right:4px}#detail .detailtext{padding:12px 12px 5px}#momentText,body.focused #lighting{display:none}.micro{font-size:9px}h1{font-size:37px;margin:9px 0 6px}.subtitle{font-size:12px}nav{gap:7px}.pill{height:37px;font-size:12px;padding:0 11px}.circle{width:37px;height:37px}nav .pill b,nav .pill svg{display:none}.pin{width:28px;height:28px;left:-14px;top:-14px;font-size:11px}#intro{align-items:flex-start;justify-content:flex-end;flex-direction:column}#tip{bottom:135px}}
+@media(max-height:620px) and (orientation:landscape){#tray{bottom:11px}#lighting{right:14px;bottom:16px;transform:none}#sun{width:48px}#detail{left:12px;bottom:70px;width:260px;transform:none}#detail h2{font-size:19px}#detail .photo span{font-size:0;background:transparent}#detail .photo svg{width:18px;height:18px}h1{font-size:32px}.subtitle{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.focused header h1,body.focused header p,body.near header h1,body.near header p,body.focused #base,body.near #base{display:none}
+body.focused #project,body.near #project{border-radius:25px;padding:11px 18px;background:#fffffbee;color:#1f352e}
+@media(max-width:770px){body.focused #project,body.near #project{padding:8px 12px}}
+#slice{position:absolute;bottom:calc(var(--g) + 67px);left:50%;transform:translateX(-50%);padding:12px 17px;display:flex;align-items:center;gap:11px;font-size:13px}
+#slice input{width:136px;accent-color:var(--teal)}
+#height{white-space:nowrap;width:52px;font-variant-numeric:tabular-nums}
+@media(max-width:770px),(max-height:560px){#slice{bottom:calc(var(--g) + 109px)}#slice input{width:93px}.dock button{width:clamp(30px,10.5vw,38px)}}
+#sceneMenu{position:absolute;top:56px;right:0;width:225px;padding:12px 19px;border-radius:16px}
+#sceneMenu label{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:10px;cursor:pointer;font-size:13px}
+#sceneMenu input{margin:0;appearance:none;width:33px;height:19px;background:#acb6ae;border-radius:16px;border:0;position:relative}
+#sceneMenu input:checked{background:#305b49}
+#sceneMenu input:after{content:'';position:absolute;width:13px;height:13px;top:3px;left:3px;border-radius:50%;background:white;transition:transform .18s}
+#sceneMenu input:checked:after{transform:translateX(14px)}
+#sceneOptions{margin-top:6px;border-top:1px solid #173c281c;padding-top:5px}
+#sceneOptions label{color:#4b5f54;font-size:12px}
+#sceneMenu,#menu{max-height:calc(100dvh - 103px);overflow:auto}
+@media(max-width:440px){nav{gap:5px}#full{display:none}.pill{padding:0 11px}header h1{margin-top:21px}#sceneMenu,#menu{top:46px}}
+@media(max-width:355px){#project{font-size:0;gap:0}}
+@media(max-width:880px) and (min-width:771px){#lighting{gap:3px;padding:0 8px}#sun{width:48px}}
+.leader{height:1px;position:absolute;top:0;left:0;transform-origin:0 50%;background:#046371ce;box-shadow:0 0 1px #fff}
+.leader:before{content:'';position:absolute;left:-2.5px;top:-2px;background:#046371;border:1px solid white;width:4px;height:4px;border-radius:50%}
+.pin{z-index:1}
+#district,#pearl{display:flex;align-items:center;gap:10px;padding:11px 15px;margin:9px 0;color:#fff;background:#274739;border-radius:26px;width:100%;font-size:12px}
+#sceneMenu{max-height:calc(100dvh - 105px);overflow:auto}
+header,#base{filter:drop-shadow(0 0 5px #ffffffd6)}
+#app:before,#app:after{z-index:1;content:'';position:absolute;pointer-events:none;left:0;top:0;width:min(536px,57vw);height:275px;background:radial-gradient(ellipse 100% 100% at 0 0,#f8f8f1fd 0%,#f8f8f1e5 52%,transparent 100%)}
+#app:after{top:auto;bottom:0;transform:scaleY(-1);height:177px;width:395px}
+header,#base,#tray,#lighting,#slice,#tip,nav,#detail{z-index:3}
+#pins{z-index:2}nav,#detail{z-index:5}nav{z-index:6}
+#app.near:before,body.focused #app:before,body.near #app:before,body.focused #app:after,body.near #app:after{opacity:0}
+@media(max-width:770px){#app:before{width:95vw;height:216px}#app:after{display:none}}
+body.gallery #poster{z-index:0;background-position:center;background-size:cover;place-content:end center;padding-bottom:26px}
+body.gallery #poster p{font-size:13px;padding:13px 23px}
+body.gallery.focused #poster p{display:none}
+body.gallery #app:after{display:none}
+@media(max-width:770px){body.gallery #detail{bottom:18px}}
+#night{border-radius:20px;height:35px;background:#243f39;color:#fff;padding:0 11px;gap:6px;font-size:12px}
+#night svg{width:16px;height:16px}#lighting{padding-right:9px;gap:9px}
+#sun{width:88px}#sun::-webkit-slider-runnable-track{background:linear-gradient(90deg,#d88952,#f6d887 40%,#ef9764 67%,#6d6289 82%,#213747)}
+.bluehour #app{background:radial-gradient(ellipse at 50% 31%,#304261,#131f33 59%,#0f1929)}
+.bluehour #app:before,.bluehour #app:after{background:radial-gradient(ellipse 100% 100% at 0 0,#0e1a2dfd,#0f1e34df 50%,transparent)}
+.bluehour header,.bluehour #base{filter:none}
+.bluehour h1,.bluehour header p,.bluehour #project,.bluehour #base,.bluehour #base small{color:#f6f2e9}
+.bluehour #base>div{background:#15233aba}
+.bluehour #night{color:#272a34;background:#ffdba3}
+.bluehour .glass,.bluehour.focused #project,.bluehour.near #project{background:#121f33e8;border-color:#dae4f226;color:#fff8ed}
+.bluehour #sceneOptions label,.bluehour #menu small,.bluehour #momentText,.bluehour .textbtn,.bluehour #detail h2,.bluehour #count{color:#dce2ee}
+.bluehour .dock button:hover,.bluehour #menu button:hover,.bluehour #menu button.active,.bluehour .circle:hover{background:#39485c;color:white}
+.bluehour .state[aria-pressed=true],.bluehour #sceneMenu input:checked,.bluehour #pearl,.bluehour #district{background:#e7bb82;color:#182338}
+.bluehour #sceneMenu input{background:#5a6173}
+.bluehour .pin{background:#223349;color:#fee1b0;box-shadow:0 0 0 5px #eff0fb55}
+.bluehour #sun{accent-color:#f7c186}.bluehour #dial{filter:brightness(0) invert(1)}
+.bluehour .leader{background:#fff7dd}
+@media(min-width:771px) and (max-width:1199px){#sun{width:60px}#lighting{padding:0 8px;gap:4px}#night{padding:0 8px}#night span{display:none}#base>div{display:none}}
+@media(min-width:771px) and (max-width:855px){#lighting{bottom:calc(var(--g) + 63px)}}
+@media(max-width:770px),(max-height:560px){#night{height:28px;font-size:11px}#lighting{padding:0 5px 0 12px}}
+@media(max-height:560px) and (orientation:landscape){#night span,#lighting label{display:none}#sun{width:40px}#lighting{gap:3px}}
+.bluehour #closeFocus,.bluehour #closePhoto{color:#142235}
+.bluehour #menu small,.bluehour .textbtn{color:#c9d7e4}
+.bluehour #night:hover{background:#ffe8c5}
+#pearl{background:#e4e9df;color:#274739}#pearl:hover{background:#cddacb}#district:hover{filter:brightness(1.14)}
+h1,h2,.display{font-weight:500;letter-spacing:-.048em}
+h1{color:var(--deep)}
+h1 span{color:#007e86}
+#project,#count,.textbtn,#menu small{color:var(--marine)}
+.micro{font-size:10px;letter-spacing:.14em;font-weight:700}
+#intro .display span,.bluehour h1 span{color:var(--ice)}
+#intro .micro{color:var(--leaf)}
+#intro .pill{background:var(--leaf);color:var(--deep);font-weight:500}
+#intro .pill:hover{background:var(--lime)}
+#intro:before{background:linear-gradient(0deg,#092e34e0 0%,#09212455 25%,#0e373800 63%)}
+#dial circle{stroke:var(--teal)}#dial{color:var(--marine)}
+#detail h2{color:var(--deep);font-weight:500;letter-spacing:-.036em}
+#count{display:flex;align-items:center;gap:8px}#count:before{content:'';width:19px;height:3px;border-radius:3px;background:var(--lime)}
+#sceneButton svg,#moments svg,#lighting label,.dock #reset{color:var(--teal)}
+#sceneButton[aria-expanded=true] svg,#moments[aria-expanded=true] svg{color:var(--ice)}
+.pill b{color:#076c75;font-weight:500}
+.pin{background:#006d76f5;font-weight:500;border-color:#f3ffffe0;box-shadow:0 0 0 4px #f2ffff7d,0 2px 8px #05313242}
+.pin:hover,.pin:focus-visible{background:var(--lime);color:var(--deep)}
+.pin span,.dock button:hover:after,.photo span{background:#07393fef}
+.dock button:hover,.circle:hover,.pill:hover,#menu button:hover,#menu button.active{background:#dcf1f4}
+.dock .state[aria-pressed=true],.bluehour .dock .state[aria-pressed=true]{background:var(--leaf);color:var(--deep)}
+#night{background:var(--deep);color:var(--ice)}
+#night:hover{background:var(--marine);color:white}
+#district{background:var(--marine)}#pearl{background:var(--ice);color:var(--deep)}#pearl:hover{background:#96dfed}
+#sceneMenu input:checked{background:var(--teal)}
+.bluehour #sceneMenu input:checked{background:var(--lime)}
+.bluehour #sceneMenu input:checked:after{background:var(--deep)}
+.bluehour #night,.bluehour #district{background:var(--leaf);color:var(--deep)}
+.bluehour #night:hover{background:var(--lime)}
+.bluehour #pearl{background:var(--ice);color:var(--deep)}
+.bluehour #lighting label,.bluehour #sceneButton svg,.bluehour #moments svg,.bluehour .pill b,.bluehour .dock #reset,.bluehour #count,.bluehour #project,.bluehour .textbtn{color:var(--ice)}
+.bluehour .pin{background:#0a3a4c;color:var(--ice);border-color:var(--ice)}
+.bluehour .pin:hover,.bluehour .pin:focus-visible{background:var(--ice);color:var(--deep)}
+.bluehour #sun{accent-color:var(--ice)}.bluehour #closePhoto{color:white}
+.bluehour #detail h2{color:#f4ffff}.bluehour #sceneOptions{border-color:#ffffff26}
+@media(max-width:770px){.micro{font-size:9px}#intro .display{font-size:clamp(51px,15vw,90px)}}
+@media(max-width:770px) and (min-height:561px){body.focused #lighting{display:flex;right:var(--g);top:calc(var(--g) + 48px);bottom:auto;transform:none}}
+@media(max-width:355px){#project{font-size:0}}
+#lighting output{width:59px;white-space:nowrap}
+#night{width:78px;flex:none;white-space:nowrap}#sun{min-width:0}
+@media(min-width:771px) and (max-width:1199px),(max-height:560px) and (orientation:landscape){#night{width:34px}}
+#app,.bluehour #app{background:radial-gradient(ellipse at 46% 36%,var(--sky1,#fafaf5),var(--sky2,#eeeeea) 57%,var(--sky3,#e0e2dd))}
+#app:before,#app:after,.bluehour #app:before,.bluehour #app:after{background:radial-gradient(ellipse 100% 100% at 0 0,var(--mist,#f8f8f1) 0%,color-mix(in srgb,var(--mist,#f8f8f1) 86%,transparent) 52%,transparent 100%)}
+#facade{border-top:1px solid #69778035;padding:13px 0 6px;margin:4px 0 8px;font-size:13px}
+#facade>div{display:flex;align-items:center;justify-content:space-between}
+#resetColor{font-size:11px;text-decoration:underline;text-underline-offset:3px}
+#hues{margin-top:12px}#sceneMenu #mixColor,#hues button{height:22px;width:22px;border-radius:50%;border:1px solid #0002;cursor:pointer;padding:0}
+#hues [aria-pressed=true],#mixColor.chosen{outline:1.5px solid currentColor;outline-offset:2px}
+#sceneMenu #mixColor{background:conic-gradient(#fa9099,#f6e580,#88e8c9,#88bdfa,#ca9dff,#fa9099);overflow:hidden}
+#sceneMenu #mixColor:after{display:none}#mixColor::-webkit-color-swatch-wrapper{padding:4px}#mixColor::-webkit-color-swatch{border-radius:50%;border:1px solid white}
+#sceneMenu{width:235px}
+#slice{padding:12px 17px;border-radius:19px;font-size:12px;gap:13px;max-width:calc(100vw - 24px)}
+#program{display:grid;gap:3px;line-height:1.3}#levelName{white-space:nowrap;font-size:14px;letter-spacing:-.014em}#use{font-size:11px;opacity:.86;white-space:nowrap}
+#sectionNav{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#sectionNav button,#endCut{width:26px;height:28px;border-radius:20px}
+#sectionNav #planView{background:var(--ice);color:var(--deep);width:auto;padding:0 13px}
+#sectionNav #planView[aria-pressed="true"]{background:var(--leaf)}
+#sectionNav button:disabled{opacity:.3}
+#sectionNav input{width:96px}#sectionNav #height{width:auto;margin:0 4px;font-variant-numeric:tabular-nums}
+body.slicing #base,body.slicing h1,body.slicing .subtitle,body.slicing #app:before,body.slicing #app:after{display:none}
+body.slicing #project{background:#fffffbef;border-radius:30px;padding:10px 16px;color:var(--deep)}
+body.bluehour.slicing #project{background:#142339ed;color:var(--ice)}
+@media(max-width:980px),(max-height:610px){#slice{display:block;width:335px;padding:10px 13px 6px;bottom:calc(var(--g) + 113px)}
+ #endCut{position:absolute;top:6px;right:9px}#sectionNav{margin-top:4px}#program{gap:1px}#use{font-size:10px;white-space:normal}
+ #sectionNav input{width:108px}#levelName{font-size:13px}}
+@media(max-height:610px) and (orientation:landscape){#slice{bottom:62px;left:15px;transform:none}}
+#sectionNav #drawing{width:auto;padding:0 10px;background:var(--leaf);color:var(--deep)}
+#sectionNav #height{min-width:30px;text-align:center}#sectionNav button:disabled{cursor:default}
+@media(max-width:980px),(max-height:610px){#sectionNav input{width:64px}#slice{width:350px}#sectionNav{gap:2px}}
+@media(max-width:375px){#sectionNav input{width:45px}#sectionNav #drawing,#sectionNav #planView{padding:0 7px}}
+#sectionNav #drawing{min-width:68px}
+#sectionNav input{width:clamp(180px,20vw,315px);margin:0;cursor:ew-resize;touch-action:none}
+#sectionNav #height{min-width:51px;text-align:right}
+#program{width:281px}
+#use{font-size:10.5px}
+@media(max-width:1090px),(max-height:610px){
+ #slice{display:block;width:375px;padding:11px 14px 9px}
+ #program{width:100%;padding-right:24px}
+ #levelName{font-size:13px}#use{font-size:10.5px;white-space:normal}
+ #sectionNav{display:grid;margin-top:6px;grid-template-columns:26px minmax(0,1fr) 26px 54px auto auto;gap:3px}
+ #sectionNav input{width:100%}#sectionNav #height{margin:0 3px 0 0}
+ #sectionNav #drawing,#sectionNav #planView{padding:0 8px}
+ #endCut{position:absolute;right:9px;top:6px}}
+@media(max-width:375px){#sectionNav{gap:1px}#sectionNav #drawing,#sectionNav #planView{padding:0 6px}}
+#sheets-link{display:inline-flex;align-items:center;margin-left:16px;padding:8px 0;color:var(--marine);pointer-events:auto;text-underline-offset:4px;vertical-align:middle}
+#project{display:inline-flex;vertical-align:middle}
+.bluehour #sheets-link{color:var(--ice)}
+.focused #sheets-link,.near #sheets-link,.slicing #sheets-link{display:none}
+@media(max-width:510px){#sheets-link{margin-left:9px;letter-spacing:.06em}#project{letter-spacing:.06em;gap:4px}}
+@media(max-width:395px){body:not(.focused) #project{font-size:0;gap:0;padding-inline:4px}}
+</style></head><body>
+<main id="app" aria-label="Sana Nova architectural model">
+<canvas id="stage" tabindex="0" aria-label="Interactive 3D model. Drag to orbit, shift-drag to pan, scroll to zoom. Arrow keys orbit, Home resets."></canvas>
+<div id="poster"><span>LOADING SANA NOVA</span><i></i></div>
+<div id="pins" role="group" aria-label="Architectural moments"></div>
+<header><button id="project" class="micro" data-icon="back">Projects</button><a id="sheets-link" class="micro" href="../project.html?work=sana-nova">Portfolio</a><h1>Sana <span>Nova</span></h1><p class="subtitle">The Pearl &nbsp; / &nbsp; Charlotte, NC</p></header>
+<div id="base"><svg id="dial" viewBox="0 0 64 64" aria-hidden="true"><g id="rotation"><circle cx="32" cy="32" r="27" fill="none" stroke-dasharray="1 3.241"/><path d="M32 3V10M32 54V61M3 32H10M54 32H61"/><path d="M32 15L37 36 32 33 27 36Z" fill="currentColor"/><text x="32" y="47">N</text></g></svg><div><p>360° axonometric</p><small>Drag to orbit &nbsp; · &nbsp; Scroll to zoom</small></div></div>
+<aside id="detail" class="glass" hidden>
+<button class="photo" id="openPhoto"><img id="thumb" alt=""><span data-icon="expand">View render</span></button>
+<div class="detailtext"><div class="micro" id="count"></div><h2 id="momentTitle"></h2><p id="momentText"></p></div>
+<div id="detailnav"><button data-icon="back" class="textbtn" id="return">Overview</button><div><button id="prev" class="circle" data-icon="back" aria-label="Previous moment"></button><button id="next" class="circle" data-icon="next" aria-label="Next moment"></button></div></div>
+<button id="closeFocus" data-icon="close" aria-label="Close moment"></button></aside>
+<nav><button class="glass pill" id="sceneButton" data-icon="trees" aria-expanded="false" aria-controls="sceneMenu">Scene</button><button class="glass pill" id="moments" data-icon="grid" aria-expanded="false" aria-controls="menu">Moments <b>04</b></button>
+<button class="glass circle" data-icon="expand" id="full" aria-label="Full screen"></button>
+<section class="glass" id="sceneMenu" hidden>
+ <label><span>Surroundings</span><input id="ctx" type="checkbox" checked></label>
+ <label><span>Animate scene</span><input id="life" type="checkbox" checked></label>
+ <label>Indirect light<input id="indirect" type="checkbox" checked></label>
+ <label>Wind<input id="wind" type="checkbox" checked></label>
+ <label>Sun rays<input id="rays" type="checkbox" checked></label>
+ <section id="facade"><div>Facade lighting <button id="resetColor">Reset</button></div>
+  <div id="hues" role="group" aria-label="Curved glass light color">
+   <button data-led="#ffdfb7" aria-label="Warm white" aria-pressed="true"></button>
+   <button data-led="#49dde3" aria-label="Teal"></button>
+   <button data-led="#68a9ff" aria-label="Blue"></button>
+   <button data-led="#c0e577" aria-label="Lime"></button>
+   <button data-led="#bd94ff" aria-label="Violet"></button>
+   <input id="mixColor" type="color" value="#ff999b" aria-label="Custom facade color" title="Custom facade color">
+  </div></section>
+ <div id="sceneOptions">
+ <button id="district" data-icon="expand">View entire district</button>
+ <button id="pearl" data-icon="cube">View The Pearl</button>
+ <label>Buildings<input id="masses" type="checkbox" checked></label>
+ <label>Fade foreground<input id="fadeBlocks" type="checkbox" checked></label>
+ <label>People<input id="people" type="checkbox" checked></label>
+ <label>Cars<input id="traffic" type="checkbox" checked></label>
+ <label>Birds<input id="flock" type="checkbox" checked></label>
+ </div></section>
+<section class="glass" id="menu" hidden></section></nav>
+<div id="lighting" class="glass"><label for="sun" data-icon="light" title="Change the sunlight"></label><input type="range" id="sun" min="8" max="22" step=".05" value="15.5" aria-label="Sunlight by time of day"><output for="sun" id="time"></output><button id="night" aria-pressed="false" aria-label="Switch to night"></button></div>
+<div id="tray"><section class="glass dock" role="group" aria-label="View controls">
+<button id="spin" data-icon="play" class="state" aria-pressed="false" aria-label="Start orbit"></button>
+<button id="pan" data-icon="pan" class="state" aria-pressed="false" aria-label="Pan mode"></button><hr>
+<button id="minus" data-icon="minus" aria-label="Zoom out"></button>
+<button id="plus" data-icon="plus" aria-label="Zoom in"></button>
+<button id="reset" data-icon="cube" aria-label="Reset view"></button><hr>
+<button id="cut" data-icon="layers" class="state" aria-pressed="false" aria-label="Cutaway"></button>
+<button id="toggle" data-icon="pin" class="state" aria-pressed="true" aria-label="Hide moments"></button>
+<button id="help" data-icon="help" aria-label="Controls"></button>
+</section></div>
+<div class="glass" id="slice" hidden><div id="program"><b id="levelName"></b><span id="use"></span></div>
+<div id="sectionNav"><button id="downLevel" aria-label="Lower floor" data-icon="back"></button><input id="level" type="range" min="0" max="31" value="15" step="0.01" aria-label="Cut height in metres"><button id="upLevel" aria-label="Higher floor" data-icon="next"></button><output id="height" for="level" title="Cut height from grade">15.0 m</output><button id="planView" aria-pressed="false">Plan</button><button id="drawing">Drawing</button></div><button id="endCut" data-icon="close" aria-label="Close cutaway"></button></div>
+<div id="tip" class="glass" hidden><p><b>Explore the model</b><br>Drag or use the arrow keys to orbit.<br>Pinch or scroll to zoom. Shift-drag or use two fingers to pan.<br>Choose a number to visit a detail. Drag the cutaway slider to slice at any height. Press Home to reset and N to switch between day and night.</p><button id="hintClose" data-icon="close" aria-label="Close help"></button></div>
+</main>
+<button id="intro" hidden><img alt=""><span><span class="micro">The Pearl &nbsp; / &nbsp; Charlotte, NC</span><span class="display">Sana <span>Nova</span></span></span><span class="pill">Explore the model <span data-icon="next"></span></span></button>
+<section id="lightbox" role="dialog" aria-modal="true" aria-label="Architectural render" hidden><img id="enlarged" alt=""><footer><span class="display" id="lfCaption"></span><button class="glass pill" id="closePhoto" data-icon="close">Back to model</button></footer></section>
+<script id="assets" type="application/json">{"external":true}</script>
+<script src="../daylight/canopy.js?v=3"></script>
+<script src="../daylight/surfaces.js?v=3"></script>
+<script src="../daylight/sprigs.js?v=3"></script>
+<script src="../daylight/sana-nova-light.js?v=3"></script>
+<script src="viewer.js?v=woodland41"></script>
+</body></html>

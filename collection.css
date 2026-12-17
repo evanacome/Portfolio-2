@@ -1,0 +1,33 @@
+.collection #book-contents { scrollbar-width: thin; }
+.collection #chapters h3 {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  letter-spacing: -.015em;
+  font-weight: 550;
+  color: #585a56;
+}
+.collection #chapters span { min-width: 9ch; }
+.collection #chapters [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.collection #book-name { max-width: 38vw; text-wrap: balance; }
+.collection .book-head nav { white-space: nowrap; }
+.collection #story-note { text-wrap: balance; }
+.collection #reader #chapters button { padding-block: 10px; }
+@media (max-width: 1160px) {
+  .collection .book-head .signature span { display: none; }
+  .collection .book-head { grid-template-columns: auto 1fr auto; gap: 14px; }
+  .collection #book-name { text-align: left; }
+}
+@media (max-width: 719px), (max-aspect-ratio: 11/10) {
+  .collection .book-head { grid-template-columns: auto 1fr; gap: 10px; }
+  .collection #book-name { max-width: 100%; text-align: center; }
+  .collection .book-head nav { gap: clamp(9px, 3.4vw, 16px); }
+  .collection .book-foot { gap: 6px; }
+}
+@media (max-width: 389px) {
+  .collection .book-head { padding-inline: 12px; gap: 6px; }
+  .collection .book-head nav { font-size: 13px; }
+  .collection .book-head .signature img { width: 34px; }
+}

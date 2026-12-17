@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catasta | South End · Charlotte</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="catasta.css?v=2">
+<script defer src="../moment-link.js"></script>
+</head><body>
+<main id="app" aria-label="Catasta architectural model">
+<canvas id="stage" tabindex="0" aria-label="Drag to orbit, shift and drag to pan, scroll to zoom. Home resets the model."></canvas>
+<div id="pins" aria-label="Architectural moments"></div>
+<header><a class="pill small" id="project" data-icon="back" href="../index.html#catasta">Projects</a><a id="sheets" class="pill small" href="../project.html?work=catasta#sheets">Drawings</a></header>
+<nav><button id="sceneButton" class="pill" data-icon="tree" aria-controls="sceneMenu">Scene</button><button id="moments" class="pill" data-icon="grid" aria-controls="places">Moments <b>04</b></button><button id="full" class="circle" data-icon="full" aria-label="Full screen"></button></nav>
+<section id="sceneMenu" class="panel" hidden>
+<h2>Scene</h2>
+<label>Surroundings<input id="context" type="checkbox" checked></label>
+<label>Street trees<input id="trees" type="checkbox" checked></label>
+<label>Gardens<input id="garden" type="checkbox" checked></label>
+<label>People<input id="people" type="checkbox" checked></label>
+<label>Traffic<input id="traffic" type="checkbox" checked></label>
+<label>Birds<input id="birds" type="checkbox" checked></label>
+<label>Wind<input id="breeze" type="checkbox" checked></label>
+<label>Sun rays<input id="rays" type="checkbox" checked></label>
+<label>Indirect light<input id="indirect" type="checkbox" checked></label>
+<label>Animation<input id="animate" type="checkbox" checked></label>
+</section>
+<section id="places" class="panel" hidden><h2>Moments</h2></section>
+<aside id="detail" hidden><button class="circle" id="leave" data-icon="close" aria-label="Close moment"></button><small id="counter"></small><h2 id="name"></h2><p id="story"></p><footer><button id="overview" data-icon="back">Overview</button><button id="prev" data-icon="back" aria-label="Previous moment"></button><button id="next" data-icon="next" aria-label="Next moment"></button></footer></aside>
+<div id="sunbar" class="pill"><label for="sun" data-icon="sun"></label><input id="sun" type="range" min="8" max="22" value="10.95" step=".05" aria-label="Time of day"><output id="time" for="sun"></output><button id="night" data-icon="moon">Night</button></div>
+<section id="cut" class="panel" hidden>
+<div><button id="lower" data-icon="back" aria-label="Previous floor"></button><strong id="level">Floor 1</strong><button id="raise" data-icon="next" aria-label="Next floor"></button><button id="plan">Plan</button><button id="sheet">Drawing</button><button id="uncut" data-icon="close" aria-label="Close section"></button></div>
+<div><input type="range" id="height" min=".1" max="30.4" value="16.4" step=".02" aria-label="Section height"><output id="metres" for="height"></output></div>
+</section>
+<div id="tools" class="pill">
+<button id="play" data-icon="play" aria-label="Auto orbit"></button>
+<button id="pan" data-icon="pan" aria-label="Pan mode"></button><i></i>
+<button id="minus" data-icon="minus" aria-label="Zoom out"></button>
+<button id="plus" data-icon="plus" aria-label="Zoom in"></button>
+<button id="home" data-icon="cube" aria-label="Reset view"></button><i></i>
+<button id="section" data-icon="layers" aria-label="Cutaway" aria-controls="cut"></button>
+<button id="markers" data-icon="pin" aria-label="Show moments" aria-pressed="true"></button>
+<button id="info" data-icon="info" aria-label="Controls" aria-controls="help"></button></div>
+<section class="panel" id="help" hidden>
+<h2>Explore Catasta</h2><p>Drag to orbit the building. Scroll or pinch to zoom. Use two fingers or hold Shift while dragging to pan.</p>
+<p>Select a number to move closer. Use the layers button to slide through eight floors or open the original plans.</p><p>Use the arrow keys to orbit, Home to reset and Esc to return.</p>
+</section>
+<dialog id="drawing"><div><span id="caption"></span><button id="dismiss" data-icon="close" aria-label="Close drawing"></button></div><img id="paper" alt="Floor plan for Catasta"></dialog>
+<div id="intro"><div><small>South End &nbsp; / &nbsp; Charlotte, NC</small><h1>Catasta</h1><div id="progress"></div><p id="status">Preparing the model</p></div><a href="../project.html?work=catasta#sheets">View drawings</a></div>
+</main>
+<script src="../daylight/canopy.js?v=3"></script><script src="../daylight/surfaces.js?v=3"></script><script src="../daylight/sprigs.js?v=3"></script>
+<script src="bounce.js?v=2"></script><script src="model.js?v=2"></script><script src="viewer.js?v=2"></script>
+</body></html>

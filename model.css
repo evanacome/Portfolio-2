@@ -1,0 +1,31 @@
+.study { --inset:clamp(22px,4vw,88px); height:100dvh; overflow:hidden; background:#f4f3ef; }
+.study [hidden] { display:none !important; }
+.study main { height:100%; position:relative; isolation:isolate; }
+#stage,#fallback { display:block; position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; outline-offset:-3px; }
+#stage:active { cursor:grabbing; }
+#fallback { pointer-events:none; object-fit:contain; height:64%; top:20%; cursor:auto; }
+.study .masthead { position:relative; pointer-events:none; }
+.study a { pointer-events:auto; gap:10px; }
+.study svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.identity3d { position:relative; pointer-events:none; margin-left:var(--inset); width:max-content; max-width:90%; }
+.identity3d h1 { font-weight:300; font-size:clamp(33px,3.7vw,76px); line-height:1.05; letter-spacing:-.052em; }
+.identity3d p { margin-top:10px; color:#545850; font-size:clamp(13px,1vw,17px); }
+#status,.instruments { position:absolute; left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap; }
+#status { bottom:9%; font-size:14px; color:var(--muted); }
+.instruments { bottom:max(env(safe-area-inset-bottom),3.8vh); }
+.hints { font-size:12px; color:#51554e; margin-bottom:14px; }
+.bar { display:inline-flex; width:max-content; padding:4px 8px; background:#ffffffed; border:1px solid #e6e3de; box-shadow:0 3px 16px #291a1212; border-radius:32px; }
+.bar button { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; }
+.bar button:hover,.bar [aria-pressed=true] { background:#edeee9; }
+#rotate[aria-pressed=false] .pause,#rotate[aria-pressed=true] .turn { display:none; }
+.study[data-zoom] .identity3d,.study[data-zoom] .hints { visibility:hidden; }
+.study[data-zoom] .masthead a { background:#fffffff0; padding-inline:14px; border-radius:24px; }
+@media(pointer:coarse),(max-height:560px){.hints{display:none}}
+@media(max-width:650px){
+  .study .link { font-size:11px; letter-spacing:.08em; gap:6px; }
+  .study .masthead nav { gap:14px; }
+  .study[data-zoom] .masthead a { padding-inline:9px; }
+  .identity3d { margin-top:2svh; }
+  .instruments { bottom:max(env(safe-area-inset-bottom),5vh); }
+}
+@media(max-height:540px){.identity3d{margin-top:0}.identity3d h1{font-size:26px}.identity3d p{display:none}.study .masthead{padding-block:8px}.bar button{height:36px;width:40px}}

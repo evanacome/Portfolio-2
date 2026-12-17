@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Evan Acome</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="journey.js"></script>
+  <script defer src="projects.js?v=47"></script>
+  <script defer src="sheets.js?v=40"></script>
+  <script defer src="chapters.js?v=42"></script>
+  <script defer src="extra-data.js?v=42"></script>
+  <script defer src="extra-pages.js?v=42"></script>
+  <script defer src="book.js?v=42"></script>
+  <script defer src="collection.js?v=42"></script>
+  <script defer src="project.js?v=40"></script>
+  <link rel="stylesheet" href="exhibition.css?v=3">
+  <link rel="stylesheet" href="book.css?v=42">
+  <link rel="stylesheet" href="extra-pages.css?v=42">
+  <link rel="stylesheet" href="collection.css?v=42">
+  <link rel="stylesheet" href="project-nav.css?v=41">
+</head>
+<body class="detail reading">
+  <header class="project-bar" hidden>
+    <div class="trail">
+      <a id="return" data-back href="index.html#projects">Projects</a>
+      <span class="divider" aria-hidden="true">/</span>
+      <span id="trail-name"></span>
+    </div>
+    <nav aria-label="Project views">
+      <a id="overview-tab" href="#overview">Overview</a>
+      <a id="to-book" href="#portfolio">Portfolio</a>
+      <a id="model" href="#model">Explore 3D</a>
+    </nav>
+  </header>
+  <main id="model-room" hidden></main>
+  <main id="reader" aria-label="Portfolio book">
+    <header class="book-head">
+      <a class="signature" href="index.html" aria-label="Evan Acome home">
+        <img src="assets/velare-linework.png" width="55" height="42" alt=""><span>Evan Acome</span>
+      </a>
+      <h1 id="book-name"></h1>
+      <nav aria-label="Project navigation">
+        <a id="book-back" data-back href="index.html#projects">All projects</a>
+        <a id="book-gallery" href="#photos">Gallery</a>
+        <a id="book-model">View in 3D</a>
+      </nav>
+    </header>
+    <div id="book-stage">
+      <div id="book-viewport">
+        <div id="paper" role="group" aria-label="Open book"></div>
+      </div>
+      <button id="book-prev" class="turn" aria-label="Previous page" title="Previous page (←)">
+        <svg viewBox="0 0 34 24" aria-hidden="true"><path d="M33 12H2m10-10L2 12l10 10"/></svg>
+      </button>
+      <button id="book-next" class="turn" aria-label="Next page" title="Next page (→)">
+        <svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 12H32M22 2l10 10-10 10"/></svg>
+      </button>
+    </div>
+    <div class="book-foot">
+      <div class="book-left">
+        <button id="toc-button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m4 0h13M2 12h3m4 0h13M2 19h3m4 0h13"/></svg>Contents
+        </button>
+        <span id="folio"></span>
+      </div>
+      <div class="story" aria-live="polite" aria-atomic="true">
+        <span id="story-name"></span>
+        <p id="story-note"></p>
+      </div>
+      <div class="book-tools">
+        <button id="format" title="Single page" aria-label="Single page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM12 5v14"/></svg>
+        </button>
+        <button id="smaller" title="Zoom out" aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg>
+        </button>
+        <button id="bigger" title="Zoom in" aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>
+        </button>
+        <button id="expand" title="Full screen" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <dialog id="book-contents" aria-label="Portfolio contents">
+      <div class="toc-head"><h2>Contents</h2>
+        <button id="close-toc" autofocus aria-label="Close contents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        </button>
+      </div>
+      <div id="chapters"></div>
+      <div class="toc-links"><a href="#sheets">Technical sheets</a><a id="following">Next project</a></div>
+    </dialog>
+  </main>
+  <main class="presentation">
+    <figure>
+      <button class="enlarge" type="button" aria-label="Enlarge image" aria-haspopup="dialog">
+        <img id="view" alt="" fetchpriority="high">
+        <span aria-hidden="true"></span>
+      </button>
+      <figcaption aria-live="polite">
+        <span id="caption"></span>
+        <span id="count"></span>
+      </figcaption>
+    </figure>
+    <section class="description">
+      <h1 id="title"></h1>
+      <p class="project-type" id="type"></p>
+      <div class="modes" role="group" aria-label="Overview images">
+        <button id="gallery" aria-controls="views">Renders</button>
+        <button id="drawings" aria-controls="views">Drawings</button>
+      </div>
+      <div id="views" role="group" aria-label="Select a view"></div>
+      <p id="text"></p>
+      <p id="context"></p>
+      <p id="credit" hidden></p>
+      <a class="next-link" id="next"></a>
+    </section>
+  </main>
+  <dialog id="full" aria-label="Enlarged project image">
+    <form method="dialog"><button class="close" aria-label="Close enlarged image" autofocus></button></form>
+    <div class="zoom-pane" tabindex="0" aria-label="Enlarged view"><img id="large" alt=""></div>
+    <div class="sheet-tools">
+      <button id="prev" aria-label="Previous image">Previous</button>
+      <span id="position" aria-live="polite"></span>
+      <button id="forward" aria-label="Next image">Next</button>
+      <button id="zoom" aria-pressed="false">Zoom in</button>
+    </div>
+  </dialog>
+</body>
+</html>

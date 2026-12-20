@@ -1,10 +1,10 @@
 "use strict";
 
 function openPortfolio(project) {
-  document.title = project.title + " | Extra Work | Evan Acome";
+  document.title = project.title + " | Studies | Evan Acome";
   document.getElementById("reader").setAttribute("aria-label", project.title + " portfolio");
   for (const link of document.querySelectorAll(".back-to-work")) {
-    link.href = "extra-work.html#" + project.id;
+    link.href = "studies.html#" + project.id;
   }
 
   const {pages, sections} = extraPages(project);
@@ -30,4 +30,4 @@ function openPortfolio(project) {
 const selected = new URLSearchParams(location.search).get("work");
 const project = extraProjects.find(item => item.id === selected);
 if (project) openPortfolio(project);
-else location.replace("extra-work.html");
+else location.replace("studies.html");

@@ -5,12 +5,19 @@
 .project-bar,.project-bar nav,.trail {display:flex;align-items:center}
 .project-bar {
   background:#fff;color:#161615;min-height:var(--bar-height);justify-content:space-between;
-  border-bottom:1px solid var(--rule);padding:0 var(--inset);font-size:clamp(15px,1.14vw,20px);letter-spacing:-.024em;
+  border-bottom:1px solid var(--rule);padding:0 var(--inset);font-size:clamp(.875rem,.98vw,1.125rem);letter-spacing:-.024em;
+  position:relative;z-index:5;
 }
-.project-bar nav {gap:clamp(18px,2.2vw,45px)}
+.project-bar nav {gap:clamp(14px,1.65vw,34px)}
+.more-views {display:none}
+#interactive-views {display:contents}
 .project-bar a,.next-link {color:#646460;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .project-bar a[aria-current],.project-bar a:hover,.next-link:hover {color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 .project-bar a:focus-visible {outline:1px dashed;outline-offset:3px}
+.project-bar.inverse {background:#0c0d0e;--ink:#fff;color:#fff;--rule:#292c2d}
+.project-bar.inverse :is(a,.more-views) {color:#d8d8d6}
+.project-bar.inverse :is(a[aria-current],a:hover,.more-views) {color:white}
+.project-bar.inverse #interactive-views {background:#0c0d0e}
 .trail {gap:1em}
 .trail a {color:#343431}
 .trail .divider {color:#a1a19d}
@@ -28,27 +35,39 @@
 #model-room iframe {border:0;display:block;width:100%;height:100%}
 @media(max-width:900px){
  .has-project .presentation {margin-top:24px;gap:30px}
- .project-bar {font-size:.9375rem}
+ .project-bar {font-size:.875rem}
  .trail {gap:.62em}
 }
-@media(max-width:670px){
+@media(max-width:760px){
  .has-project {--bar-height:89px}
  .project-bar {flex-direction:column;align-items:stretch;justify-content:center;gap:0}
  .project-bar nav {justify-content:space-between;gap:8px}
- .project-bar a {min-height:41px}
+ .project-bar a {min-height:44px}
  .trail {font-size:.9rem}
- .project-bar nav a {font-size:.96rem}
+ .project-bar nav {font-size:clamp(.875rem,3.8vw,.975rem)}
  .has-project .description h1 {font-size:clamp(38px,8vw,55px)}
  .has-project .presentation {margin-top:18px;gap:20px}
 }
-@media(max-width:350px){.project-bar nav a {font-size:.875rem}}
+@media(max-width:760px) and (min-height:521px), (max-width:670px){
+ .project-bar {padding-inline:clamp(14px,4.8vw,28px)}
+ .project-bar .more-views {display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;color:#545450;font:inherit;letter-spacing:inherit;background:none;border:0;padding:0}
+ .more-views::after {content:"+"}
+ .more-views[aria-expanded=true]::after {content:"−"}
+ .more-views:has(+ #interactive-views [aria-current]) {color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+ #interactive-views {display:none;position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--rule);border-right:0;padding:5px 22px;box-shadow:0 12px 18px #00000008}
+ .more-views[aria-expanded=true]+#interactive-views {display:grid}
+ #interactive-views a {min-height:48px}
+}
+@media(max-width:360px) {
+ .project-bar {padding-inline:12px}
+ .project-bar nav {font-size:.8125rem;gap:4px}
+}
 @media(orientation:landscape) and (max-height:520px) {
  .has-project {--bar-height:46px}
  .project-bar {flex-direction:row;align-items:center;justify-content:space-between;font-size:.875rem}
- .project-bar nav {gap:16px}
- .project-bar nav a {font-size:.875rem}
+ .project-bar nav {gap:clamp(10px,2vw,16px);font-size:.875rem}
  .has-project.reading #book-stage {margin-top:5px}
 }
-@media(orientation:landscape) and (max-height:520px) and (max-width:620px){
+@media(orientation:landscape) and (max-height:520px) and (max-width:760px){
  .trail :not(a) {display:none}
 }

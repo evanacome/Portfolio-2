@@ -19,6 +19,7 @@ header{left:var(--gap)}nav,#sunbar{right:var(--gap)}
 .circle{width:var(--chip);height:var(--chip)}
 nav svg,small,b{color:var(--tint)}b{font-weight:500;font-size:10px}
 .panel,aside{border-radius:17px;flex-direction:column;align-items:stretch;padding:19px;gap:0;width:256px;max-height:calc(100% - 165px);overflow:auto}
+#neighborhood{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;min-height:40px;background:var(--wash);border-radius:9px;margin:1px 0 8px}#neighborhood:hover{color:var(--tint)}
 #sceneMenu,#places{right:var(--gap);top:calc(max(var(--gap),env(safe-area-inset-top)) + 54px)}
 h2,p,h1{margin:0;font-weight:400}h2{font-size:22px;letter-spacing:-.043em;margin-bottom:11px}
 #places button,#sceneMenu label{display:flex;align-items:center;gap:16px;min-height:35px;justify-content:flex-start;text-align:left}
@@ -61,4 +62,5 @@ dialog::backdrop{background:#09191bcc}dialog button{margin-left:auto}
 body.focused #sunbar{top:61px;bottom:auto}body.menu-open #sunbar,body.panel-open #detail{display:none}
 .pin{width:29px;height:29px}
 }
-@media(max-height:560px){:root{--gap:8px;--base:6px;--chip:36px}#detail{padding:12px;max-height:57%;bottom:58px;width:220px}#detail h2{font-size:20px}#detail p{font-size:11px}#detail footer{margin-top:4px}#sceneMenu,#places{max-height:65%}#intro h1{font-size:44px}}
+@media(max-height:560px){:root{--gap:8px;--base:6px;--chip:36px}#detail{padding:12px;max-height:57%;bottom:58px;width:220px}#detail h2{font-size:20px}#detail p{font-size:11px}#detail footer{margin-top:4px}#neighborhood{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;min-height:40px;background:var(--wash);border-radius:9px;margin:1px 0 8px}#neighborhood:hover{color:var(--tint)}
+#sceneMenu,#places{max-height:65%}#intro h1{font-size:44px}}

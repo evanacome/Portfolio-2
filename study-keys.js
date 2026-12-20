@@ -84,26 +84,7 @@ function studyKey(spec,part,values) {
     if(part===3)path([[31,33],[83,33]],hot,2);
     else path(series,part===0?hot:silver,1.1);
   } else if(spec.kind==="timber"){
-    if(part===1){
-      const n=8+Math.floor(values[0]/2);
-      seq(n,t=>{
-        const a=57+(t-.5)*Math.min(110,values[2]),b=57+55*cos(t*PI+values[1]*PI/180);
-        path(seq(8,u=>[a+(b-a)*u,1+u*38+values[3]*u*(1-u)]),t>.47&&t<.64?hot:silver,.68,.84);
-      });
-    }else{
-      // Trace the centre axis of each real member in this frame.
-      const lines=[];
-      for(const [p,...axes] of [...studyShapes.wood,...studyShapes.flats]){
-        const high=(p[2]<-1.07&&p[0]<.32)||(p[0]<-.62&&p[1]>.55);
-        if((high?0:p[0]>.4?3:2)!==part)continue;
-        const a=axes.sort((u,v)=>Math.hypot(...v)-Math.hypot(...u))[0];
-        lines.push([-1,1].map(d=>{
-          const [x,y,z]=timberTransform(p.map((v,i)=>v+a[i]*d),values);
-          return [x-.58*z,-y+.25*z+.16*x];
-        }));
-      }
-      miniature(lines,false);
-    }
+    miniature(timberStudy.key(values,part),false);
   } else if(spec.kind==="rooms"){
     const zone=["Upper pieces","Side pieces","","Lower pieces"][part];
     const pieces=roomPlates[spec.room].faces.filter(f=>part===2?f.active:zone===f.zone);

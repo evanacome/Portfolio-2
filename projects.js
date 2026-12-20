@@ -91,6 +91,7 @@ function projectLink(project) {
   return "project.html?work=" + encodeURIComponent(project.slug);
 }
 function modelLink(project) {
-  return ["sana-nova","velare","wave-station","paramorphic","catasta","water-cherry"].includes(project.slug) ? project.slug + "/index.html?v=35" :
+  if (project.slug === "catasta") return "catasta/index.html?v=54";
+  return ["sana-nova","velare","wave-station","paramorphic","water-cherry"].includes(project.slug) ? project.slug + "/index.html?v=35" :
     "model.html?work=" + encodeURIComponent(project.slug);
 }

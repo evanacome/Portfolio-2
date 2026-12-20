@@ -191,19 +191,25 @@ h2 { font-size: var(--head); font-weight: 600; letter-spacing: -.064em; line-hei
 .bio-text .text-link { display: inline-block; margin-top: .4em; }
 .text-link:hover { color: var(--grey); }
 #cv { display: grid; grid-template-columns: 1fr 2.17fr; column-gap: 4vw; }
-#cv > h2 { grid-row: 1 / span 3; }
+#cv > h2 { grid-row: 1 / span 4; font-size:calc(var(--head) * .8); color:#373735; font-weight:500; }
 #cv > section { grid-column: 2; }
-#cv > section + section { margin-top: 64px; }
-#cv .label { font-size: clamp(16px,1.28vw,22px); letter-spacing: -.02em; font-weight: 500; margin-bottom: 14px; }
-#cv article { border-top: 1px solid var(--rule); padding-block: 23px; }
+#cv > section + section { margin-top: clamp(38px,3.6vw,56px); }
+#cv .label { font-size:clamp(16px,1.18vw,20px); letter-spacing:-.02em; font-weight:500; margin-bottom:14px; color:#333330; }
+#cv article { border-top: 1px solid var(--rule); padding-block: 18px; }
 #cv article:last-child { padding-bottom: 0; }
 #cv article div { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
-#cv article span, #cv .role { font-size: clamp(14px,1.07vw,19px); color: var(--grey); }
+#cv article span, #cv .role { font-size:clamp(14px,1vw,17px); color:var(--grey); }
 #cv article span { white-space: nowrap; }
-#cv h3 { font-size: clamp(24px, 2.1vw, 42px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
-#cv p { max-width: 61ch; font-size: clamp(16px, 1.12vw, 21px); line-height: 1.48; letter-spacing: -.012em; margin-top: 12px; }
+#cv h3 { font-size:clamp(20px,1.55vw,28px); font-weight:400; line-height:1.2; letter-spacing:-.033em; color:#393936; }
+#cv p,#cv li { font-size:clamp(15px,1.06vw,18px); color:#575753; line-height:1.5; letter-spacing:-.01em; text-wrap:pretty; }
+#cv p { max-width:67ch; margin-top:8px; }
 #cv .role { margin-top: 6px; }
-#cv .honors h3 { font-size: clamp(19px, 1.6vw, 32px); }
+#cv .honors h3 { font-size:clamp(17px,1.28vw,23px); }
+#cv ul { margin:0; padding:0; list-style:none; }
+#cv li { border-top:1px solid var(--rule); padding:14px 0; }
+#cv li:last-child { padding-bottom:0; }
+#cv .text-link { text-decoration-color:#aaa9a4; }
+#cv .text-link:hover { color:var(--black); text-decoration-color:currentColor; }
 #cv .honors article { scroll-margin-block-start: 12svh; }
 #cv .honors article:target h3 { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 footer { padding: 32px 0; font-size: 15px; letter-spacing: -.02em; }

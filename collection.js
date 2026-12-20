@@ -10,7 +10,7 @@ function portfolioCollection() {
     });
   }
   projects.forEach((work, i) => append(work, projectPages(work), i === 0 ? "Projects" : null));
-  extraProjects.forEach((work, i) => append(work, extraPages(work), i === 0 ? "Extra Work" : null));
+  extraProjects.forEach((work, i) => append(work, extraPages(work), i === 0 ? "Studies" : null));
   return {pages, sections};
 }
 
@@ -22,10 +22,10 @@ function openCollection() {
   byId("reader").setAttribute("aria-label", "Full portfolio");
   document.querySelector(".book-head .signature span").textContent = "Evan Acome / Portfolio";
   byId("book-back").textContent = "Projects";
-  byId("book-gallery").textContent = "Project book";
+  byId("book-gallery").textContent = "Project Book";
   const workIndex = document.querySelector(".toc-links a");
-  workIndex.href = "extra-work.html";
-  workIndex.textContent = "Extra Work";
+  workIndex.href = "studies.html";
+  workIndex.textContent = "Studies";
   byId("following").href = "index.html";
   byId("following").textContent = "Home";
 
@@ -42,8 +42,8 @@ function openCollection() {
       byId("book-gallery").href = work.id
         ? bookLinkFor(work.id) + "#" + (offset + 1)
         : projectLink(work) + "&page=" + (offset + 1);
-      byId("book-model").href = work.id ? "extra-work.html#" + work.id : projectLink(work) + "#model";
-      byId("book-model").textContent = work.id ? "Extra Work" : "Explore 3D";
+      byId("book-model").href = work.id ? "studies.html#" + work.id : projectLink(work) + "#model";
+      byId("book-model").textContent = work.id ? "Studies" : "3D Model";
       const hash = "#" + (index + 1);
       if (location.hash !== hash && (index || location.hash)) history.replaceState(history.state, "", hash);
     }

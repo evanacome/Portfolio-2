@@ -1,16 +1,15 @@
 (() => {
   const extra = key => "assets/extra/" + key + ".webp";
   const drawing = key => "drawings/" + key + ".webp";
-  const book = (key, page) => "extra-book.html?work=" + key + "#" + page;
   const room = i => "assets/investigations/attention-" + i + ".jpg";
   // Each image carries its own observation. The cover can be any image in the study.
   const items = [
     {
-      name:"A curtain on Tryon", source:"Velare", group:"Geometry", medium:"Interactive drawing",
+      name:"A curtain on Tryon", source:"Velare", tags:["Drawings","Research"], medium:"Interactive drawing",
       cover:"assets/velare-linework.png", ratio:1.32, lab:true
     },
     {
-      name:"Designed Friction", source:"Diploma research", group:"Perception", medium:"Perspective drawing",
+      name:"Designed Friction", source:"Diploma research", tags:["Research","Drawings"], medium:"Perspective drawing",
       ratio:.75, process:"One-point perspective studies in Illustrator",
       images:[
         [room(1),"Classroom · Procession","What makes someone slow down at the threshold? I broke the floor into a sequence of orange planes and drew them toward a single vanishing point."],
@@ -19,8 +18,8 @@
       ]
     },
     {
-      name:"Contour in wire", cover:"assets/investigations/handbox.svg", source:"Handbox", group:"Making", medium:"Wire and light", ratio:1.12,
-      process:"Wire, light and translucent panels · Fall 2022", link:book("handbox",1),
+      name:"Contour in wire", cover:"assets/investigations/handbox.svg", source:"Handbox", id:"handbox", tags:["Fabrication","Academic"], medium:"Wire and light", ratio:1.12,
+      process:"Wire, light and translucent panels · Fall 2022",
       images:[
         [extra("handbox-3"),"Drawing in space","I bent wire along the contours of my hand. Lifting the line off the paper gave it a second outline in shadow."],
         [extra("handbox-2"),"The first line","The drawing follows the ridges of the knuckles and the spaces between the fingers."],
@@ -29,8 +28,8 @@
       ]
     },
     {
-      name:"From screen to seat", cover:"assets/investigations/garden-walk.svg?v=43", source:"Spirit Square Garden Walk", group:"Geometry", medium:"Grasshopper",
-      process:"Rhino and Grasshopper · Research with Thomas Schmidt · Summer 2026", ratio:.85, link:book("garden-walk",3),
+      name:"From screen to seat", cover:"assets/investigations/garden-walk.svg?v=43", source:"Spirit Square Garden Walk", id:"garden-walk", tags:["Research","Drawings"], medium:"Grasshopper",
+      process:"Rhino and Grasshopper · Research with Thomas Schmidt · Summer 2026", ratio:.85,
       images:[
         [extra("garden-walk-3"),"A bend in the screen","I varied the height and spacing of the ribs along the garden walk. A bend near the ground makes room to sit."],
         [extra("garden-walk-4"),"Setting the rules","The Grasshopper definition connects the profile of a rib to its position along the walk."],
@@ -39,8 +38,8 @@
       ]
     },
     {
-      name:"Folding a threshold", cover:"assets/investigations/confessionals.svg", source:"Cardboard Confessionals", group:"Making", medium:"Cardboard", ratio:.93,
-      process:"With Jack, Andrew, Lysander and Winni · Fall 2023", link:book("confessionals",1),
+      name:"Folding a threshold", cover:"assets/investigations/confessionals.svg", source:"Cardboard Confessionals", id:"confessionals", tags:["Fabrication","Built Work"], medium:"Cardboard", ratio:.93,
+      process:"With Jack, Andrew, Lysander and Winni · Fall 2023",
       images:[
         [extra("confessionals-1"),"A sliver of light","We aligned the opening between two tapered walls with the long axis of the salon. A passerby comes into view for a moment."],
         [extra("confessionals-2"),"Crease and seam","Folding a flat sheet gave the wall depth. Each seam records the change in its direction."],
@@ -49,8 +48,8 @@
       ]
     },
     {
-      name:"Branching from a street", cover:"assets/investigations/mercato.svg?v=43", source:"Mercato Palinsesto", group:"Geometry", medium:"Structural studies",
-      ratio:1.24, process:"With Calla Smith and Hilleary Wray · Rome · Spring 2026", link:book("mercato",3),
+      name:"Branching from a street", cover:"assets/investigations/mercato.svg?v=43", source:"Mercato Palinsesto", id:"mercato", tags:["Academic","Drawings"], medium:"Structural studies",
+      ratio:1.24, process:"With Calla Smith and Hilleary Wray · Rome · Spring 2026",
       images:[
         [extra("mercato-8"),"Branching columns","The columns spread overhead to carry a timber canopy. Between them, the open ground continues the path down to the river."],
         [extra("mercato-3"),"Via Giulia","We used the street’s vanishing point to set the angle of the first branches."],
@@ -59,7 +58,7 @@
       ]
     },
     {
-      name:"Timber and tension", source:"Paramorphic", group:"Making", medium:"Full-scale tests", ratio:1.16, coverIndex:1,
+      name:"Timber and tension", source:"Paramorphic", tags:["Fabrication","Built Work"], medium:"Full-scale tests", ratio:1.16, coverIndex:1,
       process:"Design-build studio · Fall 2025", link:"project.html?work=paramorphic&view=study#model", action:"Explore the 3D studies",
       images:[
         [drawing("paramorphic-4"),"Testing at full scale","Working with the frames at full scale let us check them against a body in motion. Could someone sit, reach or demonstrate an experiment?"],
@@ -69,8 +68,8 @@
       ]
     },
     {
-      name:"A ridge by the river", cover:"assets/investigations/rise.svg", source:"The Rise", group:"Perception", medium:"Memorial study", ratio:1.25,
-      process:"UNC Charlotte · Chimney Rock, NC · Summer 2026", link:book("the-rise",1),
+      name:"A ridge by the river", cover:"assets/investigations/rise.svg", source:"The Rise", id:"the-rise", tags:["Built Work","Fabrication"], medium:"Memorial study", ratio:1.25,
+      process:"UNC Charlotte · Chimney Rock, NC · Summer 2026",
       images:[
         [extra("the-rise-4"),"Tracing the ridge","We traced the mountain profile with vertical ribs. Their changing height wraps a place to sit while leaving a view toward the Broad River."],
         [extra("the-rise-3"),"At the riverbank","The section follows the ground from the village to the water, placing the memorial between the two."],
@@ -78,7 +77,7 @@
       ]
     },
     {
-      name:"Light along the garden", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", group:"Perception", medium:"Sun and section", ratio:1.05,
+      name:"Light along the garden", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", tags:["Drawings","Academic"], medium:"Sun and section", ratio:1.05,
       process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery", link:"project.html?work=sana-nova&page=7",
       images:[
         [drawing("sana-nova-17"),"Solstice","The sun path traces the exposure of the two wings around a garden that stays open to the neighborhood."],
@@ -88,6 +87,25 @@
       ]
     }
   ];
+  // Keep the original study drawings and captions, then add the remaining
+  // photographs and sheets from the corresponding project to that same reader.
+  items.splice(6,0,{
+    id:"interstice", source:"Interstice", name:"Light at the stair",
+    tags:["Academic","Drawings"], medium:"Affordable housing", cover:extra("interstice-2"),
+    ratio:1.26, images:[]
+  });
+  for (const item of items) {
+    if(!item.id)continue;
+    const work=extraProjects.find(p=>p.id===item.id);
+    item.link=bookLinkFor(work.id);
+    item.action="Project Book";
+    item.process=[work.place,work.term,work.credit].join(" · ");
+    views[work.id].forEach((caption,i)=>{
+      const url=extra(work.id+"-"+(i+1));
+      if(item.images.some(([src])=>src===url))return;
+      item.images.push([url,caption,i===0?work.text:""]);
+    });
+  }
   const get = id => document.getElementById(id);
   const archive = get("archive"), viewer = get("study-reader");
   const area = viewer.querySelector(".study-image"), image = area.firstElementChild;
@@ -100,29 +118,41 @@
     }
   });
   for (const item of items) {
-    const card=document.createElement("button");
+    const card=document.createElement("article");
     card.className="specimen";
-    card.dataset.group=item.group;
-    card.setAttribute("aria-haspopup","dialog");
-    card.innerHTML='<span class="specimen-art"><img alt=""></span><span class="specimen-name"></span><span class="specimen-medium"></span>';
+    card.innerHTML='<button type="button" aria-haspopup="dialog"><span class="specimen-art"><img alt=""></span><span class="specimen-name"></span><span class="specimen-medium"></span></button>';
+    const trigger=card.firstElementChild;
     const picture=card.querySelector("img");
     picture.loading=archive.children.length<3 ? "eager" : "lazy";
     picture.src=item.cover || item.images[item.coverIndex||0][0];
     picture.parentElement.style.aspectRatio=item.ratio;
-    card.querySelector(".specimen-name").textContent=item.name;
-    card.querySelector(".specimen-medium").textContent=item.medium;
-    if (item.lab) card.dataset.velare="";
-    else card.onclick=()=>open(item);
+    card.querySelector(".specimen-name").textContent=item.id?item.source:item.name;
+    card.querySelector(".specimen-medium").textContent=item.id?item.name:item.medium;
+    if (item.lab) trigger.dataset.velare="";
+    else trigger.onclick=()=>open(item);
+    if(item.id){
+      const link=document.createElement("a");
+      link.href=item.link;
+      link.textContent="Project Book ↗";
+      link.setAttribute("aria-label","Open "+item.source+" project book");
+      card.append(link);
+    }
     archive.append(card);
     observer.observe(card);
   }
   const filters=[...document.querySelectorAll(".switch button")];
+  const select=document.createElement("select");
+  select.className="study-filter";
+  select.setAttribute("aria-label","Filter studies");
+  filters.forEach((b,i)=>select.add(new Option(i?b.textContent:"All studies",String(i))));
+  select.onchange=()=>filters[select.selectedIndex].click();
+  filters[0].parentElement.after(select);
   filters.forEach((button,i)=>button.onclick=()=>{
     filters.forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
-    for (const tile of archive.children) tile.hidden = i!==0 && tile.dataset.group!==button.textContent;
+    select.selectedIndex=i;
+    items.forEach((item,n)=>archive.children[n].hidden=i!==0&&!item.tags.includes(button.textContent));
   });
-  // The review link opens the existing Geometry filter. Plain Studies links keep showing all work.
-  if (location.hash === "#geometry") filters.find(button => button.textContent === "Geometry")?.click();
+  if (location.hash === "#geometry") filters.find(button => button.textContent === "Drawings")?.click();
   let study, at, touch;
   function open(item) {
     study=item;
@@ -152,6 +182,15 @@
   if(location.hash==="#designed-friction"&&journey.origin?.label==="Computation"){
     viewer.addEventListener("close",()=>history.back(),{once:true});
   }
+  function openLinkedStudy(){
+    const item=items.find(i=>i.id && i.id===location.hash.slice(1));
+    if(item)open(item);
+  }
+  if(!journey.previous)openLinkedStudy();
+  window.addEventListener("hashchange",openLinkedStudy);
+  viewer.addEventListener("close",()=>{
+    if(study?.id && location.hash==="#"+study.id)history.replaceState(history.state,"",location.pathname+location.search);
+  });
   if(location.hash==="#designed-friction"&&!journey.previous){
     const study=items.find(item=>item.name==="Designed Friction");
     if(study)requestAnimationFrame(()=>{
@@ -166,8 +205,11 @@
     image.alt=study.source+", "+title;
     get("study-name").textContent=title;
     get("observation").textContent=note;
+    get("observation").hidden=!note;
     image.src=src;
     [...picks.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(at===j)));
+    const thumb=picks.children[at];
+    picks.scrollLeft=thumb.offsetLeft-(picks.clientWidth-thumb.offsetWidth)/2;
     zoom(false);
   }
   function zoom(on,event) {

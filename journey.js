@@ -22,24 +22,24 @@ const journey=(()=>{
     for(const {name,get} of archive)p[name]=get();
     put({position:p,originView:origin});
   }
-  const label=()=>{
+  const label=link=>{
     if(document.getElementById("plate-reader")?.open)return "Drawing";
     if(page==="computation.html"||document.querySelector("#axon[open]"))return "Computation";
     if(page==="studies.html")return "Studies";
-    if(page==="extra-work.html")return "Extra Work";
+    if(page==="extra-work.html")return "Studies";
     if(page==="project.html")return document.body.classList.contains("collection")?"Full Portfolio":"Project";
-    const start=document.querySelector("#projects"),about=document.querySelector("#about");
-    if(about?.getBoundingClientRect().top<innerHeight*.46)return "About";
-    if(document.querySelector("#computations")?.getBoundingClientRect().top<innerHeight*.46)return "Computation";
-    return start&&start.getBoundingClientRect().top<innerHeight*.64?"Projects":"Home";
+    // Two sections can share a viewport. Return to the one that opened the link.
+    const names={about:"About",projects:"Projects",computations:"Computation",models:"3D Models",cv:"CV"};
+    if(link?.closest(".masthead,#site-menu"))return "Home";
+    return names[link?.closest("main > section, #catalog > section")?.id] || "Home";
   };
-  function prepare(href){
+  function prepare(href,link){
     const dest=new URL(href,location.href);
     if(dest.pathname===location.pathname&&dest.search===location.search)return;
     if(!/\/(?:extra-book|project|extra-work|studies|computation)\.html$/.test(dest.pathname)||dest.origin!==location.origin)return;
     keep();
     try{
-      sessionStorage.setItem(key,JSON.stringify({to:dest.href,time:Date.now(),origin:{label:label(),href:location.href}}));
+      sessionStorage.setItem(key,JSON.stringify({to:dest.href,time:Date.now(),origin:{label:label(link),href:location.href}}));
     }catch{}
   }
   function backLink(link){
@@ -57,7 +57,7 @@ const journey=(()=>{
     if(link.hasAttribute("data-back")&&origin&&history.length>1){
       e.preventDefault();history.back();return;
     }
-    prepare(link.href);
+    prepare(link.href,link);
   });
   document.addEventListener("DOMContentLoaded",()=>{
     document.querySelectorAll("[data-back]").forEach(backLink);

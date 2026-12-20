@@ -71,6 +71,10 @@ function renderProject() {
   document.body.classList.add("has-project");
   el("trail-name").textContent=project.title;
   el("return").href="index.html#"+project.slug;
+  if (params.get("from") === "models") {
+    el("return").href = "index.html#models";
+    el("return").textContent = "3D Models";
+  }
   el("next").href=projectLink(next)+"#overview";
   el("next").textContent="Next project · "+next.title;
   el("following").title=next.title;
@@ -87,41 +91,91 @@ function renderProject() {
   });
   const book=createBook(project,next,i=>{page=i});
   el("following").href=projectLink(next)+"#portfolio";
-  function launchModel(){
+  const nav=bar.querySelector("nav");
+  const tabs=new Map([["overview",el("overview-tab")],["portfolio",el("to-book")],["model",el("model")]]);
+  const more=document.createElement("button");
+  const extras=document.createElement("div");
+  extras.id="interactive-views";
+  function addView(id,name) {
+    const link=document.createElement("a");
+    link.href="#"+id;
+    link.textContent=name;
+    tabs.set(id,link);
+    extras.append(link);
+  }
+  if (["sana-nova","wave-station","velare","catasta","paramorphic"].includes(slug)) addView("walkthrough","Walkthrough");
+  if (["sana-nova","wave-station","velare","paramorphic"].includes(slug)) addView("computation","Computation");
+  function expand(on) { more.setAttribute("aria-expanded",String(on)) }
+  if (extras.childElementCount===1) {
+    nav.append(extras.firstElementChild);
+  } else if (extras.childElementCount) {
+    more.type="button";
+    more.className="more-views";
+    more.setAttribute("aria-controls",extras.id);
+    more.textContent="More";
+    expand(false);
+    nav.append(more,extras);
+    more.onclick=()=>expand(more.getAttribute("aria-expanded")!=="true");
+    document.addEventListener("click",e=>{if(!more.contains(e.target))expand(false)});
+    document.addEventListener("focusin",e=>{if(!nav.contains(e.target))expand(false)});
+    nav.addEventListener("keydown",e=>{
+      if(e.key==="Escape"&&more.getAttribute("aria-expanded")==="true"){
+        expand(false);
+        more.focus();
+      }
+    });
+    window.addEventListener("blur",()=>expand(false));
+  }
+  function launchScene(name,modelView){
     if(frame)return;
-    const target=new URL(modelLink(project),location.href);
-    target.searchParams.set("embedded","1");
-    for(const key of ["moment","view"]){
-      const value=params.get(key);
-      if(value)target.searchParams.set(key,value);
+    let target;
+    if (name==="walkthrough") {
+      target=new URL("walks/"+slug+".html",location.href);
+    } else if (name==="computation") {
+      target=new URL("computation.html?study="+slug,location.href);
+    } else {
+      target=new URL(modelLink(project),location.href);
+      target.searchParams.set("embedded","1");
+      for(const key of ["moment","view"]){
+        const value=modelView?modelView[key]:params.get(key);
+        if(value)target.searchParams.set(key,value);
+      }
     }
     frame=document.createElement("iframe");
-    frame.title=project.title+" interactive model";
+    frame.title=project.title+" "+tabs.get(name).textContent;
     frame.allowFullscreen=true;
     frame.src=target.href;
     room.append(frame);
   }
-  function route(hash,change=true){
-    const nextView=hash==="#model"?"model":["#sheets","#photos","#overview"].includes(hash)?"overview":"portfolio";
+  function route(hash,change=true,modelView){
+    if (change && hash==="#overview" && view!=="overview" && mode==="drawings") hash="#sheets";
+    const nextView=tabs.has(hash.slice(1))?hash.slice(1):["#sheets","#photos"].includes(hash)?"overview":"portfolio";
     if(mode)seen[mode]=active;
     if(view==="overview"&&nextView!=="overview")priorY=scrollY;
     if(full.open)full.close();
-    const reading=nextView==="portfolio",exploring=nextView==="model";
+    const reading=nextView==="portfolio",exploring=!reading&&nextView!=="overview";
     if(change&&hash!==location.hash)history.replaceState(history.state,"",hash);
     document.body.classList.toggle("reading",reading);
     document.body.classList.toggle("exploring",exploring);
     main.hidden=nextView!=="overview";
     room.hidden=!exploring;
-    // Deactivate the heavy WebGL scene whenever it leaves the screen.
-    if(!exploring&&frame){frame.remove();frame=null}
-    for(const [i,id] of ["overview-tab","to-book","model"].entries()){
-      if(nextView===["overview","portfolio","model"][i])el(id).setAttribute("aria-current","page");
-      else el(id).removeAttribute("aria-current");
+    // Only one WebGL scene or interactive drawing may run at a time.
+    if(view!==nextView&&frame){frame.remove();frame=null}
+    for(const [id,link] of tabs){
+      if(nextView===id)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
     }
-    document.title=project.title+" | "+(reading?"Portfolio":exploring?"Explore 3D":"Overview")+" | Evan Acome";
+    const title=tabs.get(nextView).textContent;
+    const secondary=extras.contains(tabs.get(nextView));
+    more.textContent=secondary?title:"More";
+    more.setAttribute("aria-label",secondary?"More views, current view "+title:"More views");
+    bar.classList.toggle("inverse",nextView==="computation");
+    if(extras.contains(document.activeElement)&&more.offsetWidth)more.focus({preventScroll:true});
+    expand(false);
+    document.title=project.title+" | "+title+" | Evan Acome";
     book.setVisible(reading,start);
     if(reading)start=undefined;
-    if(exploring)launchModel();
+    if(exploring)launchScene(nextView,modelView);
     if(nextView==="overview"){
       const name=hash==="#sheets"?"drawings":"gallery";
       if(mode!==name){switchMode(name);if(seen[name])showView(seen[name])}
@@ -139,6 +193,13 @@ function renderProject() {
   window.addEventListener("hashchange",()=>route(location.hash,false));
   window.addEventListener("message",event=>{
     if(!frame||event.source!==frame.contentWindow)return;
+    if(view==="computation" && event.data?.projectView==="#model"){
+      route("#model",true,event.data.modelView);
+      return;
+    }
+    if(view==="computation" && event.data?.projectView==="#portfolio" && Number.isSafeInteger(event.data.page)){
+      start=event.data.page-1;
+    }
     if(["#overview","#portfolio","#sheets"].includes(event.data?.projectView))route(event.data.projectView);
   });
   journey.remember("project",()=>({page,priorY,seen:{...seen,[mode]:active}}),()=>{});

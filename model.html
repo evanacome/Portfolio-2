@@ -13,6 +13,7 @@
     }
     if (route.get("work") === "catasta") {
       route.delete("work");
+      route.set("v","54");
       location.replace("catasta/index.html" + (route.size ? "?" + route.toString() : "") + location.hash);
     }
     // Preserve bookmarks to the original shared Paramorphic viewer.

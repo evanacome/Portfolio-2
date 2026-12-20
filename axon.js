@@ -56,13 +56,23 @@ const openAssembly=(()=>{
     bench?.stop();bench=null;
     variables.replaceChildren();
     dialog.classList.toggle("has-variables",!!spec.kind);
-    values=(spec.controls||[]).map((c,i)=>saved?.[i]??c[3]);
-    if(!spec.tower)bench=experiment.mount(variables,spec,values,()=>{
+    const changed=()=>{
       if(!model)return;
       if(motion?.kind==="open")finishMotion();
       if(!notes.hidden)updateKeys();
       update();
-    });
+    };
+    if(spec.kind==="timber"){
+      values=saved?.slice()||[];
+      bench=timberStudy.mount(variables,values,changed,()=>{
+        if(!model)return;
+        finishMotion();motion=null;typing=0;focus=-1;markFocus();notes.hidden=true;
+        state=fresh();draw();
+      },draw);
+    }else{
+      values=(spec.controls||[]).map((c,i)=>saved?.[i]??c[3]);
+      if(!spec.tower)bench=experiment.mount(variables,spec,values,changed);
+    }
   }
   function setupFacade(mesh,restore){
     bench=facade=facadeLab(dialog,variables,mesh,restore?.facade,{
@@ -93,7 +103,7 @@ const openAssembly=(()=>{
   function label() {
     const amount=state.amount;
     const wrapped=!!model&&amount===0&&!motion;
-    invite.hidden=!wrapped;
+    invite.hidden=!wrapped||!!bench?.weave;
     toggle.disabled=!!motion;
     if(wrapped){
       const part=spec.tower?"tower":spec.kind.startsWith("room")?"room":"model";
@@ -108,8 +118,10 @@ const openAssembly=(()=>{
       const phase=motion?.kind==="intro"?state.phase:null;
       q("#axon-state").textContent=phase!=null?data[phase<.24?0:phase<.59?1:2]:amount>.99?spec.subject:amount>.01?"Process study":studyTitles[work.slug].slice(0,2).join(" ");
     }
-    if(wrapped&&spec.kind&&!q(".model-grip").hidden){
-      const tip={room:"Drag the eye point",rooms:"Drag the eye point",screen:"Drag the sun point",station:"Drag the roof point",ridge:"Drag the ridge point",timber:"Drag the frame point"};
+    if(wrapped&&spec.kind==="timber"){
+      q("#axon-state").textContent=bench.weave?.label||"Drag a timber tip";
+    }else if(wrapped&&spec.kind&&!q(".model-grip").hidden){
+      const tip={room:"Drag the eye point",rooms:"Drag the eye point",screen:"Drag the sun point",station:"Drag the roof point",ridge:"Drag the ridge point"};
       q("#axon-state").textContent=tip[spec.kind];
     }
     if(spec.kind==="room"){
@@ -264,7 +276,7 @@ const openAssembly=(()=>{
       drawing.style.height=viewport===h?"":viewport+"px";
       drawing.style.bottom="auto";
       if(drawing.height!==Math.round(viewport*pixel))drawing.height=Math.round(viewport*pixel);
-      pose=processDrawing.draw(drawing,spec,{...state,values,playing:motion?.kind==="intro"},w,viewport,narrow.matches,focus);
+      pose=processDrawing.draw(drawing,spec,{...state,values,weave:bench.weave,playing:motion?.kind==="intro"},w,viewport,narrow.matches,focus);
       const edge=Math.max(0,(w-Math.min(w*.94,h*700/1340))*.5);
       drawing.style.clipPath=state.opening?"inset(0 "+(edge*state.opening)+"px)":"";
       bench.locate(pose.grip,!!motion||focus>=0);guides();label();return;
@@ -349,6 +361,9 @@ const openAssembly=(()=>{
       state.shellOnly=true;draw();queue();return;
     }
     if(reduced.matches||!fromCard){motion=null;draw();return;}
+    if(spec.kind==="timber"){
+      motion=null;bench.start();draw();return;
+    }
     state.amount=0;[state.yaw,state.pitch]=spec.front;
     state.opening=fromCard===true?1:0;
     motion={kind:"open",duration:980,target:0,elapsed:0,opening:state.opening};draw();queue();
@@ -356,6 +371,7 @@ const openAssembly=(()=>{
   function spreadTo(target){
     if(!model)return;
     if(motion)finishMotion();
+    bench?.whole?.();
     motion=null;typing=0;focus=-1;markFocus();notes.hidden=true;
     if(target===1&&state.amount===0&&spec.kind){
       const duration={station:4700,timber:3150,ridge:4030,rooms:3800,room:3680,screen:2550}[spec.kind];
@@ -384,9 +400,11 @@ const openAssembly=(()=>{
   }
   let paint=0;
   replay.onclick=()=>{
-    if(spec.kind!=="timber"||reduced.matches)return play();
+    if(spec.kind!=="timber")return play();
+    if(reduced.matches){bench?.whole?.();return play()}
     if(!model)return;
     focus=-1;markFocus();typing=0;notes.hidden=true;
+    bench?.whole?.();
     state={...fresh(),amount:0};
     motion={kind:"cycle",duration:6500,target:0,elapsed:0};
     draw();queue();
@@ -395,6 +413,7 @@ const openAssembly=(()=>{
   toggle.onclick=()=>{if(model)spreadTo(state.amount>.5?0:1);};
   spread.oninput=()=>{
     if(!model)return;
+    bench?.whole?.();
     const v=Number(spread.value)/100;
     finishMotion();state.amount=v;focus=-1;markFocus();
     if(v>.1){if(notes.hidden)reveal(false);}else notes.hidden=true;
@@ -417,20 +436,21 @@ const openAssembly=(()=>{
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onpointerdown=e=>{
     if(!model)return;
+    if(!motion&&!points.size&&bench?.pick?.(e))return;
     const tap=!motion&&state.amount===0&&!points.size&&!e.shiftKey&&e.button===0;
     if(points.size)for(const p of points.values())p.tap=false;
     finishMotion();update();
     canvas.setPointerCapture(e.pointerId);
     points.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button>0,tap,travel:0});
   };
-  canvas.onlostpointercapture=canvas.onpointercancel=e=>points.delete(e.pointerId);
+  canvas.onlostpointercapture=canvas.onpointercancel=e=>{bench?.release?.(e);points.delete(e.pointerId)};
   canvas.onpointerup=e=>{
     const p=points.get(e.pointerId);
     points.delete(e.pointerId);
     if(p?.tap&&p.travel<6&&state.amount===0)spreadTo(1);
   };
   canvas.onpointermove=e=>{
-    const old=points.get(e.pointerId);if(!old)return;
+    const old=points.get(e.pointerId);if(!old)return bench?.move?.(e);
     const x=e.clientX,y=e.clientY,dx=x-old.x,dy=y-old.y;
     old.travel+=Math.hypot(dx,dy);
     if(old.tap&&old.travel<6)return;
@@ -462,7 +482,7 @@ const openAssembly=(()=>{
       journey.go(spec.room?"studies.html?room="+spec.room+"#designed-friction":work.book);
       return;
     }
-    const collection=computationWorks.filter(p=>!p.book);
+    const collection=dialog.classList.contains("project-study")?[work]:computationWorks.filter(p=>!p.book);
     openPlates(collection.map(work=>({work,sheet:studies[work.slug].computation})),collection.indexOf(work));
   };
   dialog.onclose=()=>{
@@ -484,7 +504,9 @@ const openAssembly=(()=>{
     points.clear();motion=null;roomChoice(key);setVariables();createNotes();play();
   };
   function arriving(button){
-    if(reduced.matches)return Promise.resolve();
+    // Paramorphic opens directly on the bare frame, without flashing
+    // the already woven cover graphic over it.
+    if(reduced.matches||spec.kind==="timber")return Promise.resolve();
     const r=button.getBoundingClientRect(),bounds=stage.getBoundingClientRect();
     const box=arrival=document.createElement("div");box.className="arrival";
     box.append(button.querySelector("img").cloneNode());
@@ -507,7 +529,7 @@ const openAssembly=(()=>{
     q("#axon-state").textContent=work.slug==="wave-station"?"Axonometric view":spec.tower?"Façade drawing":"Line drawing";
     dialog.classList.toggle("tower-view",!!spec.tower);
     q("#axon-book").href=work.book?work.link:projectLink(work)+"&page="+studies[work.slug].computation.page;
-    q("#axon-book").textContent=work.book?work.linkText:"Portfolio";
+    q("#axon-book").textContent=work.book?work.linkText:"Project Book";
     q("#axon-sheet").textContent=work.book?(work.slug==="the-rise"?"Memorial book":"Room studies"):"Original drawing";
     drawing.hidden=!spec.kind;
     canvas.style.opacity=spec.kind?"0":"1";

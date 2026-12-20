@@ -1,56 +1,146 @@
-// Velare façade from the original portfolio vectors, registered to the 1584 × 1224 cover crop.
-// Each entry is a single stroke with its start and finish in milliseconds.
+// Velare façade vectors at the original 1584 × 1224 crop. The SVG remains
+// the source for the six interactive control points and the motion-free view.
 (() => {
-  const drawing = document.querySelector(".cover-drawing");
-  // SVG <use> clones do not reliably inherit Web Animations. Trace both sheets
-  // in the same animation pass so their strokes remain in register on scroll.
+  const drawing = document.querySelector("svg.cover-drawing");
   const inverseSection = document.querySelector("section#computations");
-  const targets = [drawing];
-  if (inverseSection) {
-    const clip = document.createElement("div");
-    const negative = drawing.cloneNode(false);
-    clip.className = "inverse-lines";
-    clip.append(negative);
-    inverseSection.prepend(clip);
-    targets.push(negative);
-  }
   const duration = 12000;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const strokes = [];
-  const animations = [];
-
   function plot(layer, curves) {
-    for (const target of targets) {
-      const group = document.createElementNS(drawing.namespaceURI, "g");
-      group.setAttribute("class", layer);
-      for (const [d, start, end] of curves) {
-        const path = document.createElementNS(drawing.namespaceURI, "path");
-        path.setAttribute("d", d);
-        path.setAttribute("pathLength", "1");
-        group.append(path);
-        strokes.push({path, start, end});
+    const group = document.createElementNS(drawing.namespaceURI, "g");
+    group.setAttribute("class", layer);
+    for (const [d, start, end] of curves) {
+      const path = document.createElementNS(drawing.namespaceURI, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("pathLength", "1");
+      group.append(path);
+      strokes.push({path, start, end, guide:layer==="guides"});
+    }
+    drawing.append(group);
+  }
+
+  function trace() {
+    if (!window.Path2D) return;
+    const makePaper = white => {
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden","true");
+      canvas.className = "cover-drawing";
+      const context = canvas.getContext("2d");
+      if (!context) return null;
+      if (white && inverseSection) {
+        const clip = document.createElement("div");
+        clip.className = "inverse-lines";
+        clip.append(canvas);
+        inverseSection.prepend(clip);
+      } else drawing.after(canvas);
+      return {canvas, context, white, visible:true};
+    };
+    const page = makePaper(document.body.classList.contains("computation"));
+    if (!page) return;
+    const negative = inverseSection && makePaper(true);
+    for (const line of strokes) {
+      line.shape = new Path2D(line.path.getAttribute("d"));
+      line.length = line.path.getTotalLength();
+    }
+    drawing.style.display = "none";
+
+    // Each stroke keeps its own start, end and direction. A single clock avoids
+    // hundreds of independent style recalculations on every refresh.
+    function paint({canvas, context:ctx, white}, t) {
+      const w = canvas.width, h = canvas.height;
+      const scale = Math.max(w / 1584, h / 1224);
+      ctx.resetTransform();
+      ctx.clearRect(0,0,w,h);
+      ctx.setTransform(scale,0,0,scale,0,(h-1224*scale)/2);
+      ctx.strokeStyle = white ? "#fff" : "#777474";
+      ctx.lineJoin = "round";
+      let guides = false, dashed = false;
+      ctx.globalAlpha = .37;
+      ctx.lineWidth = 1.08;
+      for (const line of strokes) {
+        if (t<=line.start) continue;
+        if (!guides && line.guide) {
+          guides = true;
+          ctx.globalAlpha = .30;
+          ctx.lineWidth = .86;
+        }
+        if (t<line.end) {
+          const p = (t-line.start)/(line.end-line.start);
+          ctx.setLineDash([line.length,line.length+1]);
+          ctx.lineDashOffset = (1-p*(1+.08*(1-p)))*line.length;
+          dashed = true;
+        } else if (dashed) {
+          ctx.setLineDash([]);
+          dashed = false;
+        }
+        ctx.stroke(line.shape);
       }
-      target.append(group);
+      ctx.setLineDash([]);
     }
+    let phase=0, last=0, timer=0, frame=0, visibilityFrame=0, resume=0;
+    function render() {
+      const t = reduced.matches ? duration : duration-Math.abs(phase-duration);
+      if (page.visible) paint(page,t);
+      if (negative?.visible) paint(negative,t);
+    }
+    function visibility() {
+      visibilityFrame = 0;
+      if (!negative) return;
+      const {top,bottom} = inverseSection.getBoundingClientRect();
+      const wasPage=page.visible, wasNegative=negative.visible;
+      negative.visible = top < innerHeight && bottom > 0;
+      page.visible = top > 0 || bottom < innerHeight;
+      if ((page.visible&&!wasPage)||(negative.visible&&!wasNegative)) render();
+    }
+    function resize() {
+      const ratio = Math.min(devicePixelRatio,2,Math.sqrt(2600000/(innerWidth*innerHeight)));
+      for (const paper of [page,negative]) if (paper) {
+        paper.canvas.width = Math.round(innerWidth*ratio);
+        paper.canvas.height = Math.round(innerHeight*ratio);
+      }
+      visibility();
+      render();
+    }
+    function stop() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      timer=frame=last=0;
+    }
+    function tick(now) {
+      frame=0;
+      if (last) phase=(phase+Math.min(110,now-last))%(duration*2);
+      last=now;
+      render();
+      timer=setTimeout(()=>{timer=0;frame=requestAnimationFrame(tick)},30);
+    }
+    function sync() {
+      stop();
+      if (reduced.matches) return render();
+      if (!document.hidden && !document.querySelector("dialog[open]") && !resume)
+        frame=requestAnimationFrame(tick);
+    }
+    // Give scrolling and the full-screen viewers priority over the paper.
+    window.addEventListener("scroll",()=>{
+      if (!visibilityFrame) visibilityFrame=requestAnimationFrame(visibility);
+      if (reduced.matches) return;
+      stop();
+      clearTimeout(resume);
+      resume=setTimeout(()=>{resume=0;sync()},125);
+    },{passive:true});
+    const dialogs=new MutationObserver(sync);
+    document.addEventListener("DOMContentLoaded",()=>{
+      for (const d of document.querySelectorAll("dialog")) dialogs.observe(d,{attributes:true,attributeFilter:["open"]});
+      sync();
+    });
+    window.addEventListener("resize",resize);
+    window.addEventListener("pagehide",stop);
+    window.addEventListener("pageshow",sync);
+    document.addEventListener("visibilitychange",sync);
+    reduced.addEventListener("change",sync);
+    resize();
+    sync();
   }
 
-  function setMotion() {
-    for (const animation of animations) animation.cancel();
-    animations.length = 0;
-    if (reduced.matches || !drawing.animate) return;
-
-    // Hold each pen at its own endpoints so the return trip retraces the same lines.
-    for (const {path, start, end} of strokes) {
-      const frames = [
-        {offset: start / duration, strokeDashoffset: "1", easing: "cubic-bezier(.32,.36,.68,.85)"},
-        {offset: end / duration, strokeDashoffset: "0"}
-      ];
-      if (start > 0) frames.unshift({offset: 0, strokeDashoffset: "1"});
-      if (end < duration) frames.push({offset: 1, strokeDashoffset: "0"});
-      const animation = path.animate(frames, {duration, iterations: Infinity, direction: "alternate"});
-      animations.push(animation);
-    }
-  }
 
   plot("folds", [
     ["M134.1 1083.2L125.5 1060.2C90 972.9 42 889.8 24.3 796.3C22 784.4 20.1 772.4 18.7 760.4C4.2 642.2 26.5 523.7 22.9 405.2L21.7 375.1L19.2 333.1L15.2 278.9C13.3 254.8 11.5 230.8 10.2 206.7C8.7 178.6 7.8 150.5 8.4 122.3C9.2 80.9 13.3 39.5 22.2 -1",0,7182],
@@ -465,6 +555,5 @@
     ["M1187.2 430.8L268.3 13.7",802,5362]
   ]);
 
-  setMotion();
-  reduced.addEventListener("change", setMotion);
+  trace();
 })();

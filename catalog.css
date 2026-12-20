@@ -1,0 +1,193 @@
+/* Both sets of plates share one spread. The same images move from the stack
+   to the index, so the crops and project destinations never change. */
+#catalog {
+  --lane:clamp(12px,1.7vw,38px);
+  --reveal:4.5vw;
+  --rise:clamp(7px,.74vw,16px);
+  --plate:clamp(228px,min(31vw,46svh),710px);
+  --heading:max(44px,min(var(--head),10svh));
+  --drop:clamp(18px,4svh,48px);
+  --clear:clamp(32px,min(5vw,7svh),94px);
+  --paper:clamp(40px,min(6vw,8svh),120px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  margin-inline:var(--edge);
+  border-top:1px solid var(--rule);
+  position:relative;
+  isolation:isolate;
+}
+#catalog > section {
+  grid-area:1/1;
+  display:flex;
+  flex-direction:column;
+  margin:0;
+  padding-block:var(--paper);
+  min-width:0;
+  pointer-events:none;
+  border:0;
+  --side:1;
+}
+#catalog #models {--side:-1}
+#catalog h2 {
+  width:fit-content;
+  font-size:var(--heading);
+  padding-bottom:var(--clear);
+}
+#catalog #models-heading {margin-left:auto}
+.catalog-toggle {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  gap:.21em;
+  letter-spacing:inherit;
+  line-height:1;
+  pointer-events:auto;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#models .catalog-toggle {flex-direction:row-reverse}
+.catalog-toggle svg {width:.34em; height:.34em; stroke-width:1.3}
+.catalog-toggle[aria-expanded=true] svg {transform:rotate(45deg)}
+#catalog[data-open] .catalog-toggle[aria-expanded=false] {color:#898984}
+#catalog .catalog-toggle:is(:focus-visible,:active) {color:var(--black)}
+/* While folded, each stack and its heading are one large button. */
+#catalog:not([data-open]) .catalog-toggle::after {
+  content:"";
+  position:absolute;
+  top:calc(var(--paper) + max(44px,var(--heading)));
+  left:0;
+  width:calc((100% - 5 * var(--lane)) / 6 + 5 * var(--reveal));
+  height:calc(var(--clear) + var(--plate) + var(--drop) + 2.5 * var(--rise));
+  z-index:10;
+}
+#catalog #models .catalog-toggle::after {left:auto; right:0}
+#catalog .works[data-layout=grid] {
+  grid-auto-columns:minmax(0,1fr);
+  gap:var(--lane);
+  padding:0;
+  margin:0;
+  overflow:visible;
+}
+#catalog .works[data-layout=grid] .frame {
+  height:var(--plate);
+  aspect-ratio:auto;
+  min-height:0;
+}
+#catalog .works[data-layout=grid] .work {
+  position:relative;
+  z-index:var(--layer);
+  transform-origin:center;
+  min-height:calc(var(--plate) + clamp(83px,6vw,112px));
+}
+#catalog .works[data-layout=grid][inert] .work {
+  transform:translate(
+    calc(var(--side) * var(--depth) * (var(--reveal) - 100% - var(--lane))),
+    calc((2.5 - var(--depth)) * var(--rise) + var(--drop))
+  );
+}
+#catalog .works[inert] .frame {outline:2px solid white}
+#catalog .works[inert] :is(h3,p,.orbit,.enlarge),
+#catalog .catalog-tools[inert] {visibility:hidden; opacity:0}
+#catalog[data-open] .works[inert] {
+  opacity:0; visibility:hidden;
+  transform:translateX(calc(var(--side) * var(--edge) * -.75));
+}
+#catalog .works:not([inert]), #catalog .catalog-tools:not([inert]) {pointer-events:auto}
+#catalog .catalog-tools {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:clamp(14px,2.25svh,46px);
+}
+#catalog .catalog-tools .more-work {margin:0 0 0 auto}
+#catalog #models-tools {justify-content:flex-end}
+#catalog .works[data-layout=list] .work:first-child {border-top:0}
+#catalog section:has(.works[data-layout=list]) .catalog-tools {
+  order:-1;
+  margin:0 0 18px;
+}
+#catalog section:has(.works[data-layout=list]) h2 {order:-2}
+#catalog section:has(.works[data-layout=list]) .works {border-top:1px solid var(--rule)}
+
+/* On desktop, the innermost sheets move first. Only transforms and opacity
+   are animated, with labels appearing as their own sheet settles. */
+@media (min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #catalog[data-motion] .catalog-toggle {transition:color .26s}
+  #catalog[data-motion] .catalog-toggle:hover {color:var(--black)}
+  #catalog[data-motion] .catalog-toggle svg {transition:transform .28s}
+  #catalog[data-motion] .works[data-layout=grid] {
+    transition:opacity .28s .18s, transform .42s .14s, visibility 0s .14s;
+  }
+  #catalog[data-motion][data-open] .works[inert] {
+    transition:opacity .18s, transform .28s ease-in, visibility 0s .2s;
+  }
+  #catalog[data-motion] .works[data-layout=grid] .work {
+    transition:transform .64s cubic-bezier(.2,.78,.19,1) calc((5 - var(--depth)) * 28ms);
+  }
+  #catalog[data-motion] .works[data-layout=grid][inert] .work {
+    transition-duration:.52s;
+    transition-delay:calc(var(--depth) * 18ms);
+  }
+  #catalog[data-motion] .works[data-layout=grid]:not([inert]) :is(h3,p,.orbit,.enlarge),
+  #catalog[data-motion] .catalog-tools:not([inert]) {transition:opacity .28s .42s}
+  #catalog[data-motion] .works[inert] .frame {transition:outline-color .24s}
+}
+
+/* A tap opens a scrollable row. In the folded state the six sheets on each
+   side occupy a single grid cell, leaving a clear central gutter. */
+@media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  #catalog {
+    --heading:clamp(24px,7.45vw,48px);
+    --paper:clamp(46px,9svh,94px);
+    --clear:clamp(25px,4svh,54px);
+    --plate:clamp(164px,min(61vw,36svh),325px);
+    --drop:0px;
+    --rise:clamp(3px,1vw,7px);
+    --reveal:3.4vw;
+    --lane:clamp(12px,3.8vw,22px);
+  }
+  #catalog .catalog-toggle {gap:.18em}
+  #catalog .catalog-toggle svg {width:.44em; height:.44em; stroke-width:1.7}
+  #catalog:not([data-open]) .catalog-toggle::after {width:46%}
+  #catalog .works[data-layout=grid][inert] {grid-template-columns:100%; gap:0}
+  #catalog .works[data-layout=grid][inert] .work {
+    grid-area:1/1;
+    width:26%;
+    min-height:0;
+    transform:translate(calc(var(--side) * var(--depth) * var(--reveal)),calc((2.5 - var(--depth)) * var(--rise)));
+  }
+  #catalog #models .works[inert] .work {justify-self:end}
+  #catalog .works[inert] .frame {outline:1px solid white}
+  #catalog .works[data-layout=grid][inert] .work :is(h3,p),#catalog .catalog-tools[inert],
+  #catalog[data-open] .works[inert] {display:none}
+  #catalog:not([data-open]) > section {padding-bottom:calc(var(--paper) + 2.5 * var(--rise))}
+  #catalog .works[data-layout=grid]:not([inert]) {
+    grid-auto-columns:min(43%,240px);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    margin:0 calc(-1 * var(--edge));
+    padding:4px var(--edge) 10px;
+    scroll-padding-inline:var(--edge);
+    scrollbar-width:none;
+  }
+  #catalog .works[data-layout=grid]:not([inert]) .work {min-height:0}
+  #catalog .works[data-layout=grid] .work[data-edge] :is(h3,p) {visibility:hidden}
+  #catalog .works[data-layout=grid]:not([inert]) .frame {height:clamp(220px,min(78vw,39svh),380px)}
+  #catalog #models .works[data-layout=grid]:not([inert]) .frame {height:auto; aspect-ratio:16/25}
+  #catalog .works .frame img {transition:none}
+  #catalog .works .frame:not(.technical) img {transform:none}
+  #catalog #models .work:hover:not(:focus-visible) h3 {text-decoration:none}
+  #catalog #projects-tools {flex-wrap:wrap;gap:12px}
+  #catalog .work-controls {width:100%;justify-content:space-between}
+  #catalog .catalog-tools button {min-width:44px}
+}
+@media (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
+  #catalog {--paper:22px; --heading:32px; --clear:22px; --plate:44svh; --rise:4px}
+  #catalog .work-controls {width:auto;gap:26px}
+  #catalog .work-controls .layouts::before {display:none}
+  #catalog .works[data-layout=grid]:not([inert]) {grid-auto-columns:24%}
+  #catalog .works[data-layout=grid]:not([inert]) .frame,
+  #catalog #models .works[data-layout=grid]:not([inert]) .frame {height:48svh}
+}
+

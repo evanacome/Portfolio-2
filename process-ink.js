@@ -1,11 +1,6 @@
 "use strict";
 // Orthographic drafting for the process studies. A mark is a 3D path with its own
 // line weight, hierarchy and drawing order. Only explanatory geometry is plotted.
-function timberTransform([x,y,z],values){
-  const t=Math.max(0,Math.min(1,y/2.4));
-  const a=t*values[1]*Math.PI/180,m=1+t*(values[2]/100-1);
-  return [m*(x*Math.cos(a)-(z+.8)*Math.sin(a)),y,m*(x*Math.sin(a)+(z+.8)*Math.cos(a))-.8];
-}
 const processDrawing=(()=>{
  const {sin,cos,PI,abs,min,max,hypot}=Math;
  const tau=2*PI,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
@@ -20,12 +15,12 @@ const processDrawing=(()=>{
  function draw(canvas,spec,state,w,h,compact,focus,plate=false){
    if(spec.kind==="rooms")return roomDrawing.draw(canvas,spec,state,w,h,compact,focus,plate);
    const ctx=canvas.getContext("2d",{alpha:false});
-   const {kind,palette:{accent,light}}=spec, k=state.amount, v=state.values||spec.controls.map(c=>c[3]);
+   const {kind,palette:{accent,light}}=spec, k=state.amount, v=state.values||(kind==="timber"?timberStudy.defaults():spec.controls.map(c=>c[3]));
    const a=state.yaw*PI/180,b=state.pitch*PI/180,ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
    const side=[ca,0,-sa];
    const projection=([x,y,z])=>[x*ca-z*sa,(x*sa+z*ca)*sb-y*cb,(x*sa+z*ca)*cb+y*sb];
    const marks=[],leaders=[[],[],[],[]];
-   let visibleThrough=0,grip;
+   let visibleThrough=0,grip,timber;
    const handle=p=>{grip=projection(p)};
    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
    function mark(group,path,style={}){
@@ -94,6 +89,7 @@ const processDrawing=(()=>{
      return ink<82?"#fffaf0":ink<105?"#dae1e1":ink<134?"#a5b2b8":ink<163?"#7f8f97":"#626e75";
    }
    function surface(t,P,group){
+     if(t.paint)return t.paint;
      if(t.radius)return t.color||accent;
      if(t.fill<200)return group===1?accent:"#b3bfc3";
      if(t.holes){
@@ -107,9 +103,15 @@ const processDrawing=(()=>{
      return t.fill<235?"#525e62":t.fill<=241?"#37434a":t.fill<=245?"#283137":t.fill<251?"#1c2327":"#111619";
    }
    function render(){
+     if(timber){
+       const xx=timber.limits.map(p=>p[0]),yy=timber.limits.map(p=>p[1]);
+       x0=min(...xx);x1=max(...xx);y0=min(...yy);y1=max(...yy);
+     }
      const sx=x1-x0,sy=y1-y0,margin=max(178,min(280,w*.18))+w*.03+32;
      const width=compact?w*mix(.87,.79,k):mix(w*.84,w-2*margin,clamp(k*2.5));
-     const fit=min(width/max(.01,sx),h*.89/max(.01,sy))*state.zoom;
+     // Keep the seat above the playback controls in shallow phone windows.
+     const reserve=timber&&!plate?max(0,46-h*.08)*(1-ease(k*4)):0;
+     const fit=min(width/max(.01,sx),(h-reserve)*(timber&&k===0?.84:.89)/max(.01,sy))*state.zoom;
      const [crop,offset]=spec.crop||[.90,0],opening=plate?1:(state.opening||0);
      const frame=plate?h:min(h,w*.94*1340/700);
      const target=frame*crop/sy;
@@ -117,14 +119,14 @@ const processDrawing=(()=>{
      // With the notes tucked away, balance the wide buildings in the phone's portrait view.
      const settle=compact&&h>w&&(kind==="screen"||kind==="station")?
        max(0,min(22,(h-sy*s)*.15))*(1-ease(k*4))*(1-opening):0;
-     const cx=w*.5+state.dx-(x0+x1)*s/2+frame*offset*opening,cy=h*.5+settle+state.dy-(y0+y1)*s/2;
+     const cx=w*.5+state.dx-(x0+x1)*s/2+frame*offset*opening,cy=(h-reserve)*.5+settle+state.dy-(y0+y1)*s/2;
      const ratio=canvas.width/w;
      ctx.setTransform(ratio,0,0,ratio,0,0);
      ctx.fillStyle="#0b0c0d";ctx.fillRect(0,0,w,h);
      ctx.lineCap="round";ctx.lineJoin="round";
      const px=plate?2.4:compact?.88:1;
      const screen=([x,y])=>[cx+x*s,cy+y*s];
-     datum(screen,compact);
+     if(!timber?.isolated)datum(screen,compact);
      marks.sort((a,b)=>a.d-b.d);
      for(const {group,p,style:t} of marks){
        if(t.minScale&&s<t.minScale)continue;
@@ -182,7 +184,11 @@ const processDrawing=(()=>{
        }
      }
      ctx.globalAlpha=1;ctx.setLineDash([]);
-     return {w,h,scale:s,grip:grip&&screen(grip),visibleThrough,layers:leaders.map(points=>({x:cx,y:cy,points:points.length?points:[0,0]}))};
+     const grips=timber?.grips.map(({end,center,along,up})=>({
+       end:screen(projection(end)),center:screen(projection(center)),
+       along:mul(projection(along),s),up:mul(projection(up),s)
+     }));
+     return {w,h,scale:s,grip:grips||(grip&&screen(grip)),visibleThrough,layers:leaders.map(points=>({x:cx,y:cy,points:points.length?points:[0,0]}))};
    }
 
    if(kind==="screen"||kind==="station"){
@@ -261,56 +267,7 @@ const processDrawing=(()=>{
      }
    }
    if(kind==="timber"){
-     // The D5 sequence separates the high frame, lower seat and presentation
-     // frame in different directions. String positions are sampled from the installation.
-     const {wood,cord,flats}=studyShapes;
-     const unit=compact?.82:1;
-     function drift(group,center,i){
-       const phase=i*.6180339%1;
-       const f=ease(k*1.38-phase*.38);
-       const direction=[[-1.64*unit,1.5,-.6],[.2,1.25,.3],[-1.73*unit,-.82,1.35],[1.7*unit,-.5,-.76]][group];
-       const fan=mul([center[0],center[1]-1,center[2]+.8],.19);
-       // Timber takes a slightly different path for each rib before settling into groups.
-       const separation=sin(f*PI)*.55;
-       const scatter=group===1?[0,0,0]:[cos(i*2.4),sin(i*.81),sin(i*2.4)];
-       return add(mul(add(direction,fan),f),mul(scatter,separation));
-     }
-     // Map timber corners and cord anchors through a common height-dependent twist.
-     const warp=p=>timberTransform(p,v);
-     let upper=-Infinity;
-     function member([p,u,v,w],i,panel){
-       const high=(p[2]<-1.07&&p[0]<.32)||(p[0]<-.62&&p[1]>.55);
-       const g=high?0:p[0]>.4?3:2;
-       const move=drift(g,warp(p),i),c=add(warp(p),move);
-       if(!panel&&p[1]>upper){upper=p[1];handle(c)}
-       const corners=[];
-       for(const z of [-1,1])for(const y of [-1,1])for(const x of [-1,1])
-         corners.push(add(warp(add(add(add(p,mul(u,x)),mul(v,y)),mul(w,z))),move));
-       const depth=corners.map(q=>projection(q)[2]);
-       const near=depth.indexOf(max(...depth));
-       for(const [j,l] of [[1,2],[1,4],[2,4]]){
-         const indices=[near,near^j,near^j^l,near^l];
-         face(g,indices.map(x=>corners[x]),{ink:panel?70:112,width:panel?.9:.65,fill:panel?231:j===2?241:251});
-       }
-       if(i%4===0&&k>.05){
-         line(-1,[warp(p),c],{...axis,lift:-90,opacity:.58*k});
-         dot(g,corners[near],1.55,{opacity:k,lift:.15});
-         dot(-1,warp(p),1,{color:"#c1caca",opacity:.62*k,lift:-95});
-       }
-     }
-     wood.forEach((box,i)=>member(box,i,false));
-     flats.forEach((box,i)=>member(box,i,true));
-     cord.forEach(([p,q],i)=>{
-       if((i*.6180339%1)>v[0]/100)return;
-       const lift=drift(1,lerp(p,q,.5),i);
-       const left=add(warp(p),lift),right=add(warp(q),lift);
-       const sag=v[3]*.01*hypot(...add(right,mul(left,-1)));
-       const strand=sag?seq(13,t=>add(lerp(left,right,t),[0,-4*t*(1-t)*sag,0])):[left,right];
-       const hot=i%5<2;
-       line(1,strand,{color:hot?accent:light,width:hot?.98:.64,opacity:hot?.92:.77,lift:.025});
-       if(i%7===0)for(const end of [left,right])dot(1,end,1.48,{lift:.15});
-       if(i%27===0&&k>.1){dot(1,left,1.28,{opacity:k});dot(1,right,1.28,{opacity:k});}
-     });
+     timber=timberStudy.plot({v,k,focus,projection,face,line,dot,anchor,accent,light,weave:state.weave});
    }
    if(kind==="room"){
      // A horizontal eye-level fan. Ray segments end at the first opaque partition,

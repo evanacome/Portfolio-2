@@ -95,11 +95,22 @@ function spreadImage(project, view) {
   return typeof view === "number" ? asset(project, view - 1) : "assets/" + project.slug + "-" + view + ".webp";
 }
 
+// Full-resolution artwork stays in the individual project viewers.
+function preview(path, width) {
+  return path.replace("assets/","assets/preview/").replace(".webp","-" + width + ".webp");
+}
+function previewSet(path) {
+  return preview(path,768) + " 768w, " + preview(path,1280) + " 1280w";
+}
 function spreadPhotos(project, initial) {
   return arrangement(project).map(([view, focus, alt], i) => {
     const img = initial ? photos[i].firstElementChild : new Image();
     const path = spreadImage(project, view);
-    if (path !== img.getAttribute("src")) img.src = path;
+    if (preview(path,768) !== img.getAttribute("src")) {
+      img.sizes = "(max-width:760px) 76vw, min(40vw,66svh)";
+      img.srcset = previewSet(path);
+      img.src = preview(path,768);
+    }
     img.alt = alt ?? project.views[view - 1];
     img.classList.toggle("side",i!==1);
     img.style.objectPosition = focus + "% center";
@@ -151,12 +162,11 @@ const cards = projects.map((project, i) => {
   card.id = project.slug;
   const { cover = 0, focus = project.focus } = portraits[project.slug] ?? {};
   const image = asset(project, cover);
-  const sources = cover === 0 ? asset(project, 0, "-medium") + " 1080w, " + image + " 1900w" : image + " 1900w";
   card.style.setProperty("--focus", focus);
   card.innerHTML = `
     <a class="frame" href="${projectLink(project)}#overview" aria-label="Open ${project.title}">
-      <img src="${image}" alt="${project.views[cover]}" srcset="${sources}"
-           sizes="(max-width:650px) 130vw, min(58vw,98svh)" loading="lazy">
+      <img alt="${project.views[cover]}"
+           sizes="(max-width:760px) min(135vw,74svh), min(54vw,80svh)" loading="lazy" decoding="async" fetchpriority="low">
     </a>
     <button type="button" class="frame technical" aria-haspopup="dialog" hidden>
       <img alt="" loading="lazy"><span class="enlarge" aria-hidden="true">+</span>
@@ -167,9 +177,52 @@ const cards = projects.map((project, i) => {
   gallery.append(card);
   const detail=card.querySelector(".technical");
   detail.onclick=()=>openPlates(projects.map(work=>({work,sheet:studies[work.slug].drawings})),i);
-  return {project,card,detail,render:card.querySelector("a.frame"),kind:card.querySelector(".study-kind"),type:card.querySelector(".work-type")};
+  return {project,image,card,detail,render:card.querySelector("a.frame"),kind:card.querySelector(".study-kind"),type:card.querySelector(".work-type")};
 });
-const modeButtons = document.querySelectorAll(".switch [data-mode]");
+// Native lazy loading can download the whole next gallery on first paint.
+// Reserve its layout and request the renders as the reader approaches it.
+function loadPortraits() {
+  for (const {image, render} of cards) {
+    const img=render.firstElementChild;
+    img.srcset=previewSet(image);
+    img.src=preview(image,768);
+  }
+}
+if ("IntersectionObserver" in window) {
+  const nearProjects=new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) return;
+    nearProjects.disconnect();
+    loadPortraits();
+  }, {rootMargin:"430px 0px"});
+  nearProjects.observe(gallery);
+} else loadPortraits();
+// Preview each scene without starting six WebGL viewers on the home page.
+const modelGallery = document.querySelector("#models .works");
+for (const project of projects) {
+  const link = document.createElement("a");
+  link.className = "work";
+  link.href = projectLink(project) + "&from=models#model";
+  link.setAttribute("aria-label", "Explore " + project.title + " in 3D");
+  link.innerHTML = `
+    <span class="frame">
+      <img src="assets/preview/model-${project.slug}.webp${project.slug === "catasta" ? "?v=54" : ""}" alt="" width="512" height="800" loading="lazy" decoding="async">
+      <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
+        <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
+      </svg>
+    </span>
+    <h3>${project.title}</h3>
+    <p class="work-type">${project.type}</p>`;
+  modelGallery.append(link);
+}
+journey.remember("models", () => ({
+  layout: modelGallery.dataset.layout, left: modelGallery.scrollLeft
+}), data => {
+  document.querySelector('#models button[data-layout="' + data.layout + '"]')?.click();
+  modelGallery.scrollLeft = data.left;
+});
+
+const modeButtons = document.querySelectorAll("#projects .switch [data-mode]");
 function showMode(next) {
   if (!["drawings","renders"].includes(next)||mode === next) return;
   mode = next;

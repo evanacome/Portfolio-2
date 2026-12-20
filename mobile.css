@@ -1,0 +1,153 @@
+/* The three photographs stay in register with the same drawing and motion system. */
+.phone-menu, .phone-info {display:none}
+@media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  :root { --edge:clamp(20px,6.4vw,44px); --gutter:clamp(3px,1vw,6px) }
+  .masthead .phone-menu ~ nav, .masthead .brand {display:none}
+  .masthead .facade-mark {margin-left:auto}
+  .masthead .facade-mark img {width:clamp(46px,13vw,62px)}
+  .phone-menu, .phone-info, .phone-panel .dismiss, .opening .scroll {
+    display:inline-flex; min-height:44px; align-items:center; gap:10px;
+    font-size:.9375rem; font-weight:400; line-height:1.25; letter-spacing:-.025em;
+  }
+  .phone-menu::before {
+    content:""; width:19px; height:5px; border-block:1px solid currentColor;
+  }
+  .phone-info::after, .phone-panel .dismiss::before {
+    content:""; width:12px; height:12px;
+    background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+               linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
+  }
+  .phone-panel .dismiss::before {transform:rotate(45deg); width:16px; height:16px}
+  .phone-panel {
+    width:100%; max-width:none; max-height:100dvh; margin:auto 0 0; border:0; text-align:left;
+    background:white; color:#141413; overscroll-behavior:contain;
+    padding:24px var(--edge) max(28px,env(safe-area-inset-bottom));
+  }
+  .phone-panel::backdrop {background:rgb(12 12 11/.32)}
+  .phone-panel nav a {
+    display:flex; align-items:center; min-height:52px; margin:0;
+    border-top:1px solid #d7d7d3; font-size:1.125rem; line-height:1.2;
+    color:inherit; letter-spacing:-.035em; padding-block:12px;
+  }
+  .phone-panel a:is(:focus-visible,:hover,[aria-current]) {text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:1px}
+  #site-menu {
+    height:100dvh; padding-top:max(clamp(18px,3.6svh,40px),env(safe-area-inset-top));
+    background:rgb(255 255 255 / .988);
+  }
+  #site-menu[open] {display:flex; flex-direction:column; align-items:flex-start}
+  #site-menu nav {width:100%; margin-block:auto; padding-block:28px}
+  #site-menu nav a {
+    font-size:clamp(1.625rem,7.6vw,2.5rem); min-height:clamp(58px,8.75svh,88px);
+    letter-spacing:-.05em; font-weight:400;
+  }
+  #site-menu nav a:last-child {border-bottom:1px solid #d7d7d3}
+  #project-info .dismiss {float:right; flex-direction:row-reverse}
+  #project-info h2 {font-weight:500; font-size:clamp(1.7rem,7.2vw,2.25rem); letter-spacing:-.05em; padding-top:6px; padding-right:76px; line-height:1.08}
+  #project-info p {font-size:.9375rem; line-height:1.4; letter-spacing:-.018em; color:#62625e; margin-top:8px}
+  #project-info .info-note {font-size:1.125rem; color:#222; margin:32px 0; line-height:1.37; max-width:38ch}
+  .phone-panel:focus-visible {outline:none}
+  .phone-panel :focus-visible {outline-color:#315b57}
+  @media (prefers-reduced-motion:no-preference) {
+    .phone-panel[open] {animation:phone-sheet .23s ease-out}
+    @keyframes phone-sheet {from{transform:translateY(18px); opacity:0}}
+  }
+
+  /* A cover has one concise caption. The longer note and links live in Project info. */
+  .opening {
+    min-height:100svh;
+    padding-top:max(clamp(18px,3.6svh,40px),env(safe-area-inset-top));
+    padding-bottom:max(clamp(20px,3.6svh,42px),env(safe-area-inset-bottom));
+    row-gap:clamp(22px,5svh,60px);
+  }
+  .opening .feature {
+    width:min(calc(100% - 2 * var(--edge)), 33rem);
+    --caption-gap:clamp(12px,2.2svh,22px);
+    --caption-height:88px;
+  }
+  .opening .feature h1 {font-size:clamp(1.75rem,9vw,2.875rem); margin-bottom:clamp(21px,3.4svh,38px)}
+  #triptych {aspect-ratio:auto; height:clamp(148px,min(54vw,30svh),300px)}
+  #view-names,.opening .caption nav,.lower p,.opening .study-copy,
+  .opening .caption p:has(#feature-award:not([hidden])) #feature-type {display:none}
+  #triptych .view:enabled::after {
+    content:""; position:absolute; bottom:11px; right:11px; width:12px; height:12px;
+    background:linear-gradient(white,white) center/100% 1px no-repeat,linear-gradient(white,white) center/1px 100% no-repeat;
+    filter:drop-shadow(0 0 1px #0009); pointer-events:none;
+  }
+  #triptych:is([data-view],[data-motion]) .view::after {display:none}
+  .opening .move {
+    top:calc(100% + var(--caption-gap)); transform:none; width:44px; height:44px; z-index:3;
+  }
+  .opening .move svg {width:25px}
+  .opening .previous {left:0; right:auto; justify-items:start}
+  .opening .next {left:auto; right:0; justify-items:end}
+  .opening .caption,.feature:has(#triptych[data-view]) .study-copy {
+    display:block; margin:0; padding-top:var(--caption-gap);
+    min-height:calc(var(--caption-height) + var(--caption-gap)); text-align:center;
+  }
+  .opening .caption p {display:block; min-height:0; margin:0}
+  #feature-title,.opening #all-views {
+    display:inline-flex; align-items:center; justify-content:center; padding:0; margin:0;
+    min-height:44px; max-width:calc(100% - 88px); font-size:1.125rem; font-weight:500;
+    line-height:1.1; letter-spacing:-.04em; text-wrap:balance;
+  }
+  #feature-award:not([hidden]),#feature-type,.opening #study-title {
+    display:flex; align-items:center; justify-content:center; margin:0 auto; padding:0;
+    max-width:32ch; min-height:24px; gap:6px; font-size:.875rem; font-weight:400;
+    line-height:1.38; color:#5b5b57; letter-spacing:-.016em; text-wrap:balance;
+  }
+  #feature-award:not([hidden]) {min-height:36px; padding-bottom:6px; max-width:100%}
+  #feature-award span {width:fit-content;max-width:27ch}
+  #feature-award svg {align-self:auto; flex:none}
+  .feature:has(#triptych[data-view]) .caption,.opening #study-note {display:none}
+  .feature:has(#triptych[data-view]) .study-copy {display:flex; flex-direction:column-reverse; align-items:center; justify-content:flex-end; gap:0}
+  .opening #all-views {text-decoration:none; gap:8px}
+  .opening .lower {display:flex; justify-content:space-between; align-items:center}
+  .opening .scroll svg {height:17px}
+
+  /* Space each chapter and keep text a comfortable reading width. */
+  .bio, #projects, section#computations, #models, #cv {padding-block:clamp(64px,9svh,100px)}
+  .bio-links {margin-top:20px}
+  .bio .portraits {width:min(88%,340px);margin:clamp(40px,6svh,68px) auto}
+  .bio-text {max-width:40ch; margin-inline:auto; line-height:1.55}
+  .bio-text p {margin-bottom:1.25em}
+  .bio-text p:first-child {margin-bottom:1.1em; line-height:1.18}
+  .bio-text p:last-child {margin-bottom:0}
+  #projects .section-head, #models .section-head, section.computation .section-head {margin-bottom:clamp(24px,4svh,44px)}
+  #cv > section + section {margin-top:56px}
+  #cv article {padding-block:24px}
+  #cv p,#cv li {font-size:1rem;line-height:1.55}
+  #cv li {padding-block:19px}
+  #cv .role {line-height:1.48}
+  #cv .honors article {scroll-margin-top:7svh}
+  /* The Studies layout measures each tile in four-pixel grid rows. */
+  #archive .specimen {padding-bottom:42px}
+  .works[data-layout=grid] {scroll-padding-inline:5px}
+  .works[data-layout=list] .work {padding-block:24px}
+}
+@media(max-width:360px) {
+  .phone-menu,.phone-info,.opening .scroll {font-size:.875rem}
+  #feature-title {font-size:1.04rem}
+  .bio-links {font-size:.875rem; column-gap:6px}
+  #feature-award:not([hidden]) {font-size:.8125rem}
+}
+@media(max-width:760px) and (max-height:650px) {
+  .opening {row-gap:16px; padding-block:16px}
+  .opening .feature {--caption-gap:10px; --caption-height:82px}
+  .opening .feature h1 {margin-bottom:20px}
+}
+@media(max-width:760px) and (orientation:landscape), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .opening {padding-block:6px; row-gap:6px}
+  .opening .feature {width:min(66vw,105svh); --caption-gap:3px; --caption-height:64px}
+  .opening .feature h1 {font-size:clamp(23px,6svh,31px);margin-bottom:12px}
+  #triptych {height:clamp(92px,min(38svh,100svh - 221px),210px)}
+  .opening .masthead .facade-mark img {width:44px}
+  #feature-award:not([hidden]) {padding-bottom:0; min-height:24px; font-size:.8125rem}
+  #feature-award span {max-width:none}
+  #site-menu nav {display:grid;grid-template-columns:repeat(2,1fr);column-gap:26px}
+  #site-menu nav a {font-size:1.35rem; min-height:52px}
+  #site-menu nav a:last-child {border-bottom:none}
+}
+@media(max-height:350px) and (max-width:760px) and (orientation:landscape) {
+  .opening .feature h1 {margin-bottom:7px}
+  .opening {row-gap:2px}
+}

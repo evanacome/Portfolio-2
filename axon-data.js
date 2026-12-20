@@ -1,7 +1,7 @@
 "use strict";
 // These projects are indexed independently of the portfolio book and model gallery.
 const computationReplacements={
-  catasta:{slug:"the-rise",title:"The Rise",book:"extra-book.html?work=the-rise",link:"extra-work.html#the-rise",linkText:"Extra Work"},
+  catasta:{slug:"the-rise",title:"The Rise",book:"extra-book.html?work=the-rise",link:"studies.html#the-rise",linkText:"Studies"},
   "water-cherry":{slug:"designed-friction",title:"Designed Friction",book:"studies.html#designed-friction",link:"studies.html",linkText:"Studies"}
 };
 const computationWorks=projects.map(p=>computationReplacements[p.slug]||p);
@@ -11,7 +11,7 @@ const studyTitles={
   "wave-station":["Weaving","the roof","32 × 8 grid"],
   "velare":["Parting","the veil","Attractor points"],
   "the-rise":["Tracing","a ridge","64 tubes"],
-  paramorphic:["Curves in","tension","48% string density"],
+  paramorphic:["Curves in","tension","10° timber sequence"],
   "designed-friction":["Framing","a view","One vanishing point"]
 };
 function roomView(room,subject,parts){
@@ -93,14 +93,13 @@ const assemblies={
     ]
   },
   paramorphic:{
-    subject:"Timber and tension",front:[-22,20],view:[6,25],crop:[.84,.18],kind:"timber",
-    controls:[["String density",8,100,48,"%"],["Twist",-75,75,0,"°"],["Top width",55,145,100,"%"],["String sag",0,40,0,"%"]],
-    phases:["Timber and string","Separating the frames","Tracing the connections"],
+    subject:"Timber and tension",front:[-46,15],view:[-8,19],kind:"timber",
+    phases:["Turning the timbers","Lifting the weave","Tracing the parabola"],
     parts:[
-      ["Rotating members","Each timber turns a little farther than the last. Together they wrap the frame around the seat."],
-      ["Tensioned string","Each strand joins two members. Turn the upper frame or let the strands sag to change the surface between them."],
-      ["Seat and shade","The spacing opens above a place to sit. The same family of members rises to carry the shade."],
-      ["Demonstration","A second frame turns toward the group, bringing the display and demonstration surface together."]
+      ["Canopy","The six timbers start 10° apart. Drag one tip to change its angle."],
+      ["String envelope","Straight threads between post and arm trace a parabola."],
+      ["Seat","The bench stays level as the canopy turns."],
+      ["Display","Four shorter ribs turn the other way, twisting the weave."]
     ]
   },
   "designed-friction":frictionViews.lobby

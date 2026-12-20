@@ -115,8 +115,9 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
       (target.matches(":hover") || labels[i].matches(":hover,:focus-visible")) ? 32 : 0;
     const box = strip.getBoundingClientRect();
     const mark = labels[i].querySelector("i").getBoundingClientRect();
-    const x0 = mark.left + mark.width/2 - box.left;
-    const drop = mark.top + mark.height/2 - box.bottom;
+    // Phone controls sit over the photographs instead of below the strip.
+    const x0 = mark.width ? mark.left + mark.width/2 - box.left : (i+1)*box.width/3 - 18;
+    const drop = mark.width ? mark.top + mark.height/2 - box.bottom : 0;
     const seam = box.width * (right ? 1/3 : 2/3);
     const end = right ? box.width : 0;
     const line = document.createElement("span");

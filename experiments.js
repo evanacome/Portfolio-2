@@ -6,7 +6,6 @@ const experiment=(()=>{
     screen:{axes:[2,3],action:"Move the sun",sweep:"Sun path",options:[["Veiled",[14,16,-37,19]],["Porous",[53,7,29,52]]]},
     station:{axes:[1,0],action:"Shape the crest",sweep:"Crest",options:[["Low span",[52,26,20,6]],["High span",[135,73,42,12]]]},
     ridge:{axes:[2,3],action:"Bend the ridge",sweep:"Bend",options:[["Gather",[80,-71,-52,121]],["Fan out",[43,58,68,93]]]},
-    timber:{axes:[1,2],action:"Turn the frame",sweep:"Twist",options:[["Taut",[84,-49,113,0]],["Drape",[33,40,78,27]]]},
     rooms:{axes:[0,1],action:"Shift the eye",sweep:"Eye path",options:[["Close",[43,-28,63,127]],["Deep",[-50,24,152,65]]]},
     room:{axes:[0,1],action:"Move the viewer",sweep:"Walk",options:[["Seated",[72,114,-19,81]],["Standing",[33,176,7,36]]]}
   };
@@ -34,14 +33,6 @@ const experiment=(()=>{
         const z=83-((88-y)*.76+16)*(.5+.34*Math.sin(u*6-1)+.16*Math.cos(u*13));
         const b=a+(x-110)*.29*Math.cos(u*4-1);
         return path("M"+a+" 88 Q"+a+" "+z+" "+b+" "+z);
-      });
-    }else if(kind==="timber"){
-      const n=Math.round(v[0]/2);
-      art=series(n,t=>{
-        const a=t*6.28,b=a+v[1]*Math.PI/180,w=47*v[2]/100;
-        return path("M"+(110+47*Math.cos(a))+" "+(79+8*Math.sin(a))+" q"+
-          ((w*Math.cos(b)-47*Math.cos(a))*.5)+" "+(-30+v[3]*.8)+" "+
-          (w*Math.cos(b)-47*Math.cos(a))+" "+(-60+8*(Math.sin(b)-Math.sin(a))),t>.5?"active":"hole");
       });
     }else if(kind==="rooms"){
       const k=v[3]/(v[3]+v[2]*1.55);

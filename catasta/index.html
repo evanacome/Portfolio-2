@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Catasta | South End · Charlotte</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="catasta.css?v=3">
+<link rel="stylesheet" href="catasta.css?v=light-5">
 <script defer src="../moment-link.js"></script>
-</head><body>
+</head><body><script src="../model-loading.js?v=66" data-model="catasta" data-title="Catasta"></script>
 <main id="app" aria-label="Catasta architectural model">
 <canvas id="stage" tabindex="0" aria-label="Drag to orbit, shift and drag to pan, scroll to zoom. Home resets the model."></canvas>
 <div id="pins" aria-label="Architectural moments"></div>
@@ -25,7 +25,7 @@
 <label>Animation<input id="animate" type="checkbox" checked></label>
 </section>
 <section id="places" class="panel" hidden><h2>Moments</h2></section>
-<aside id="detail" hidden><button class="circle" id="leave" data-icon="close" aria-label="Close moment"></button><small id="counter"></small><h2 id="name"></h2><p id="story"></p><footer><button id="overview" data-icon="back">Overview</button><button id="prev" data-icon="back" aria-label="Previous moment"></button><button id="next" data-icon="next" aria-label="Next moment"></button></footer></aside>
+<aside id="detail" hidden><button class="circle" id="leave" data-icon="close" aria-label="Close moment"></button><small id="counter"></small><h2 id="name"></h2><p id="story"></p><button type="button" id="near" aria-pressed="false">Closer look</button><footer><button id="overview" data-icon="back">Overview</button><button id="prev" data-icon="back" aria-label="Previous moment"></button><button id="next" data-icon="next" aria-label="Next moment"></button></footer></aside>
 <div id="sunbar" class="pill"><label for="sun" data-icon="sun"></label><input id="sun" type="range" min="8" max="22" value="10.95" step=".05" aria-label="Time of day"><output id="time" for="sun"></output><button id="night" data-icon="moon">Night</button></div>
 <section id="cut" class="panel" hidden>
 <div><button id="lower" data-icon="back" aria-label="Previous floor"></button><strong id="level">Floor 1</strong><button id="raise" data-icon="next" aria-label="Next floor"></button><button id="plan">Plan</button><button id="sheet">Drawing</button><button id="uncut" data-icon="close" aria-label="Close section"></button></div>
@@ -48,5 +48,5 @@
 <div id="intro"><div><small>South End &nbsp; / &nbsp; Charlotte, NC</small><h1>Catasta</h1><div id="progress"></div><p id="status">Preparing the model</p></div><a href="../project.html?work=catasta#sheets">View drawings</a></div>
 </main>
 <script src="../daylight/canopy.js?v=3"></script><script src="../daylight/surfaces.js?v=3"></script><script src="../daylight/sprigs.js?v=3"></script>
-<script src="bounce.js?v=4"></script><script src="model.js?v=4"></script><script src="viewer.js?v=4"></script>
+<script src="bounce.js?v=catasta-light-5"></script><script src="model.js?v=catasta-screen-6"></script><script src="viewer.js?v=catasta-screen-6"></script>
 </body></html>

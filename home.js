@@ -34,7 +34,7 @@ function setView(n) {
   document.getElementById("study-title").textContent = sheet?.title || "";
   document.getElementById("study-note").textContent = sheet?.note || study.question;
   field("model").href = studyModel(current, sheet);
-  field("portfolio").href = projectLink(current) + (sheet ? "&page=" + sheet.page : "");
+  field("portfolio").href = projectLink(current) + (sheet ? "&page=" + sheet.page : "") + "#portfolio";
 }
 
 // Settle any earlier gesture before handling a new one. A slow decode must
@@ -79,19 +79,23 @@ const spreads = {
   "velare":       [[3, 32], [2, 48], ["theatre-steps", 48, "Velare’s entrance and theatre steps in sunlight"]],
   "sana-nova":    [[3, 50], [2, 21], [1, 52]],
   "wave-station": [[3, 52], [1, 50], [4, 48]],
-  "catasta":      [[2, 41], [1, 52], [3, 65]],
+  "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
   "water-cherry": [["bath-garden", 45, "The garden seen from the timber-lined bath"], [2, 51], [3, 49]]
 };
 // The cover has its own project order.
-const coverOrder = ["sana-nova", "wave-station", "velare", "water-cherry"];
+const coverOrder = ["sana-nova", "wave-station", "velare", "catasta", "water-cherry"];
 const featured = [
   ...coverOrder.map(slug => projects.find(p => p.slug === slug)).filter(Boolean),
   ...projects.filter(p => !coverOrder.includes(p.slug))
 ];
-let selected = 0;
+const coverSlug = new URLSearchParams(location.search).get("cover");
+let selected = Math.max(0, featured.findIndex(project => project.slug === coverSlug));
 const arrangement = project => spreads[project.slug] || [[2, 50], [1, 50], [3, 50]];
+// The phone illustration includes more of Wilmore so both wings fit a tall tile.
+const tallCover = matchMedia("(max-width:760px) and (orientation:portrait)");
 function spreadImage(project, view) {
+  if (view === "kingston" && tallCover.matches) view = "kingston-wide";
   return typeof view === "number" ? asset(project, view - 1) : "assets/" + project.slug + "-" + view + ".webp";
 }
 
@@ -117,6 +121,11 @@ function spreadPhotos(project, initial) {
     return img;
   });
 }
+
+tallCover.addEventListener("change", () => {
+  coverMotion.finish();
+  if (current?.slug === "catasta") spreadPhotos(current, true);
+});
 
 async function selectProject(n, initial = false) {
   if (current) coverMotion.finish();
@@ -147,7 +156,7 @@ function showProject(project, images) {
     award.href = "#" + recognition.id;
     award.querySelector("span").textContent = recognition.querySelector("h3").textContent;
   }
-  field("title").href = field("gallery").href = projectLink(project) + "#overview";
+  field("title").href = projectLink(project) + "#portfolio";
 }
 
 // Portraits in Projects can use a different gallery view and crop from the carousel.
@@ -164,14 +173,14 @@ const cards = projects.map((project, i) => {
   const image = asset(project, cover);
   card.style.setProperty("--focus", focus);
   card.innerHTML = `
-    <a class="frame" href="${projectLink(project)}#overview" aria-label="Open ${project.title}">
+    <a class="frame" href="${projectLink(project)}#portfolio" aria-label="Open ${project.title}">
       <img alt="${project.views[cover]}"
            sizes="(max-width:760px) min(135vw,74svh), min(54vw,80svh)" loading="lazy" decoding="async" fetchpriority="low">
     </a>
     <button type="button" class="frame technical" aria-haspopup="dialog" hidden>
       <img alt="" loading="lazy"><span class="enlarge" aria-hidden="true">+</span>
     </button>
-    <h3><a href="${projectLink(project)}#overview">${project.title}</a></h3>
+    <h3><a href="${projectLink(project)}#portfolio">${project.title}</a></h3>
     <p class="study-kind" hidden></p>
     <p class="work-type">${project.type}</p>`;
   gallery.append(card);
@@ -196,30 +205,101 @@ if ("IntersectionObserver" in window) {
   }, {rootMargin:"430px 0px"});
   nearProjects.observe(gallery);
 } else loadPortraits();
-// Preview each scene without starting six WebGL viewers on the home page.
+// Share the covers between the folded stack and the two immersive views.
+// Only a project's own page starts a WebGL viewer.
 const modelGallery = document.querySelector("#models .works");
-for (const project of projects) {
+const experienceButtons = document.querySelectorAll("#models-tools [data-experience]");
+const detailHover = matchMedia("(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+// Wait for a deliberate pause on a walk. Phones and quick passes never
+// request the second photograph, and neither image loads a live scene.
+function addWalkDetail(link,slug) {
+  let timer;
+  function queue() {
+    clearTimeout(timer);
+    if (!detailHover.matches || modelGallery.dataset.mode !== "walkthroughs" || link.querySelector(".walk-detail")) return;
+    timer = setTimeout(async () => {
+      if (modelGallery.dataset.mode !== "walkthroughs" || modelGallery.inert) return;
+      const detail = new Image(672,1050);
+      detail.alt = "";
+      detail.className = "walk-detail";
+      detail.src = "assets/preview/detail-" + slug + ".webp?v=73";
+      link.querySelector(".walk-preview").after(detail);
+      try {
+        await detail.decode();
+        detail.classList.add("visible");
+      } catch { detail.remove(); }
+    }, 450);
+  }
+  link.addEventListener("pointerenter",queue);
+  link.addEventListener("focus",queue);
+  link.addEventListener("pointerleave",()=>clearTimeout(timer));
+  link.addEventListener("blur",()=>clearTimeout(timer));
+}
+const experiences = projects.map(project => {
   const link = document.createElement("a");
   link.className = "work";
-  link.href = projectLink(project) + "&from=models#model";
-  link.setAttribute("aria-label", "Explore " + project.title + " in 3D");
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp${project.slug === "catasta" ? "?v=54" : ""}" alt="" width="512" height="800" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=73" alt="" width="640" height="1000" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
+      </svg>
+      <svg class="orbit on-foot" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="21" cy="4" r="2.25"/>
+        <path d="m10 15 2-5 7-2.2 3 5.5 5 1.8M19 8l-3 9 5 4 1.5 7M16 17l-3 7-4 3M8 21l-5 9h30l-5-9"/>
       </svg>
     </span>
     <h3>${project.title}</h3>
     <p class="work-type">${project.type}</p>`;
   modelGallery.append(link);
+  const walk = walkthroughs[project.slug];
+  if (walk) addWalkDetail(link,project.slug);
+  return {project, link, walk, caption:link.querySelector("p")};
+});
+
+function showExperience(view) {
+  const walking = view === "walkthroughs";
+  modelGallery.dataset.mode = view;
+  experienceButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.experience === view));
+  });
+  for (const {project,link,walk,caption} of experiences) {
+    link.hidden = walking && !walk;
+    if (link.hidden) continue;
+    if (walking && !link.querySelector(".walk-preview")) {
+      const img = new Image(672,1050);
+      img.className = "walk-preview";
+      img.alt = "";
+      img.decoding = "async";
+      img.src = "assets/preview/walk-" + project.slug + ".webp?v=73";
+      link.querySelector(".frame img").after(img);
+    }
+    link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");
+    link.setAttribute("aria-label",walking ? "Walk through " + project.title : "Explore " + project.title + " in 3D");
+    caption.textContent = walking ? walk : project.type;
+  }
 }
+experienceButtons.forEach(button => {
+  const view = button.dataset.experience;
+  const count = view === "models" ? experiences.length : experiences.filter(item=>item.walk).length;
+  button.querySelector("sup").textContent = String(count).padStart(2,"0");
+  button.addEventListener("click",() => {
+    if (modelGallery.dataset.mode !== view) {
+      showExperience(view);
+      modelGallery.scrollLeft = 0;
+      if (location.hash === "#models" || location.hash === "#walkthroughs") {
+        history.replaceState(history.state,"","#" + view);
+      }
+    }
+  });
+});
+showExperience("models");
 journey.remember("models", () => ({
-  layout: modelGallery.dataset.layout, left: modelGallery.scrollLeft
+  layout: modelGallery.dataset.layout, mode: modelGallery.dataset.mode
 }), data => {
+  showExperience(data.mode || "models");
   document.querySelector('#models button[data-layout="' + data.layout + '"]')?.click();
-  modelGallery.scrollLeft = data.left;
 });
 
 const modeButtons = document.querySelectorAll("#projects .switch [data-mode]");

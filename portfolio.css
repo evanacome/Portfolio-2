@@ -190,24 +190,33 @@ h2 { font-size: var(--head); font-weight: 600; letter-spacing: -.064em; line-hei
 .bio-text p { margin-bottom: 1.05em; }
 .bio-text .text-link { display: inline-block; margin-top: .4em; }
 .text-link:hover { color: var(--grey); }
-#cv { display: grid; grid-template-columns: 1fr 2.17fr; column-gap: 4vw; }
-#cv > h2 { grid-row: 1 / span 4; font-size:calc(var(--head) * .8); color:#373735; font-weight:500; }
-#cv > section { grid-column: 2; }
-#cv > section + section { margin-top: clamp(38px,3.6vw,56px); }
-#cv .label { font-size:clamp(16px,1.18vw,20px); letter-spacing:-.02em; font-weight:500; margin-bottom:14px; color:#333330; }
-#cv article { border-top: 1px solid var(--rule); padding-block: 18px; }
-#cv article:last-child { padding-bottom: 0; }
-#cv article div { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+#cv {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2.17fr);
+  grid-template-areas: "title experience" "skills research" "skills work" "skills awards";
+  gap: clamp(30px,2.6vw,44px) 4vw;
+  align-items: start;
+}
+#cv-title { grid-area: title; font-size:calc(var(--head) * .8); color:#373735; font-weight:500; }
+#cv .cv-experience { grid-area: experience; }
+#cv .cv-skills { grid-area: skills; }
+#cv .cv-research { grid-area: research; }
+#cv .accomplishments { grid-area: work; }
+#cv .honors { grid-area: awards; }
+#cv .label { font-size:clamp(16px,1.18vw,20px); letter-spacing:-.02em; font-weight:600; margin-bottom:12px; color:#393936; }
+#cv article, #cv dl div, #cv li { border-top:1px solid var(--rule); padding-block:13px; }
+#cv article:last-child, #cv dl div:last-child, #cv li:last-child { padding-bottom:0; }
+#cv article div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; align-items:baseline; }
 #cv article span, #cv .role { font-size:clamp(14px,1vw,17px); color:var(--grey); }
-#cv article span { white-space: nowrap; }
+#cv article span { white-space:nowrap; }
 #cv h3 { font-size:clamp(20px,1.55vw,28px); font-weight:400; line-height:1.2; letter-spacing:-.033em; color:#393936; }
-#cv p,#cv li { font-size:clamp(15px,1.06vw,18px); color:#575753; line-height:1.5; letter-spacing:-.01em; text-wrap:pretty; }
-#cv p { max-width:67ch; margin-top:8px; }
-#cv .role { margin-top: 6px; }
+#cv p, #cv li, #cv dd { font-size:clamp(15px,1.06vw,18px); color:#575753; line-height:1.45; letter-spacing:-.01em; text-wrap:pretty; }
+#cv p { max-width:76ch; margin-top:5px; }
 #cv .honors h3 { font-size:clamp(17px,1.28vw,23px); }
-#cv ul { margin:0; padding:0; list-style:none; }
-#cv li { border-top:1px solid var(--rule); padding:14px 0; }
-#cv li:last-child { padding-bottom:0; }
+#cv dl, #cv ul { margin:0; padding:0; list-style:none; }
+#cv dt { color:#393936; font-size:clamp(16px,1.2vw,21px); letter-spacing:-.025em; }
+#cv dd { margin:4px 0 0; max-width:44ch; }
+#cv li { padding-block:10px; }
 #cv .text-link { text-decoration-color:#aaa9a4; }
 #cv .text-link:hover { color:var(--black); text-decoration-color:currentColor; }
 #cv .honors article { scroll-margin-block-start: 12svh; }
@@ -231,8 +240,6 @@ dialog p { color: var(--grey); font-size: 15px; }
   .works[data-layout="grid"] { grid-auto-columns: minmax(148px, 1fr); }
   .frame { height: min(46vw, 48svh); }
   .bio { grid-template-columns: .72fr 1fr 1.28fr; }
-  #cv { grid-template-columns: .55fr 1.45fr; }
-  #cv article div { flex-direction: column; gap: 7px; }
 }
 @media(max-width: 760px) {
   :root { --edge: clamp(18px,4.8vw,32px); --gutter: 4px; }
@@ -265,10 +272,9 @@ dialog p { color: var(--grey); font-size: 15px; }
   .destinations { gap: 17px; }
   .section-head { margin-bottom: 25px; }
   .switch { gap: 15px; }
-  .bio, #cv { display: block; }
+  .bio { display: block; }
+  #cv { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "experience" "skills" "research" "work" "awards"; }
   .portraits { width: min(91%, 368px); margin: 28px auto 36px; }
-  #cv > h2 { margin-bottom: 38px; }
-  #cv > section + section { margin-top: 44px; }
   .bio-text { max-width: none; }
 }
 @media(max-width: 520px) {

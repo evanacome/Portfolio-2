@@ -35,6 +35,15 @@ body:not(.reading) #reader,
 .leaf.left { left:0; }
 .leaf.right { right:0; }
 .leaf img { width:100%; height:100%; }
+/* The caption and QR code share one tap target on the printed closing pages. */
+.leaf .book-qr {
+  position:absolute; right:5%; top:86%; transform:translateY(-50%);
+  width:34%; height:14%; min-height:44px; pointer-events:auto;
+}
+.leaf .book-qr:focus-visible { outline:2px solid currentColor; }
+@media (hover:hover) {
+  .leaf .book-qr:hover { outline:1px solid #17181655; }
+}
 .leaf img.drawing-plate { object-fit:contain; padding:4.2%; }
 .leaf::after, .reverse::before { content:""; position:absolute; inset:0; }
 .leaf::after {

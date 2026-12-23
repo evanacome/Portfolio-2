@@ -113,11 +113,15 @@
   .bio-text p:first-child {margin-bottom:1.1em; line-height:1.18}
   .bio-text p:last-child {margin-bottom:0}
   #projects .section-head, #models .section-head, section.computation .section-head {margin-bottom:clamp(24px,4svh,44px)}
-  #cv > section + section {margin-top:56px}
-  #cv article {padding-block:24px}
-  #cv p,#cv li {font-size:1rem;line-height:1.55}
-  #cv li {padding-block:19px}
-  #cv .role {line-height:1.48}
+  #cv {row-gap:32px;padding-block:clamp(44px,6svh,64px)}
+  #cv p, #cv li, #cv dd {font-size:1rem;line-height:1.48}
+  #cv .role {line-height:1.45}
+  #cv article {padding-block:12px}
+  #cv dl div {padding-block:9px;line-height:1.45;text-wrap:pretty}
+  #cv dt, #cv dd {display:inline;margin:0}
+  #cv dt {font-size:.9375rem;font-weight:600;color:#444440;margin-right:.4em}
+  #cv dd {font-size:.9375rem}
+  #cv li {padding-block:10px}
   #cv .honors article {scroll-margin-top:7svh}
   /* The Studies layout measures each tile in four-pixel grid rows. */
   #archive .specimen {padding-bottom:42px}

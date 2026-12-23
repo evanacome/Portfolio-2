@@ -9,11 +9,11 @@ function plate(file, title, note, page, moment, focus = 50) {
 // Only the vertical preview uses the position and magnification from the picker.
 const pairedDrawings = {
   sanaSite: plate("sana-nova-9", "Site axonometric", "The labs face the street. The space between the two wings draws visitors toward the garden.", 4, "Perforated screen"),
-  limenSite: plate("wave-station-1", "Station site plan", "The rail corridor cuts across the street grid. The station bridges the tracks and opens onto the park.", 8, "Station entrance"),
-  velareSection: plate("velare-section", "Theatre and tower section", "The tower rises beside the historic auditorium. At street level, the lobby connects the two.", 15, "Street entrance"),
-  catastaSite: plate("catasta-6", "Site axonometric", "The housing wraps around an open court, with smaller shared spaces along its edges.", 7),
-  paramorphicExhibition: plate("paramorphic-2", "Exhibition concept", "Timber frames draw visitors into the exhibit. A low surface invites a closer look at a demonstration.", 2, "Four prototypes"),
-  waterCherryAssembly: plate("water-cherry-4", "Exploded axonometric", "Lifting the roof and floor plates reveals the timber frame and the screens between the rooms and garden.", 9)
+  limenSite: plate("wave-station-1", "Station site plan", "The rail corridor cuts across the street grid. The station bridges the tracks and opens onto the park.", 7, "Station entrance"),
+  velareSection: plate("velare-section", "Theatre and tower section", "The tower rises beside the historic auditorium. At street level, the lobby connects the two.", 11, "Street entrance"),
+  catastaSite: plate("catasta-6", "Site axonometric", "The housing wraps around an open court, with smaller shared spaces along its edges.", 4),
+  paramorphicExhibition: plate("paramorphic-2", "Exhibition concept", "Timber frames draw visitors into the exhibit. A low surface invites a closer look at a demonstration.", 4, "Four prototypes"),
+  waterCherryAssembly: plate("water-cherry-4", "Exploded axonometric", "Lifting the roof and floor plates reveals the timber frame and the screens between the rooms and garden.", 6)
 };
 function previewCrop(sheet, focus, focusY, zoom) {
   return { ...sheet, focus, focusY, zoom };
@@ -25,10 +25,10 @@ const studies = {
     cover: [
       ["Greenhouse", plate("sana-nova-8", "End elevation", "The greenhouse is visible through a break in the screen, with planting beds stacked behind the glass.", 9, "Greenhouse")],
       ["Street edge", pairedDrawings.sanaSite],
-      ["Garden path", plate("sana-nova-10", "Landscape section", "As the ground falls away, the floor of the lab becomes a canopy over the public path.", 3, "Entry garden")]
+      ["Garden path", plate("sana-nova-10", "Landscape section", "As the ground falls away, the floor of the lab becomes a canopy over the public path.", 10, "Entry garden")]
     ],
     drawings: previewCrop(pairedDrawings.sanaSite, 46, 50, 117),
-    computation: plate("sana-nova-17", "Solar study", "The summer solstice sun path traces the changing exposure of the two wings and the garden between them.", 3, "Perforated screen", 46)
+    computation: plate("sana-nova-17", "Solar study", "The summer solstice sun path traces the changing exposure of the two wings and the garden between them.", 13, "Perforated screen", 46)
   },
   "wave-station": {
     question: "What brings people to a station when they have no train to catch?",
@@ -38,47 +38,47 @@ const studies = {
       ["Uptown", plate("limen-context", "Third Ward and Uptown", "The tracks divide two parts of Charlotte. Streets, blocks and green spaces trace the approaches to the station.", 3, "Through the frame")]
     ],
     drawings: previewCrop(pairedDrawings.limenSite, 54, 54, 127),
-    computation: plate("limen-roof", "Roof geometry", "A triangular grid follows the roof as it narrows toward the park and widens over the platforms.", 8, "Station entrance", 39)
+    computation: plate("limen-roof", "Roof geometry", "A triangular grid follows the roof as it narrows toward the park and widens over the platforms.", 19, "Station entrance", 39)
   },
   velare: {
     question: "What if the theatre curtain opened onto the street?",
     cover: [
-      ["Balcony", plate("velare-gallery-section", "Gallery section", "The stair rises through the gallery, bringing visitors on the landing into view from the balcony.", 14, "Restaurant balcony")],
+      ["Balcony", plate("velare-gallery-section", "Gallery section", "The stair rises through the gallery, bringing visitors on the landing into view from the balcony.", 10, "Restaurant balcony")],
       ["Façade", pairedDrawings.velareSection],
       ["Theatre steps", plate("velare-context", "North Tryon Street", "The map traces two views along North Tryon, one looking into the Carolina Theatre and one looking back out to the street.", 3, "Lobby and mezzanine")]
     ],
     drawings: previewCrop(pairedDrawings.velareSection, 34, 84, 174),
-    computation: plate("assets/velare-linework.png", "Façade geometry", "The control points trace the openings. The changing spacing of individual fins gives the façade its folds.", 4, "The curtain", 32)
+    computation: plate("assets/velare-linework.png", "Façade geometry", "The control points trace the openings. The changing spacing of individual fins gives the façade its folds.", 5, "The curtain", 32)
   },
   catasta: {
     question: "How can a collection of private rooms share a front door?",
     cover: [
-      ["Walkways", plate("catasta-4", "Circulation study", "The routes to the rooms, shops and shared services overlap around the open center.", 5)],
-      ["Courtyard", pairedDrawings.catastaSite],
-      ["Stairs", plate("catasta-5", "Program by level", "The stair connects a café and study spaces on the first floor to the food court, gym and playroom above.", 6)]
+      ["Lower gallery", plate("catasta-4", "Circulation study", "The routes to the rooms, shops and shared services overlap around the open center.", 6)],
+      ["Site axon", pairedDrawings.catastaSite],
+      ["Upper stairs", plate("catasta-5", "Program by level", "The stair connects a café and study spaces on the first floor to the food court, gym and playroom above.", 8)]
     ],
     drawings: previewCrop(pairedDrawings.catastaSite, 44, 52, 132),
-    computation: plate("catasta-5", "Program study", "The colored volumes locate services and shared spaces in relation to the repeated housing units.", 7, null, 38)
+    computation: plate("catasta-5", "Program study", "The colored volumes locate services and shared spaces in relation to the repeated housing units.", 8, null, 38)
   },
   paramorphic: {
     question: "How many ways can timber and string support a chemistry exhibition?",
     cover: [
-      ["Structure", plate("paramorphic-1", "Assembly sequence", "Repeated timber members form a frame. Tensioned string spans the gaps between them.", 5, "Timber & string")],
+      ["Structure", plate("paramorphic-1", "Assembly sequence", "Repeated timber members form a frame. Tensioned string spans the gaps between them.", 4, "Timber & string")],
       ["Exhibition", pairedDrawings.paramorphicExhibition],
-      ["Shade", plate("paramorphic-3", "Form studies", "Varying the angle and spacing of the timber members turns one frame into a seat, a display, a demonstration table or a canopy.", 3, "Shade")]
+      ["Shade", plate("paramorphic-3", "Form studies", "Varying the angle and spacing of the timber members turns one frame into a seat, a display, a demonstration table or a canopy.", 4, "Shade")]
     ],
     drawings: previewCrop(pairedDrawings.paramorphicExhibition, 42, 56, 210),
-    computation: plate("paramorphic-3", "Form studies", "The four groups compare variations for seating, demonstration, display and shade.", 3, "studies", 24)
+    computation: plate("paramorphic-3", "Form studies", "The four groups compare variations for seating, demonstration, display and shade.", 4, "studies", 24)
   },
   "water-cherry": {
     question: "How does Kengo Kuma’s house frame the garden from one room to the next?",
     cover: [
-      ["Garden", plate("water-cherry-11", "Room cutaway", "The cutaway opens a single room to show how the screen filters the view toward the garden.", 7, "Timber screens")],
-      ["Pond", plate("water-cherry-3", "Courtyard cutaway", "Removing the roof reveals how the rooms face one another across the pond.", 5, "Pond and pine")],
+      ["Garden", plate("water-cherry-11", "Room cutaway", "The cutaway opens a single room to show how the screen filters the view toward the garden.", 9, "Timber screens")],
+      ["Pond", plate("water-cherry-3", "Courtyard cutaway", "Removing the roof reveals how the rooms face one another across the pond.", 8, "Pond and pine")],
       ["Screens", pairedDrawings.waterCherryAssembly]
     ],
     drawings: previewCrop(pairedDrawings.waterCherryAssembly, 32, 50, 100),
-    computation: plate("water-cherry-4", "Exploded assembly", "Separating the roof, walls and floors tests how the reconstructed elements fit together.", 9)
+    computation: plate("water-cherry-4", "Exploded assembly", "Separating the roof, walls and floors tests how the reconstructed elements fit together.", 6)
   }
 };
 

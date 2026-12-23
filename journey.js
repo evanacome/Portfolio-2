@@ -29,7 +29,7 @@ const journey=(()=>{
     if(page==="extra-work.html")return "Studies";
     if(page==="project.html")return document.body.classList.contains("collection")?"Full Portfolio":"Project";
     // Two sections can share a viewport. Return to the one that opened the link.
-    const names={about:"About",projects:"Projects",computations:"Computation",models:"3D Models",cv:"CV"};
+    const names={about:"About",projects:"Projects",computations:"Computation",models:"Immersive",cv:"CV"};
     if(link?.closest(".masthead,#site-menu"))return "Home";
     return names[link?.closest("main > section, #catalog > section")?.id] || "Home";
   };

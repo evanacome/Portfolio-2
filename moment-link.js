@@ -23,7 +23,7 @@
    const a=e.target.closest("a[href]");
    if(!a||!/(^|\/)project\.html$/.test(a.pathname))return;
    e.preventDefault();
-   parent.postMessage({projectView:a.hash==="#sheets"?"#sheets":a.hash==="#photos"?"#overview":"#portfolio"},"*");
+   parent.postMessage({projectView:a.hash==="#sheets"?"#sheets":"#portfolio"},"*");
  },true);
 })();
 // Use the model's existing camera stops. A normal model link keeps its original start.

@@ -1,5 +1,5 @@
-// The photographs and drawings remain ordinary buttons. The canvas only exists
-// while a screen opens or one project passes to the next.
+// The photographs and drawings remain ordinary buttons. Temporary motion
+// layers are discarded before another interaction can take over.
 function createCoverMotion({feature, strip, photos, labels, pair}) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
@@ -16,18 +16,27 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     root.classList.remove("cover-enter");
     complete?.();
   }
-  function play(kind, ms, draw, clean) {
+  function play(kind, ms, draw, clean, clock) {
     strip.dataset.motion = kind;
     let frame, start;
+    // A phone can dispatch its initial viewport resize after layout is already
+    // correct. Only interrupt the animation if the available space changed.
+    const width = innerWidth, height = innerHeight;
+    function resize() {
+      if (innerWidth!==width || innerHeight!==height) finish();
+    }
+    window.addEventListener("resize",resize);
     complete = () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("resize",resize);
       complete = null;
       try { draw(1); }
       finally { clean(); delete strip.dataset.motion; }
     };
     function tick(now) {
       start ??= now;
-      const t = (now-start)/ms;
+      // Keep the wipe in step with the photo from its first rendered frame.
+      const t = (clock?.currentTime ?? (now-start))/ms;
       if (t>=1) return finish();
       draw(t);
       frame = requestAnimationFrame(tick);
@@ -37,7 +46,6 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
   }
   reduced.addEventListener("change", finish);
   window.addEventListener("pagehide", finish);
-  window.addEventListener("resize", () => { if (complete) finish(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) finish(); });
 
   function layer(parent) {
@@ -53,53 +61,128 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     return {canvas, ctx, w:canvas.width, h:canvas.height};
   }
 
-  // Match object-fit:cover and each hand-picked focal point at every width.
-  function paint(ctx, img, x, w, h) {
+  // Only the patterned wipe needs a canvas, at a fixed size.
+  function paint(ctx, img, w, h) {
     const k = Math.min(img.naturalWidth/w, img.naturalHeight/h);
     const focus = parseFloat(img.style.objectPosition) / 100;
     ctx.drawImage(img, (img.naturalWidth-w*k)*focus, (img.naturalHeight-h*k)/2,
-      w*k, h*k, x, 0, w, h);
+      w*k, h*k, 0, 0, w, h);
   }
-  function perforations(ctx, w, h, t, pitch, arrival) {
+  function perforations(ctx, w, h, t, pitch) {
     for (let x=0; x<w+pitch; x+=pitch) {
       for (let y=0; y<h+pitch; y+=pitch) {
-        const d = arrival ? .79*Math.hypot(x/w-.38,y/h-.49)+.025*Math.sin((x*.84+y*.24)/pitch) : .79*x/w;
-        const r = pitch*(arrival ? .09+.65*ease(t*1.23-d,0,.43) : .74*ease(t-d,0,.21));
+        const r = pitch*.74*ease(t-.79*x/w,0,.21);
         if (r>0) { ctx.moveTo(x+r,y); ctx.arc(x,y,r,0,Math.PI*2); }
       }
     }
   }
 
-  async function arrive() {
+  // A curved edge travels from the center of the triptych out toward the wings.
+  // Clip the original buttons so object-fit, focal points and resolution stay intact.
+  function revealPhoto(button, index, t) {
+    const start = [.413,.311,.449][index];
+    if (t <= start) return;
+    button.style.visibility = "visible";
+    const img = button.firstElementChild;
+    if (t >= start+.38) {
+      button.style.clipPath = img.style.transform = "";
+      return;
+    }
+    const edge = ["0% 100%"];
+    for (let j=0; j<=48; j++) {
+      const u = j/48;
+      const dist = index===1 ? Math.abs(.5-u)*2 : index===0 ? 1-u : u;
+      const phase = start + (index===1 ? .06 : .135) * (.5-.5*Math.cos(dist*Math.PI));
+      const y = 100*(1-ease(t,phase,phase+.236));
+      edge.push((u*100).toFixed(2)+"% "+y.toFixed(2)+"%");
+    }
+    button.style.clipPath = "polygon("+edge.join(",")+",100% 100%)";
+    img.style.transform = "scale("+(1+.055*(1-ease(t,start,start+.38)))+")";
+  }
+
+  function arrive() {
     if (!root.classList.contains("cover-enter")) return;
-    const center = photos[1].firstElementChild;
-    try { await center.decode(); } catch { root.classList.remove("cover-enter"); return; }
-    if (!root.classList.contains("cover-enter") || reduced.matches) return;
-    if (strip.getBoundingClientRect().bottom<=0) return finish();
-    const surface = layer(photos[1]);
-    if (!surface) return finish();
-    const {canvas,ctx,w,h} = surface;
-    const sides = [0,2];
-    // Transfer the first pose to the timeline before releasing the load fallback.
-    center.style.opacity = ".48";
-    center.style.filter = "grayscale(1)";
-    root.classList.remove("cover-enter");
-    play("arrival", 1400, t => {
-      ctx.clearRect(0,0,w,h);
-      ctx.save(); ctx.beginPath();
-      perforations(ctx,w,h,t,w/23,true);
-      ctx.clip(); paint(ctx,center,0,w,h); ctx.restore();
-      const reveal = ease(t,.26,.94);
-      const inset = (1-reveal)*100 + "%";
-      for (const i of sides) {
-        photos[i].style.clipPath = i===0 ? "inset(0 0 0 "+inset+")" : "inset(0 "+inset+" 0 0)";
-        photos[i].style.opacity = .32 + .68*reveal;
-        labels[i].style.opacity = ease(t,.58,1);
+    if (typeof coverPen==="undefined" || !coverPen?.length || reduced.matches || scrollY>0)
+      return finish();
+    const opening = feature.closest(".opening");
+    const header = opening.querySelector(".masthead");
+    const mark = header.querySelector(".facade-mark img");
+    const name = feature.querySelector("h1");
+    const details = [names, caption, copy, opening.querySelector(".lower"), ...feature.querySelectorAll(".move")];
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx || !mark) return finish();
+    canvas.className = "facade-trace";
+    canvas.setAttribute("aria-hidden","true");
+    document.querySelector("body > canvas.cover-drawing").after(canvas);
+    const {width:w,height:h} = canvas.getBoundingClientRect();
+    const ratio = Math.min(devicePixelRatio,2,Math.sqrt(2600000/(w*h)));
+    canvas.width = Math.round(w*ratio);
+    canvas.height = Math.round(h*ratio);
+    const scale = Math.max(w/1584,h/1224);
+    // Reuse the original 408 Velare strokes and their measured lengths.
+    const delays = coverPen.map(({path,guide}, i) =>
+      .115*Math.abs(path.getPointAtLength(0).x/792-1) + .088*(i*89%101)/100 + (guide ? .078 : 0));
+    let logo;
+    function trace(t) {
+      // Read once after the responsive navigation has settled.
+      logo ??= mark.getBoundingClientRect();
+      const collect = ease(t,.423,.856);
+      const k = lerp(scale,logo.width/1584,collect);
+      const x = lerp(w/2,logo.left+logo.width/2,collect);
+      const y = lerp(h/2,logo.top+logo.height/2,collect);
+      const ink = (1-.56*ease(t,.32,.515)+.42*ease(t,.645,.805))*(1-ease(t,.776,.89));
+      ctx.resetTransform();
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      if (ink===0) return;
+      ctx.setTransform(ratio*k,0,0,ratio*k,ratio*(x-792*k),ratio*(y-612*k));
+      ctx.lineWidth = (w<=760 ? .8 : 1)/Math.pow(k,.34);
+      ctx.strokeStyle = "#131310";
+      ctx.lineCap = ctx.lineJoin = "round";
+      let dashed = false;
+      for (let i=0; i<coverPen.length; i++) {
+        const progress = ease(t,delays[i],delays[i]+.255);
+        if (!progress) continue;
+        const {guide, length, shape} = coverPen[i];
+        ctx.globalAlpha = (guide ? .385 : .28)*ink*Math.min(1,progress*8);
+        if (progress<1) {
+          ctx.setLineDash([length*progress,length+2]);
+          dashed = true;
+        } else if (dashed) {
+          ctx.setLineDash([]);
+          dashed = false;
+        }
+        ctx.stroke(shape);
       }
-    }, () => {
+      ctx.setLineDash([]);
+    }
+    function fade(element, amount) {
+      if (!amount) return;
+      element.style.visibility = "visible";
+      element.style.opacity = amount;
+    }
+    const skip = new AbortController();
+    // Wait for the tap's click before revealing hidden buttons. Otherwise the
+    // synthesized mobile click can open the drawing underneath the user's finger.
+    for (const event of ["click","wheel","scroll","keydown","focusin"])
+      window.addEventListener(event,finish,{passive:true,capture:true,signal:skip.signal});
+    play("arrival",2800,t=>{
+      if (!t) return;
+      trace(t);
+      const progress = ease(t,.302,.566);
+      fade(name,progress);
+      name.style.clipPath = "inset(0 0 "+(100-100*progress)+"% 0)";
+      name.style.transform = "translateY("+(.37*(1-progress))+"em)";
+      photos.forEach((button,i)=>revealPhoto(button,i,t));
+      fade(header,ease(t,.745,.907));
+      for (const item of details) fade(item,ease(t,.8,1));
+    },()=>{
+      skip.abort();
       canvas.remove();
-      center.style.opacity = center.style.filter = "";
-      for (const i of sides) photos[i].style.clipPath = photos[i].style.opacity = labels[i].style.opacity = "";
+      for (const item of [header,name,...details,...photos])
+        item.style.visibility = item.style.opacity = item.style.clipPath = "";
+      name.style.transform = "";
+      for (const photo of photos) photo.firstElementChild.style.transform = "";
     });
   }
 
@@ -158,9 +241,9 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
   const matches = {
     "sana-nova":    [2,1], // Garden canopy to the station roof
     "wave-station": [2,1], // Uptown columns to the theatre fins
-    "velare":       [0,1], // The balcony opening to the house across the pond
-    "water-cherry": [1,1], // Stacked planes around two courtyards
-    "catasta":      [2,0], // Crossing stairs to the timber frame
+    "velare":       [0,1], // Balcony to the Catasta galleries
+    "catasta":      [1,1], // From the market court to the pond
+    "water-cherry": [2,0], // Timber screens to the timber frame
     "paramorphic":  [2,1]  // Timber shade to the laboratory screen
   };
 
@@ -168,7 +251,7 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
   // Work in local coordinates so the same pattern can travel either way.
   function pattern(ctx, slug, w, h, t) {
     if (slug==="sana-nova") {
-      perforations(ctx,w,h,t,h/13,false);
+      perforations(ctx,w,h,t,h/13);
     } else if (slug==="wave-station") {
       const dx = h/10, dy = h/7;
       for (let j=0; j<=8; j++) {
@@ -216,8 +299,40 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
       }
     }
   }
+  // Solve object-fit only at the endpoints. The photo and its crop share a
+  // single easing curve, so zoom never stops abruptly as the window narrows.
+  function photoLayer(img, box, tile, x, grey, opening, timing) {
+    const frame = document.createElement("div");
+    frame.className = "cover-crop";
+    frame.setAttribute("aria-hidden","true");
+    const photo = new Image();
+    photo.alt = "";
+    photo.src = img.currentSrc || img.src;
+    frame.append(photo);
+    strip.append(frame);
+
+    const scale = Math.max(box.width/img.naturalWidth, box.height/img.naturalHeight);
+    const width = img.naturalWidth*scale, height = img.naturalHeight*scale;
+    const focus = parseFloat(img.style.objectPosition)/100;
+    photo.style.width = width+"px";
+    photo.style.height = height+"px";
+    function pose(left, span, zoom, mono) {
+      const dx = left+(span-width*zoom)*focus, dy = (box.height-height*zoom)/2;
+      return {
+        transform:"translate3d("+dx+"px,"+dy+"px,0) scale("+zoom+")",
+        filter:mono ? "grayscale(1)" : "grayscale(0)"
+      };
+    }
+    const inset = "inset(0px "+Math.max(0,box.width-x-tile)+"px 0px "+Math.max(0,x)+"px)";
+    const zoom = Math.max(tile/width,box.height/height);
+    const order = (small,wide) => opening ? [small,wide] : [wide,small];
+    const crop = frame.animate({clipPath:order(inset,"inset(0px)")},timing);
+    photo.animate(order(pose(x,tile,zoom,grey),pose(0,box.width,1,false)),timing);
+    return {frame,crop};
+  }
+
   function project(previous, next, images, active, forward, commit) {
-    if (reduced.matches || images.some(img=>!img.naturalWidth)) return commit();
+    if (reduced.matches || !strip.animate || images.some(img=>!img.naturalWidth)) return commit();
     const [a,b] = matches[forward ? previous.slug : next.slug] || [1,1];
     const from = active>=0 ? active : forward ? a : b, to = forward ? b : a;
     const before = photos[from].firstElementChild, after = images[to];
@@ -225,39 +340,49 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     const surface = layer(strip);
     if (!surface) return commit();
     const {canvas,ctx,w,h} = surface;
-    const tile = w * before.getBoundingClientRect().width / canvas.getBoundingClientRect().width;
-    const start = (active===1 ? 0 : from)*(w-tile)/2, end = to*(w-tile)/2;
+    const box = canvas.getBoundingClientRect(), origin = before.getBoundingClientRect();
+    const tile = origin.width, end = to*(box.width-tile)/2;
+    const expand = 520, wipe = 500, settle = 740;
+    const duration = expand+wipe+settle;
+    const wide = expand/duration, narrow = (expand+wipe)/duration;
+    const timing = {fill:"both", easing:"cubic-bezier(.4,0,.32,1)"};
+    const incoming = photoLayer(after,box,tile,end,to!==1,false,
+      {...timing, delay:expand+wipe, duration:settle});
+    const outgoing = photoLayer(before,box,tile,origin.left-box.left,active<0 && from!==1,true,
+      {...timing, duration:expand});
+    incoming.frame.style.visibility = "hidden";
     let changed = false;
-    play("project", 1600, t => {
-      const expand = ease(t,0,.39), collapse = ease(t,.60,1);
-      const x = start*(1-expand) + end*collapse;
-      const width = tile + (w-tile)*(expand-collapse);
-      const wipe = ease(t,.25,.75);
-      ctx.clearRect(0,0,w,h);
-      if (wipe<1) paint(ctx,before,x,width,h);
-      if (wipe>0) {
+    play("project", duration, t => {
+      if (t>=wide && t<narrow) {
+        ctx.clearRect(0,0,w,h);
         ctx.save();
-        if (wipe<1) {
-          ctx.beginPath();
-          ctx.translate(forward ? x+width : x,0);
-          if (forward) ctx.scale(-1,1);
-          pattern(ctx,next.slug,width,h,wipe);
-          ctx.clip();
-          ctx.setTransform(1,0,0,1,0,0);
-        }
-        paint(ctx,after,x,width,h);
+        ctx.beginPath();
+        if (forward) { ctx.translate(w,0); ctx.scale(-1,1); }
+        pattern(ctx,next.slug,w,h,(t-wide)/(narrow-wide));
+        ctx.clip();
+        ctx.setTransform(1,0,0,1,0,0);
+        paint(ctx,after,w,h);
         ctx.restore();
       }
-      const grey = (active<0 && from!==1 ? 1-expand : 0) + (to!==1 ? collapse : 0);
-      canvas.style.filter = grey ? "grayscale("+grey+")" : "";
-      const opacity = 1-ease(t,.17,.37)+ease(t,.60,.92);
+      // Change the grid while it is fully covered. Let the browser animate
+      // the entire return to the tile without any further canvas paints.
+      if (t>=.5 && !changed) {
+        changed = true;
+        incoming.frame.style.visibility = "";
+        commit();
+      }
+      if (t>=narrow && canvas.isConnected) {
+        outgoing.frame.remove();
+        canvas.remove();
+      }
+      const opacity = 1-ease(t,.12,wide)+ease(t,narrow,.92);
       names.style.opacity = caption.style.opacity = copy.style.opacity = opacity;
-      // Change labels, links and all three photographs behind the full-width frame.
-      if (t>=.5 && !changed) { changed = true; commit(); }
     }, () => {
       canvas.remove();
+      outgoing.frame.remove();
+      incoming.frame.remove();
       names.style.opacity = caption.style.opacity = copy.style.opacity = "";
-    });
+    }, incoming.crop);
   }
   return {arrive, section, project, finish};
 }

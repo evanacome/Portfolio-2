@@ -21,7 +21,7 @@
   const sections = ["about","catalog","computations","cv"]
     .map(id=>document.getElementById(id)).filter(Boolean);
   const home = Boolean(document.querySelector(".opening"));
-  const labels = {about:"about", catalog:"projects", computations:"computations", cv:"about"};
+  const labels = {about:"about", catalog:"catalog", computations:"computations", cv:"about"};
   const darkPage = document.body.classList.contains("computation");
   const links = [...header.querySelectorAll("nav a")];
   let baseline, lastY = scrollY, direction = 0, travel = 0, pending = 0, current;

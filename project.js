@@ -1,98 +1,29 @@
 const slug = new URLSearchParams(location.search).get("work") || "sana-nova";
 const project = projects.find(item => item.slug === slug);
 const el = id => document.getElementById(id);
-const full = el("full");
-const pane = full.querySelector(".zoom-pane");
-let active = 0;
-let collection = [];
-let mode;
-
-function imagePath(i, suffix = "") {
-  return mode === "drawings" ? "drawings/" + drawings[slug][i].file + suffix + ".webp" + (slug === "wave-station" ? "?v=35" : slug === "velare" ? "?v=40" : "") :
-    asset(project, i, suffix) + (slug === "velare" && project.galleryPlates?.[i] ? "?v=40" : "");
-}
-
-function showView(i) {
-  active = (i + collection.length) % collection.length;
-  el("view").alt = el("caption").textContent = collection[active];
-  el("view").src = imagePath(active);
-  el("count").textContent = el("position").textContent = (active + 1) + " / " + collection.length;
-  Array.from(el("views").children).forEach((button, n) => {
-    button.setAttribute("aria-pressed", String(n === active));
-  });
-  if (full.open) setEnlarged();
-}
-
-function switchMode(name) {
-  mode = name;
-  collection = name === "drawings" ? drawings[slug].map(sheet => sheet.label) : project.views;
-  document.body.classList.toggle("sheets", name === "drawings");
-  for (const id of ["drawings","gallery"]) {
-    el(id).setAttribute("aria-pressed", String(name === id));
-  }
-  el("views").replaceChildren();
-  collection.forEach((caption, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.title = caption;
-    button.setAttribute("aria-label", caption);
-    button.innerHTML = '<img src="' + imagePath(i, "-small") + '" alt="">';
-    button.addEventListener("click", () => showView(i));
-    el("views").append(button);
-  });
-  showView(0);
-}
-
-function zoom(on, x = .5, y = .5) {
-  const img = el("large");
-  pane.classList.toggle("zoomed", on);
-  el("zoom").setAttribute("aria-pressed", String(on));
-  el("zoom").textContent = on ? "Fit image" : "Zoom in";
-  if (on) {
-    img.style.width = Math.max(img.naturalWidth, pane.clientWidth * 1.65) + "px";
-    pane.scrollLeft = x * img.clientWidth - pane.clientWidth / 2;
-    pane.scrollTop = y * img.clientHeight - pane.clientHeight / 2;
-  } else img.style.removeProperty("width");
-}
-
-function setEnlarged() {
-  zoom(false);
-  el("large").alt = collection[active];
-  el("large").src = imagePath(active);
-}
 
 function renderProject() {
   document.title = project.title + " | Evan Acome";
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const params=new URLSearchParams(location.search);
-  const main=document.querySelector(".presentation");
   const bar=document.querySelector(".project-bar"),room=el("model-room");
   bar.hidden=false;
   document.body.classList.add("has-project");
   el("trail-name").textContent=project.title;
   el("return").href="index.html#"+project.slug;
-  if (params.get("from") === "models") {
-    el("return").href = "index.html#models";
-    el("return").textContent = "3D Models";
+  const source = params.get("from");
+  if (source === "models" || source === "walkthroughs") {
+    el("return").href = "index.html#" + source;
+    el("return").textContent = "Immersive";
   }
-  el("next").href=projectLink(next)+"#overview";
-  el("next").textContent="Next project · "+next.title;
-  el("following").title=next.title;
   const saved=journey.previous?.project;
   const startsAt=Number(params.get("page"));
   let start=saved?.page??(Number.isSafeInteger(startsAt)&&startsAt>0?startsAt-1:0);
-  let page=start,view,frame=null,priorY=saved?.priorY||0;
-  const seen={gallery:0,drawings:0,...saved?.seen};
-  ["title", "type", "text", "context", "credit"].forEach(key => {
-    if (project[key]) {
-      el(key).textContent = project[key];
-      el(key).hidden = false;
-    }
-  });
+  let page=start,view,frame=null;
   const book=createBook(project,next,i=>{page=i});
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
-  const tabs=new Map([["overview",el("overview-tab")],["portfolio",el("to-book")],["model",el("model")]]);
+  const tabs=new Map([["portfolio",el("to-book")],["model",el("model")]]);
   const more=document.createElement("button");
   const extras=document.createElement("div");
   extras.id="interactive-views";
@@ -103,7 +34,7 @@ function renderProject() {
     tabs.set(id,link);
     extras.append(link);
   }
-  if (["sana-nova","wave-station","velare","catasta","paramorphic"].includes(slug)) addView("walkthrough","Walkthrough");
+  if (walkthroughs[slug]) addView("walkthrough","Walkthrough");
   if (["sana-nova","wave-station","velare","paramorphic"].includes(slug)) addView("computation","Computation");
   function expand(on) { more.setAttribute("aria-expanded",String(on)) }
   if (extras.childElementCount===1) {
@@ -131,6 +62,7 @@ function renderProject() {
     let target;
     if (name==="walkthrough") {
       target=new URL("walks/"+slug+".html",location.href);
+      target.searchParams.set("v","85");
     } else if (name==="computation") {
       target=new URL("computation.html?study="+slug,location.href);
     } else {
@@ -146,19 +78,55 @@ function renderProject() {
     frame.allowFullscreen=true;
     frame.src=target.href;
     room.append(frame);
+    if (name==="walkthrough") frame.focus({preventScroll:true});
+  }
+  const intro=el("walk-intro");
+  // The book underneath also handles Escape and the arrow keys.
+  intro.addEventListener("keydown", event=>event.stopPropagation());
+  function teachWalk(){
+    if(intro.open)return;
+    // Keep the current view intact until the visitor chooses to start.
+    const direct=!view;
+    if(direct)route("",false);
+    expand(false);
+    el("walk-name").textContent=project.title;
+    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp";
+    function dismiss(){
+      intro.close();
+      if(direct && source==="walkthroughs") {
+        el("return").click();
+        return;
+      }
+      if(location.hash==="#walkthrough")history.replaceState(history.state,"","#"+view);
+      const button=tabs.get("walkthrough");
+      (button.offsetWidth ? button : more).focus({preventScroll:true});
+    }
+    el("walk-close").onclick=dismiss;
+    intro.oncancel=event=>{event.preventDefault();dismiss()};
+    el("walk-start").onclick=()=>{
+      intro.close();
+      activate("walkthrough",true);
+    };
+    intro.showModal();
+    intro.scrollTop=0;
   }
   function route(hash,change=true,modelView){
-    if (change && hash==="#overview" && view!=="overview" && mode==="drawings") hash="#sheets";
-    const nextView=tabs.has(hash.slice(1))?hash.slice(1):["#sheets","#photos"].includes(hash)?"overview":"portfolio";
-    if(mode)seen[mode]=active;
-    if(view==="overview"&&nextView!=="overview")priorY=scrollY;
-    if(full.open)full.close();
-    const reading=nextView==="portfolio",exploring=!reading&&nextView!=="overview";
-    if(change&&hash!==location.hash)history.replaceState(history.state,"",hash);
+    // Legacy photo and overview links open the same book as the project cover.
+    // A drawings link from a model skips the opening render.
+    const nextView=tabs.has(hash.slice(1)) ? hash.slice(1) : "portfolio";
+    if(nextView==="walkthrough" && view!==nextView)return teachWalk();
+    if(intro.open)intro.close();
+    if(hash==="#sheets") start=2;
+    activate(nextView,change || !!hash,modelView);
+  }
+  function activate(nextView,updateHash,modelView){
+    const reading=nextView==="portfolio";
+    const routeHash="#"+nextView;
+    if (updateHash && routeHash!==location.hash)
+      history.replaceState(history.state,"",routeHash);
     document.body.classList.toggle("reading",reading);
-    document.body.classList.toggle("exploring",exploring);
-    main.hidden=nextView!=="overview";
-    room.hidden=!exploring;
+    document.body.classList.toggle("exploring",!reading);
+    room.hidden=reading;
     // Only one WebGL scene or interactive drawing may run at a time.
     if(view!==nextView&&frame){frame.remove();frame=null}
     for(const [id,link] of tabs){
@@ -175,21 +143,14 @@ function renderProject() {
     document.title=project.title+" | "+title+" | Evan Acome";
     book.setVisible(reading,start);
     if(reading)start=undefined;
-    if(exploring)launchScene(nextView,modelView);
-    if(nextView==="overview"){
-      const name=hash==="#sheets"?"drawings":"gallery";
-      if(mode!==name){switchMode(name);if(seen[name])showView(seen[name])}
-      if(view&&view!=="overview")window.scrollTo({top:priorY,behavior:"instant"});
-    }else window.scrollTo({top:0,behavior:"instant"});
+    if(!reading)launchScene(nextView,modelView);
+    window.scrollTo({top:0,behavior:"instant"});
     view=nextView;
   }
   bar.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",event=>{
     if(event.metaKey||event.altKey||event.ctrlKey||event.shiftKey)return;
     event.preventDefault();route(link.hash);
   }));
-  document.querySelector(".toc-links a").onclick=e=>{e.preventDefault();route("#sheets")};
-  el("drawings").onclick=()=>route("#sheets");
-  el("gallery").onclick=()=>route("#overview");
   window.addEventListener("hashchange",()=>route(location.hash,false));
   window.addEventListener("message",event=>{
     if(!frame||event.source!==frame.contentWindow)return;
@@ -202,29 +163,8 @@ function renderProject() {
     }
     if(["#overview","#portfolio","#sheets"].includes(event.data?.projectView))route(event.data.projectView);
   });
-  journey.remember("project",()=>({page,priorY,seen:{...seen,[mode]:active}}),()=>{});
+  journey.remember("project",()=>({page}),()=>{});
   route(location.hash,false);
-  document.querySelector(".enlarge").onclick = () => {
-    setEnlarged();
-    full.showModal();
-  };
-  el("prev").onclick = () => showView(active - 1);
-  el("forward").onclick = () => showView(active + 1);
-  el("zoom").onclick = () => zoom(!pane.classList.contains("zoomed"));
-  pane.onclick = e => {
-    if (pane.classList.contains("zoomed")) return zoom(false);
-    const img = el("large");
-    const r = img.getBoundingClientRect();
-    const scale = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
-    zoom(true, .5 + (e.clientX-r.x-r.width/2)/(img.naturalWidth*scale),
-      .5 + (e.clientY-r.y-r.height/2)/(img.naturalHeight*scale));
-  };
-  document.addEventListener("keydown", event => {
-    if (view!=="overview") return;
-    if (event.ctrlKey || event.metaKey || event.altKey || (full.open && pane.classList.contains("zoomed"))) return;
-    if (event.key === "ArrowRight") showView(active + 1);
-    if (event.key === "ArrowLeft") showView(active - 1);
-  });
 }
 if (slug === "all") openCollection();
 else if (project) renderProject();

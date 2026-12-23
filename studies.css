@@ -67,12 +67,23 @@
 .study-copy p { max-width:81ch; }
 #all-views { flex:none; padding-block:10px; margin-block:-10px; color:var(--black); text-decoration:underline; text-underline-offset:.25em; }
 
-/* The still cover remains underneath each temporary mask and keeps its own hit targets. */
-.cover-enter #triptych .view:nth-child(2) img { opacity:.48; filter:grayscale(1); }
-.cover-enter :is(#triptych .view, #view-names button):not(:nth-child(2)) { opacity:0; }
-#triptych canvas {
+/* Keep the final layout in place. Hidden links cannot be tapped while skipping. */
+.cover-enter .opening :is(.masthead, h1, #triptych .view, .move, #view-names, .caption, .study-copy, .lower) {
+  visibility:hidden;
+}
+/* Tapping a partly revealed photograph skips the trace without opening a sheet. */
+.cover-enter #triptych .view { pointer-events:none; }
+.facade-trace {
+  position:fixed; inset:0; width:100%; height:100%; z-index:-1;
+  pointer-events:none; user-select:none;
+}
+#triptych canvas, #triptych .cover-crop {
   position:absolute; top:0; left:calc(var(--gutter) / 2); width:calc(100% - var(--gutter));
   height:100%; pointer-events:none; z-index:4;
+}
+#triptych .cover-crop { overflow:hidden; z-index:3; }
+#triptych .cover-crop img {
+  inset:0 auto auto 0; max-width:none; object-fit:fill; transform-origin:0 0; background:transparent;
 }
 #triptych[data-motion="section"] .side { transition:none; }
 #triptych[data-motion="project"] button { pointer-events:none; }

@@ -1,6 +1,6 @@
 // Velare façade vectors at the original 1584 × 1224 crop. The SVG remains
 // the source for the six interactive control points and the motion-free view.
-(() => {
+const coverPen = (() => {
   const drawing = document.querySelector("svg.cover-drawing");
   const inverseSection = document.querySelector("section#computations");
   const duration = 12000;
@@ -77,7 +77,9 @@
       }
       ctx.setLineDash([]);
     }
-    let phase=0, last=0, timer=0, frame=0, visibilityFrame=0, resume=0;
+    // Start with a faint, complete drawing behind the first-visit trace.
+    let phase=document.documentElement.classList.contains("cover-enter") ? duration : 0;
+    let last=0, timer=0, frame=0, visibilityFrame=0, resume=0;
     function render() {
       const t = reduced.matches ? duration : duration-Math.abs(phase-duration);
       if (page.visible) paint(page,t);
@@ -139,6 +141,7 @@
     reduced.addEventListener("change",sync);
     resize();
     sync();
+    return strokes;
   }
 
 
@@ -555,5 +558,5 @@
     ["M1187.2 430.8L268.3 13.7",802,5362]
   ]);
 
-  trace();
+  return trace();
 })();

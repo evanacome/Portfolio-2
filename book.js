@@ -2,7 +2,7 @@ function projectPages(work) {
   const pages = [], sections = [];
   for (const [pair, heading, note] of chapters[work.slug]) {
     sections.push({start: pages.length, label: heading});
-    for (const leaf of spreadLeaves(work, pair)) {
+    for (const leaf of pair) {
       const alt = work.title + ", page " + (pages.length+1) + ", " + (leaf.label || heading);
       pages.push({...leaf, alt, heading, note});
     }
@@ -67,7 +67,7 @@ function createReader({name, pages, sections, onPage}) {
   function sheet(i, side) {
     const leaf = document.createElement("div");
     leaf.className = "leaf " + side;
-    // Plans retain their native resolution and remain separate drawings in Overview.
+    // Keep the plan images at their native resolution for zooming.
     const pageInfo = pages[i];
     if (pageInfo.plans) {
       leaf.classList.add("plan-pair");
@@ -113,13 +113,29 @@ function createReader({name, pages, sections, onPage}) {
     $("bigger").disabled = zoom === levels.at(-1);
   }
 
+  // Only the open pages have live links. The back of a turning page and
+  // the pages underneath it must stay out of the keyboard focus order.
+  function openSheet(i, side) {
+    const leaf = sheet(i, side);
+    const {view, action, work, offset} = pages[i];
+    if (view && action) {
+      const link = document.createElement("a");
+      link.className = "book-qr";
+      link.href = (work ? projectLink(work) + "&page=" + (offset+1) : "") + "#" + view;
+      link.setAttribute("aria-label", action);
+      link.title = action;
+      leaf.append(link);
+    }
+    return leaf;
+  }
+
   function render() {
     size();
     paper.classList.toggle("single", count === 1);
-    paper.replaceChildren(sheet(page, "left"));
-    if (count === 2) paper.append(sheet(page+1, "right"));
+    paper.replaceChildren(openSheet(page, "left"));
+    if (count === 2) paper.append(openSheet(page+1, "right"));
     $("story-name").textContent = (count === 1 && pages[page].label) || pages[page].heading;
-    $("story-note").textContent = pages[page].note;
+    $("story-note").textContent = (count === 1 && pages[page].singleNote) || pages[page].note;
     $("folio").textContent = pad(page+1) + (count === 2 ? " & " + pad(page+2) : "") + " / " + pad(pages.length);
     $("folio").setAttribute("aria-live", "polite");
     $("chapters").querySelectorAll("button").forEach((btn, n) => {
@@ -258,7 +274,7 @@ function createReader({name, pages, sections, onPage}) {
   };
 
   paper.addEventListener("pointerdown", e => {
-    if (turn || !e.isPrimary || e.button !== 0) return;
+    if (turn || !e.isPrimary || e.button !== 0 || e.target.closest(".book-qr")) return;
     const r = paper.getBoundingClientRect();
     gesture = { x:e.clientX, y:e.clientY, id:e.pointerId, side:e.clientX < r.x+r.width/2 ? -1 : 1,
       left:viewport.scrollLeft, top:viewport.scrollTop, moved:false };

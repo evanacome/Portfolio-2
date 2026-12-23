@@ -11,8 +11,8 @@
 .project-bar nav {gap:clamp(14px,1.65vw,34px)}
 .more-views {display:none}
 #interactive-views {display:contents}
-.project-bar a,.next-link {color:#646460;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.project-bar a[aria-current],.project-bar a:hover,.next-link:hover {color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.project-bar a {color:#646460;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.project-bar a[aria-current],.project-bar a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 .project-bar a:focus-visible {outline:1px dashed;outline-offset:3px}
 .project-bar.inverse {background:#0c0d0e;--ink:#fff;color:#fff;--rule:#292c2d}
 .project-bar.inverse :is(a,.more-views) {color:#d8d8d6}
@@ -22,19 +22,10 @@
 .trail a {color:#343431}
 .trail .divider {color:#a1a19d}
 #trail-name {font-weight:500;letter-spacing:-.036em}
-.next-link {font-size:1rem;letter-spacing:-.026em;margin-top:clamp(16px,3.5vh,54px)}
-.has-project .modes {justify-content:flex-start;gap:24px}
-.has-project .modes button {font-size:1rem}
-.has-project .presentation {margin-top:clamp(28px,7svh,100px)}
-.has-project .description h1 {font-size:clamp(42px,4.35vw,90px)}
-.has-project #text {font-size:clamp(1rem,1.16vw,22px)}
-.has-project .description {min-width:0}
-.has-project .description button {white-space:nowrap}
 .exploring {overflow:hidden}
 #model-room {height:calc(100dvh - var(--bar-height));width:100%;margin:0;max-width:none}
 #model-room iframe {border:0;display:block;width:100%;height:100%}
 @media(max-width:900px){
- .has-project .presentation {margin-top:24px;gap:30px}
  .project-bar {font-size:.875rem}
  .trail {gap:.62em}
 }
@@ -45,8 +36,6 @@
  .project-bar a {min-height:44px}
  .trail {font-size:.9rem}
  .project-bar nav {font-size:clamp(.875rem,3.8vw,.975rem)}
- .has-project .description h1 {font-size:clamp(38px,8vw,55px)}
- .has-project .presentation {margin-top:18px;gap:20px}
 }
 @media(max-width:760px) and (min-height:521px), (max-width:670px){
  .project-bar {padding-inline:clamp(14px,4.8vw,28px)}
@@ -70,4 +59,84 @@
 }
 @media(orientation:landscape) and (max-height:520px) and (max-width:760px){
  .trail :not(a) {display:none}
+}
+
+/* Show the controls before the selected first-person scene is requested. */
+#walk-intro {
+  position:fixed; inset:0; margin:auto; padding:0; border:0;
+  width:min(680px,calc(100% - 36px)); max-width:none;
+  max-height:calc(100dvh - 36px); overflow:auto; overscroll-behavior:contain;
+  background:#fff; color:#151514; text-align:left; letter-spacing:-.02em;
+  box-shadow:0 16px 64px #1112;
+}
+#walk-intro::backdrop {background:rgb(18 19 17 / .42); backdrop-filter:blur(6px)}
+.walk-card {display:grid; grid-template-columns:36% minmax(0,1fr)}
+.walk-photo {display:block; width:100%; height:100%; min-height:0; object-fit:cover; position:absolute; left:0; top:0; max-width:36%}
+.walk-copy {grid-column:2; padding:36px 38px 34px}
+.walk-kind {font-size:13px; line-height:1.3; color:#62635e; letter-spacing:-.01em}
+#walk-name {font-size:clamp(32px,4.9vw,44px); font-weight:500; line-height:1.06; letter-spacing:-.055em; margin:6px 0 22px}
+#walk-controls {padding:0; margin:0 0 22px; list-style:none}
+#walk-controls li {
+  display:grid; grid-template-columns:68px minmax(0,1fr);
+  align-items:center; gap:22px; border-top:1px solid #e3e3df; min-height:72px; padding-block:10px;
+}
+#walk-controls strong {font-size:16px; font-weight:500; line-height:1.25}
+#walk-controls p {font-size:14px; margin-top:3px; color:#585954; line-height:1.32; letter-spacing:-.012em}
+#walk-intro svg {display:block; fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round}
+.walk-symbol {display:grid; place-items:center}
+.walk-symbol svg {width:46px; height:34px}
+#walk-intro kbd {
+  display:grid; place-items:center; border:1px solid #545550; border-radius:3px;
+  width:20px; height:20px; font:500 11px/1 "Helvetica Neue",Arial,sans-serif;
+}
+#walk-intro .map-key {width:26px;height:26px;font-size:13px}
+.walk-symbol .keys {display:grid; gap:2px; grid-template-columns:repeat(3,1fr)}
+.keys kbd:first-child {grid-area:1/2}
+.keys kbd:nth-child(2) {grid-area:2/1}
+.keys kbd:nth-child(3) {grid-area:2/2}
+.keys kbd:nth-child(4) {grid-area:2/3}
+#walk-start {
+  display:flex; width:100%; justify-content:space-between; align-items:center; gap:12px;
+  min-height:48px; padding:10px 18px; font-size:16px; letter-spacing:-.025em;
+  color:white; background:#151514; touch-action:manipulation;
+}
+#walk-start svg {width:25px; height:16px}
+#walk-start:hover {background:#33342f}
+#walk-close {position:absolute; right:8px; top:8px; width:44px; height:44px; display:grid; place-items:center; background:white}
+#walk-close svg {width:19px; height:19px}
+#walk-close:hover {color:#666863}
+#walk-intro button:focus-visible {outline:2px solid #151514; outline-offset:3px}
+@media (pointer:coarse) {
+  #walk-intro .keyboard {display:none}
+}
+@media not all and (pointer:coarse) {
+  #walk-intro .touch {display:none}
+}
+@media (max-width:620px) and (orientation:portrait) {
+  #walk-intro {width:min(390px,calc(100% - 32px))}
+  .walk-card {display:block}
+  .walk-photo {position:static; width:100%; max-width:none; height:clamp(80px,16dvh,145px)}
+  .walk-copy {padding:22px clamp(17px,6vw,28px) 24px}
+  #walk-name {margin:4px 0 16px}
+  #walk-controls {margin-bottom:14px}
+  #walk-controls li {min-height:66px; gap:12px; grid-template-columns:54px minmax(0,1fr)}
+  #walk-controls .keys {scale:.8}
+}
+@media (max-height:570px) {
+  #walk-intro {max-height:calc(100dvh - 16px)}
+  .walk-copy {padding:16px 24px}
+  #walk-name {font-size:28px; margin:2px 0 12px}
+  #walk-controls {margin-bottom:8px}
+  #walk-controls li {min-height:51px; padding-block:6px; gap:14px}
+  #walk-controls p {margin-top:1px; font-size:13px}
+  #walk-start {min-height:44px}
+}
+@media (max-height:570px) and (max-width:620px) {
+  .walk-photo {display:none}
+  .walk-card {display:block}
+  #walk-intro {width:min(420px,calc(100% - 24px))}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #walk-intro[open] {animation:walk-in .23s ease-out both}
+  @keyframes walk-in {from {opacity:0; transform:translateY(7px)}}
 }

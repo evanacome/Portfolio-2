@@ -79,9 +79,9 @@ if(selectedStudy && window.parent!==window) {
   for (const id of ["plate-prev","plate-next"]) document.getElementById(id).style.display="none";
   const send=(projectView,page,modelView)=>parent.postMessage({projectView,page,modelView},"*");
   const close=assembly.querySelector(".close");
-  close.title="Back to overview";
+  close.title="Back to Project Book";
   close.setAttribute("aria-label",close.title);
-  assembly.addEventListener("close",()=>send("#overview"));
+  assembly.addEventListener("close",()=>send("#portfolio"));
   for(const id of ["axon-book","plate-book","plate-model"]) {
     const a=document.getElementById(id);
     a.addEventListener("click",event=>{

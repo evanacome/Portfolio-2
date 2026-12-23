@@ -4,43 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    if (new URLSearchParams(location.search).get("view") === "computation") {
-      location.replace("index.html#computations");
-    }
-    // Start in the first pose, even while the cover photographs are decoding.
-    if ((!location.hash || location.hash === "#top") && !history.state?.position &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (params.get("view") === "computation") location.replace("index.html#computations");
+      // Linked projects, drawings and saved reading positions bypass the welcome.
+      if (params.has("view") || params.has("cover") || location.hash || history.state?.position) return;
+      const visit = params.get("preview") || "home";
+      const intro = params.get("intro");
+      if (intro !== "trace") {
+        try {
+          const seen = sessionStorage.getItem("ea-welcome");
+          if (intro !== "pixel" && (visit === "home" ? seen : seen === visit)) return;
+        } catch { /* The welcome also works with storage disabled. */ }
+        document.documentElement.dataset.welcome = visit;
+        return;
+      }
+      // Keep the previous façade opening available at ?intro=trace.
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.documentElement.classList.add("cover-enter");
-      setTimeout(() => document.documentElement.classList.remove("cover-enter"), 4200);
-    }
+      // Reveal the static cover if the deferred scripts are delayed or unavailable.
+      setTimeout(() => {
+        if (!document.querySelector('#triptych[data-motion="arrival"]'))
+          document.documentElement.classList.remove("cover-enter");
+      }, 1600);
+    })();
   </script>
   <title>Evan Acome | Architecture Portfolio</title>
   <meta name="description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte and architectural intern at Cline Design Associates.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=51">
-  <link rel="stylesheet" href="studies.css?v=49">
+  <link rel="stylesheet" href="portfolio.css?v=76">
+  <link rel="stylesheet" href="studies.css?v=82">
   <link rel="stylesheet" href="axon.css?v=40">
   <link rel="stylesheet" href="signature.css">
-  <script defer src="journey.js?v=65"></script>
-  <script defer src="cover-pen.js?v=51"></script>
+  <link rel="stylesheet" href="greeting.css?v=80">
+  <script defer src="greeting.js?v=80"></script>
+  <script defer src="journey.js?v=72"></script>
+  <script defer src="cover-pen.js?v=70"></script>
   <script defer src="signature.js?v=2"></script>
-  <script defer src="projects.js?v=54"></script>
-  <script defer src="studies.js?v=42"></script>
-  <script defer src="cover-motion.js?v=52"></script>
-  <script defer src="home.js?v=54"></script>
+  <script defer src="projects.js?v=85"></script>
+  <script defer src="studies.js?v=85"></script>
+  <script defer src="cover-motion.js?v=82"></script>
+  <script defer src="home.js?v=75"></script>
   <script defer src="study-colors.js"></script>
   <script defer src="axon-data.js?v=65"></script>
-  <script defer src="computation.js?v=65"></script>
+  <script defer src="computation.js?v=73"></script>
   <link rel="stylesheet" href="navigation.css?v=65">
-  <script defer src="navigation.js?v=65"></script>
+  <script defer src="navigation.js?v=83"></script>
   <link rel="stylesheet" href="experiments.css?v=60">
-  <link rel="stylesheet" href="mobile.css?v=52">
-  <script defer src="mobile.js?v=65"></script>
-  <link rel="stylesheet" href="catalog.css?v=53">
-  <script defer src="catalog.js?v=53"></script>
+  <link rel="stylesheet" href="mobile.css?v=76">
+  <script defer src="mobile.js?v=73"></script>
+  <link rel="stylesheet" href="catalog.css?v=83">
+  <script defer src="catalog.js?v=72"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#projects">Skip to projects</a>
+  <dialog id="evan-welcome" aria-labelledby="hello-name" aria-describedby="hello-line">
+    <form method="dialog" class="hello-scene">
+      <div class="hello-balloon">
+        <div class="hello-note">
+          <strong id="hello-name">Hi, I’m Evan.</strong>
+          <p id="hello-line">I design buildings and code the tools to explore them.</p>
+        </div>
+      </div>
+      <div class="hello-stage" aria-hidden="true">
+        <canvas width="64" height="54"></canvas>
+      </div>
+      <button class="hello-enter" type="submit">
+        To the website
+        <svg width="16" height="10" viewBox="0 0 8 5" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M0 2h6V1H5V0h1v1h1v1h1v1H7v1H6v1H5V4h1V3H0Z"/>
+        </svg>
+      </button>
+    </form>
+  </dialog>
+  <script>
+    // The native form lets visitors enter even before the sprite script loads.
+    if (document.documentElement.dataset.welcome) {
+      const welcome = document.getElementById("evan-welcome");
+      welcome.dataset.action = "walk";
+      welcome.showModal?.();
+    }
+  </script>
+  <a class="skip" href="#catalog">Skip to projects</a>
   <svg class="cover-drawing" aria-hidden="true" focusable="false"
        viewBox="0 0 1584 1224" preserveAspectRatio="xMinYMid slice"></svg>
   <main>
@@ -48,7 +92,7 @@
       <header class="masthead">
         <a class="brand" href="#top" aria-label="Evan Acome home">Architecture<br>&amp; Computation</a>
         <nav aria-label="Main">
-          <a href="#projects">Projects</a>
+          <a href="#catalog">Projects</a>
           <a href="#computations">Computation</a>
           <a href="studies.html">Studies</a>
           <a href="#about">About &amp; Contact</a>
@@ -84,7 +128,7 @@
         </div>
         <div class="caption">
           <p aria-live="polite" aria-atomic="true">
-            <a id="feature-title" href="project.html?work=sana-nova#photos">Sana Nova</a>
+            <a id="feature-title" href="project.html?work=sana-nova#portfolio">Sana Nova</a>
             <span id="feature-type">Health research center</span>
             <a id="feature-award" href="#award-sana-nova">
               <svg viewBox="0 0 20 22" width="16" height="18" fill="none" stroke-linejoin="round" aria-hidden="true">
@@ -96,8 +140,7 @@
             </a>
           </p>
           <nav aria-label="Featured project">
-            <a id="feature-gallery" href="project.html?work=sana-nova#overview">Overview</a>
-            <a id="feature-portfolio" href="project.html?work=sana-nova">Project Book</a>
+            <a id="feature-portfolio" href="project.html?work=sana-nova#portfolio">Project Book</a>
             <a id="feature-model" href="project.html?work=sana-nova#model">3D Model</a>
           </nav>
         </div>
@@ -108,7 +151,7 @@
       </section>
       <div class="lower">
         <p>M.Arch candidate at UNC Charlotte<br>Architectural intern at Cline Design Associates</p>
-        <a class="scroll" href="#projects">View all projects
+        <a class="scroll" href="#catalog">View all projects
           <svg viewBox="0 0 14 22" fill="none" width="14" height="22" aria-hidden="true"><path d="M7 1v19M1 14l6 6 6-6"/></svg>
         </a>
       </div>
@@ -138,13 +181,14 @@
         </div>
       </div>
     </section>
-    <div id="catalog" role="group" aria-label="Projects and 3D models">
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Projects</h2>
       <section id="projects" aria-labelledby="work-heading">
-        <h2 id="work-heading">
+        <h3 id="work-heading">
           <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="projects-sheets projects-tools">
-            Projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
+            Portfolio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
           </button>
-        </h2>
+        </h3>
         <div id="projects-sheets" class="works" inert data-layout="grid"></div>
         <div id="projects-tools" class="catalog-tools" inert>
           <div class="work-controls">
@@ -163,20 +207,24 @@
         </div>
       </section>
       <section id="models" aria-labelledby="models-heading">
-        <h2 id="models-heading">
+        <h3 id="models-heading">
           <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="models-sheets models-tools">
-            3D Models<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
+            Immersive<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
           </button>
-        </h2>
-        <div id="models-sheets" class="works" inert data-mode="models" data-layout="grid"></div>
+        </h3>
         <div id="models-tools" class="catalog-tools" inert>
-          <div class="switch layouts" role="group" aria-label="3D model layout">
+          <div class="switch experiences" id="walkthroughs" role="group" aria-label="Immersive views">
+            <button type="button" aria-controls="models-sheets" aria-pressed="true" data-experience="models">3D Models <sup></sup></button>
+            <button type="button" aria-controls="models-sheets" aria-pressed="false" data-experience="walkthroughs">Walkthroughs <sup></sup></button>
+          </div>
+          <div class="switch layouts" role="group" aria-label="Immersive layout">
             <button type="button" aria-pressed="true" data-layout="grid" aria-label="Grid" title="Grid"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button>
             <button type="button" aria-pressed="false" data-layout="list" aria-label="List" title="List"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true" fill="none"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button>
           </div>
         </div>
+        <div id="models-sheets" class="works" inert data-mode="models" data-layout="grid"></div>
       </section>
-    </div>
+    </section>
     <section id="computations" class="computation" aria-labelledby="computation-heading">
       <div class="section-head">
         <h2 id="computation-heading">Computation</h2>
@@ -189,52 +237,80 @@
     </section>
     <section id="cv" aria-labelledby="cv-title">
       <h2 id="cv-title">CV</h2>
-      <section>
+      <section class="cv-experience">
         <h2 class="label">Experience</h2>
-        <div>
-          <article>
-            <div><h3>Cline Design Associates</h3><span>September 2026 to present</span></div>
-            <p class="role">Computational research member and architectural intern · Charlotte,&nbsp;NC</p>
-            <p>Develop multifamily projects in Revit through construction documentation. Proposed a pilot for Python tools and read-only AI access to building models.</p>
-          </article>
-          <article>
-            <div><h3>ADW Architects</h3><span>Summer 2026</span></div>
-            <p class="role">Design intern · Charlotte,&nbsp;NC</p>
-            <p>Modeled massing options in SketchUp and rendered them in Lumion for client reviews.</p>
-          </article>
-        </div>
+        <article>
+          <div><h3>Cline Design Associates</h3><span>Sep 2026 to present</span></div>
+          <p class="role">Computational research member and architectural intern · Charlotte,&nbsp;NC</p>
+          <p>Produce construction drawings for multifamily housing in Revit. Proposed read-only AI access to BIM data.</p>
+        </article>
+        <article>
+          <div><h3>ADW Architects</h3><span>Summer 2026</span></div>
+          <p class="role">Design intern · Charlotte,&nbsp;NC</p>
+          <p>Prepared SketchUp massing studies and Lumion renders for client reviews.</p>
+        </article>
       </section>
-      <section>
+      <section class="cv-skills" aria-labelledby="skills-title">
+        <h2 class="label" id="skills-title">Skills</h2>
+        <dl>
+          <div>
+            <dt>BIM &amp; CAD</dt>
+            <dd>Certified in Revit, AutoCAD and Inventor</dd>
+          </div>
+          <div>
+            <dt>Modeling &amp; fabrication</dt>
+            <dd>Rhino, SketchUp, Blender, 3D printing and physical model making</dd>
+          </div>
+          <div>
+            <dt>Computational design</dt>
+            <dd>Grasshopper, Dynamo, pyRevit, Python for the Revit API and AI-assisted design</dd>
+          </div>
+          <div>
+            <dt>Rendering</dt>
+            <dd>D5 Render, Enscape, Lumion and Twinmotion</dd>
+          </div>
+          <div>
+            <dt>Adobe</dt>
+            <dd>Illustrator, InDesign, Photoshop, Premiere Pro, Acrobat and Substance 3D</dd>
+          </div>
+          <div>
+            <dt>Interactive design</dt>
+            <dd>Web design, interactive 3D models and architectural walkthroughs</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English (fluent) and Italian (beginner)</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="cv-research">
         <h2 class="label">Research</h2>
-        <div>
-          <article>
-            <div><h3>Calibrated Friction</h3><span>Diploma research</span></div>
-            <p>My thesis examines how changes in pace and physical effort draw attention to the spaces we move through.</p>
-          </article>
-          <article>
-            <div><h3>Sculpture Design Research</h3><span>Ongoing</span></div>
-            <p>With Thomas Schmidt, I use 3D models to study how sculpture and architecture shape movement through public space in Uptown Charlotte.</p>
-            <p><a class="text-link" href="studies.html#garden-walk">Spirit Square Garden Walk</a></p>
-          </article>
-        </div>
+        <article>
+          <div><h3>Calibrated Friction</h3><span>Diploma research</span></div>
+          <p>I study how pace and effort shape our attention to space.</p>
+        </article>
+        <article>
+          <div><h3>Sculpture Design Research</h3><span>Ongoing</span></div>
+          <p>With Thomas Schmidt, I study movement around sculpture at <a class="text-link" href="studies.html#garden-walk">Spirit Square Garden Walk</a>.</p>
+        </article>
       </section>
       <section class="accomplishments" aria-labelledby="accomplishments-title">
         <h2 class="label" id="accomplishments-title">Selected accomplishments</h2>
         <ul>
-          <li>Built a custom pyRevit button to run a Python script from the Revit ribbon.</li>
-          <li>Developed the initial concept for <a class="text-link" href="studies.html#the-rise">The Rise</a>, a Hurricane Helene memorial. Our team’s design was selected, built and displayed in Chimney Rock, NC.</li>
-          <li>Designed several websites for others, tailoring the layout and navigation to each owner’s content.</li>
-          <li>Reconstructed Kengo Kuma’s <a class="text-link" href="project.html?work=water-cherry#model">Water Cherry House</a> from photographs and tested its proportions with a 3D print.</li>
-          <li>Co-designed <a class="text-link" href="project.html?work=paramorphic#overview">Paramorphic</a>, a timber and string installation that brings seating, shade and hands-on chemistry demonstrations together.</li>
+          <li>Built a pyRevit button to run a custom Python script.</li>
+          <li>Developed the initial concept for <a class="text-link" href="studies.html#the-rise">The Rise</a>, a Hurricane Helene memorial selected, built and displayed in Chimney Rock, NC.</li>
+          <li>Designed layouts and navigation for several websites.</li>
+          <li>Reconstructed Kengo Kuma’s <a class="text-link" href="project.html?work=water-cherry#model">Water Cherry House</a> from photos and 3D printed the model.</li>
+          <li>Co-designed <a class="text-link" href="project.html?work=paramorphic#portfolio">Paramorphic</a>, a timber and string canopy for chemistry demonstrations.</li>
         </ul>
       </section>
       <section class="honors">
         <h2 class="label">Awards</h2>
         <div>
           <article><div><h3>Undergraduate Award of Computational Design Excellence</h3><span>UNC Charlotte</span></div></article>
-          <article id="award-sana-nova"><div><h3>Master’s Studio Design Award</h3></div><p><a class="text-link" href="project.html?work=sana-nova#overview">Sana Nova</a> · With Carly Ly-Hang and Alex Montgomery</p></article>
-          <article id="award-velare"><div><h3>Design Excellence Award</h3><span>Spring 2025</span></div><p><a class="text-link" href="project.html?work=velare#overview">Velare</a> · With Danielle Heckler</p></article>
-          <article id="award-paramorphic"><div><h3>Design Excellence Award for Aesthetic &amp; Craft Merit</h3><span>Fall 2026</span></div><p><a class="text-link" href="project.html?work=paramorphic#overview">Paramorphic</a> · With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui</p></article>
+          <article id="award-sana-nova"><div><h3>Master’s Studio Design Award</h3></div><p><a class="text-link" href="project.html?work=sana-nova#portfolio">Sana Nova</a> · With Carly Ly-Hang and Alex Montgomery</p></article>
+          <article id="award-velare"><div><h3>Design Excellence Award</h3><span>Spring 2025</span></div><p><a class="text-link" href="project.html?work=velare#portfolio">Velare</a> · With Danielle Heckler</p></article>
+          <article id="award-paramorphic"><div><h3>Design Excellence Award for Aesthetic &amp; Craft Merit</h3><span>Fall 2026</span></div><p><a class="text-link" href="project.html?work=paramorphic#portfolio">Paramorphic</a> · With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui</p></article>
         </div>
       </section>
     </section>

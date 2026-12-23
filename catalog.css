@@ -3,12 +3,12 @@
 #catalog {
   --lane:clamp(12px,1.7vw,38px);
   --reveal:4.5vw;
-  --rise:clamp(7px,.74vw,16px);
   --plate:clamp(228px,min(31vw,46svh),710px);
-  --heading:max(44px,min(var(--head),10svh));
-  --drop:clamp(18px,4svh,48px);
-  --clear:clamp(32px,min(5vw,7svh),94px);
-  --paper:clamp(40px,min(6vw,8svh),120px);
+  --title:max(44px,min(var(--head),10svh));
+  --heading:clamp(30px,calc(var(--title) * .55),66px);
+  --title-gap:clamp(22px,3.8svh,58px);
+  --clear:clamp(54px,min(6vw,9svh),118px);
+  --paper:clamp(36px,min(5vw,6svh),96px);
   display:grid;
   grid-template-columns:minmax(0,1fr);
   margin-inline:var(--edge);
@@ -16,19 +16,31 @@
   position:relative;
   isolation:isolate;
 }
-#catalog > section {
+#catalog-heading {
   grid-area:1/1;
+  text-align:center;
+  font-size:var(--title);
+  line-height:1;
+  padding-block:var(--paper) var(--title-gap);
+}
+#catalog > section {
+  position:relative;
+  grid-area:2/1;
+  scroll-margin-top:calc(54px + var(--paper) + var(--title) + var(--title-gap));
   display:flex;
   flex-direction:column;
   margin:0;
-  padding-block:var(--paper);
+  padding-block:0 var(--paper);
   min-width:0;
   pointer-events:none;
   border:0;
   --side:1;
 }
 #catalog #models {--side:-1}
-#catalog h2 {
+#catalog > section > h3 {
+  line-height:1;
+  font-weight:500;
+  letter-spacing:-.05em;
   width:fit-content;
   font-size:var(--heading);
   padding-bottom:var(--clear);
@@ -54,10 +66,10 @@
 #catalog:not([data-open]) .catalog-toggle::after {
   content:"";
   position:absolute;
-  top:calc(var(--paper) + max(44px,var(--heading)));
+  top:max(44px,var(--heading));
   left:0;
   width:calc((100% - 5 * var(--lane)) / 6 + 5 * var(--reveal));
-  height:calc(var(--clear) + var(--plate) + var(--drop) + 2.5 * var(--rise));
+  height:calc(var(--clear) + var(--plate));
   z-index:10;
 }
 #catalog #models .catalog-toggle::after {left:auto; right:0}
@@ -80,10 +92,7 @@
   min-height:calc(var(--plate) + clamp(83px,6vw,112px));
 }
 #catalog .works[data-layout=grid][inert] .work {
-  transform:translate(
-    calc(var(--side) * var(--depth) * (var(--reveal) - 100% - var(--lane))),
-    calc((2.5 - var(--depth)) * var(--rise) + var(--drop))
-  );
+  transform:translateX(calc(var(--side) * var(--depth) * (var(--reveal) - 100% - var(--lane))));
 }
 #catalog .works[inert] .frame {outline:2px solid white}
 #catalog .works[inert] :is(h3,p,.orbit,.enlarge),
@@ -101,18 +110,94 @@
   margin-top:clamp(14px,2.25svh,46px);
 }
 #catalog .catalog-tools .more-work {margin:0 0 0 auto}
-#catalog #models-tools {justify-content:flex-end}
+#catalog #models-heading {padding-bottom:0}
+/* Keep both rows on the same datum. The switch fits in the space between
+   the heading and the covers, including in list view. */
+#catalog #models-tools {
+  order:0;
+  justify-content:space-between;
+  min-height:var(--clear);
+  margin:0;
+}
+#models-tools .layouts {order:-1;margin:0 0 0 -10px}
+#models-tools button {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#models-tools button:active {color:var(--black)}
+#models-tools .experiences {
+  gap:clamp(22px,2.45vw,54px);
+  font-size:clamp(16px,1.24vw,22px);
+  letter-spacing:-.035em;
+}
+#models-tools .experiences button {
+  position:relative;
+  white-space:nowrap;
+  gap:.38em;
+  text-decoration:none;
+  letter-spacing:inherit;
+  justify-content:center;
+}
+#models-tools sup {
+  font-size:.62em;
+  font-weight:500;
+  line-height:1;
+  transform:translateY(-.35em);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:0;
+}
+#models-tools .experiences button::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:calc(50% + .9em);
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+}
+#models-tools .experiences [aria-pressed=true]::after {transform:scaleX(1)}
+#walkthroughs {scroll-margin-top:calc(32px + var(--paper) + var(--heading) + var(--clear) / 2)}
+#models-sheets .work[hidden] {display:none}
+#models :is(.walk-preview,.walk-detail) {position:absolute;inset:0;opacity:0}
+#models .on-foot {display:none}
+#models [data-mode=walkthroughs] .walk-preview {opacity:1}
+#models [data-mode=walkthroughs] .orbit:not(.on-foot) {display:none}
+#models [data-mode=walkthroughs][data-layout=grid] .on-foot {display:block}
+#models [data-mode=walkthroughs][data-layout=grid] .work-type {
+  display:block;
+  margin-top:4px;
+  font-size:clamp(14px,1vw,18px);
+  letter-spacing:-.02em;
+}
 #catalog .works[data-layout=list] .work:first-child {border-top:0}
 #catalog section:has(.works[data-layout=list]) .catalog-tools {
   order:-1;
   margin:0 0 18px;
 }
-#catalog section:has(.works[data-layout=list]) h2 {order:-2}
+#catalog section:has(.works[data-layout=list]) > h3 {order:-2}
 #catalog section:has(.works[data-layout=list]) .works {border-top:1px solid var(--rule)}
 
 /* On desktop, the innermost sheets move first. Only transforms and opacity
    are animated, with labels appearing as their own sheet settles. */
 @media (min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  /* Collapse the final column with the fifth gap as the view changes.
+     The first five titles stay in order under their own photographs. */
+  #catalog #models-sheets[data-layout=grid]:not([inert]) {
+    grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1fr);
+    transition:grid-template-columns .46s cubic-bezier(.2,.78,.19,1), margin-right .46s cubic-bezier(.2,.78,.19,1),
+               opacity .28s .18s, transform .42s .14s, visibility 0s .14s;
+  }
+  #catalog #models-sheets[data-layout=grid][data-mode=walkthroughs]:not([inert]) {
+    grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,0fr);
+    margin-right:calc(-1 * var(--lane));
+  }
+  #models-sheets[data-layout=grid] .work {overflow:clip;overflow-clip-margin:6px}
+  #models .walk-preview {transition:opacity .4s ease,transform .55s ease}
+  #models .walk-detail {transition:opacity .44s ease-out;transform:none}
+  #models [data-mode=walkthroughs]:not([inert]) .work:is(:hover,:focus-visible) .walk-detail.visible {
+    opacity:1;
+    transition:opacity .8s ease-in-out;
+  }
+  #models-tools .experiences button::after {transition:transform .32s ease}
   #catalog[data-motion] .catalog-toggle {transition:color .26s}
   #catalog[data-motion] .catalog-toggle:hover {color:var(--black)}
   #catalog[data-motion] .catalog-toggle svg {transition:transform .28s}
@@ -138,12 +223,12 @@
    side occupy a single grid cell, leaving a clear central gutter. */
 @media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
   #catalog {
-    --heading:clamp(24px,7.45vw,48px);
-    --paper:clamp(46px,9svh,94px);
-    --clear:clamp(25px,4svh,54px);
+    --title:clamp(38px,11.6vw,60px);
+    --heading:clamp(22px,6.5vw,38px);
+    --title-gap:clamp(20px,3.6svh,40px);
+    --paper:clamp(36px,6.2svh,72px);
+    --clear:clamp(32px,5.15svh,68px);
     --plate:clamp(164px,min(61vw,36svh),325px);
-    --drop:0px;
-    --rise:clamp(3px,1vw,7px);
     --reveal:3.4vw;
     --lane:clamp(12px,3.8vw,22px);
   }
@@ -155,13 +240,12 @@
     grid-area:1/1;
     width:26%;
     min-height:0;
-    transform:translate(calc(var(--side) * var(--depth) * var(--reveal)),calc((2.5 - var(--depth)) * var(--rise)));
+    transform:translateX(calc(var(--side) * var(--depth) * var(--reveal)));
   }
   #catalog #models .works[inert] .work {justify-self:end}
   #catalog .works[inert] .frame {outline:1px solid white}
   #catalog .works[data-layout=grid][inert] .work :is(h3,p),#catalog .catalog-tools[inert],
   #catalog[data-open] .works[inert] {display:none}
-  #catalog:not([data-open]) > section {padding-bottom:calc(var(--paper) + 2.5 * var(--rise))}
   #catalog .works[data-layout=grid]:not([inert]) {
     grid-auto-columns:min(43%,240px);
     overflow-x:auto;
@@ -181,9 +265,23 @@
   #catalog #projects-tools {flex-wrap:wrap;gap:12px}
   #catalog .work-controls {width:100%;justify-content:space-between}
   #catalog .catalog-tools button {min-width:44px}
+  #catalog:not([data-open]) #models-heading {padding-bottom:var(--clear)}
+  #catalog #models-tools:not([inert]) {min-height:66px;gap:8px}
+  #walkthroughs {scroll-margin-top:calc(65px + var(--paper) + max(44px,var(--heading)))}
+  #models-tools .experiences {font-size:clamp(14px,3.65vw,17px);gap:clamp(12px,4vw,24px)}
+  #models-tools .layouts {gap:0}
+  #models-tools .layouts button {width:44px}
+  #models-tools .experiences button {gap:.26em}
+  #models [data-mode=walkthroughs][data-layout=grid] .work-type {font-size:13px}
+}
+@media (max-width:360px) {
+  #models-tools .experiences {gap:13px}
+  #models-tools .experiences sup {display:none}
 }
 @media (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
-  #catalog {--paper:22px; --heading:32px; --clear:22px; --plate:44svh; --rise:4px}
+  #catalog {--paper:18px; --title:34px; --title-gap:12px; --heading:24px; --clear:32px; --plate:44svh}
+  #catalog #models-tools:not([inert]) {min-height:52px}
+  #walkthroughs {scroll-margin-top:124px}
   #catalog .work-controls {width:auto;gap:26px}
   #catalog .work-controls .layouts::before {display:none}
   #catalog .works[data-layout=grid]:not([inert]) {grid-auto-columns:24%}

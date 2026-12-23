@@ -47,6 +47,7 @@
       if (!expanded) {
         // Always return to a compact stack, even after reading the list.
         if (deck.row.dataset.layout !== "grid") deck.tools.querySelector('[data-layout="grid"]').click();
+        if (deck.id === "models" && deck.row.dataset.mode !== "models") showExperience("models");
         deck.row.scrollLeft = 0;
       }
     }
@@ -56,6 +57,8 @@
   }
   for (const deck of decks) {
     const {button, id} = deck;
+    // A selection keeps the expanded row in place even when the mouse leaves.
+    deck.tools.addEventListener("click",()=>{preview=false;cancelTimers()});
     // Wait for intentional mouse movement so scrolling under a resting
     // cursor can't open a stack. Touch and keyboard use the button directly.
     button.addEventListener("pointermove", event => {
@@ -110,6 +113,10 @@
   function destination(hash) {
     const id = hash.slice(1);
     if (id === "catalog") display(null);
+    else if (id === "walkthroughs" || id === "models") {
+      display("models");
+      showExperience(id);
+    }
     else if (decks.some(deck=>deck.id===id)) display(id);
     else if (decks[0].row.contains(document.getElementById(id))) display("projects");
   }

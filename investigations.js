@@ -78,7 +78,7 @@
     },
     {
       name:"Light along the garden", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", tags:["Drawings","Academic"], medium:"Sun and section", ratio:1.05,
-      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery", link:"project.html?work=sana-nova&page=7",
+      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery", link:"project.html?work=sana-nova&page=13",
       images:[
         [drawing("sana-nova-17"),"Solstice","The sun path traces the exposure of the two wings around a garden that stays open to the neighborhood."],
         [drawing("sana-nova-11"),"Growing in section","Planting beds rise up the south wall, carrying the garden to the research floors."],

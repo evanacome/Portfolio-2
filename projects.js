@@ -46,9 +46,9 @@ const projects = [
     context: "Wilmore, Charlotte, NC · Spring 2024", focus: "52%",
     text: "Catasta pairs private rooms with shared spaces for counseling, job training and health care. Open balconies make the routes between floors visible across the courtyard. Shops and community spaces meet the street below.",
     views: [
-      "Third-floor balcony looking into the courtyard",
-      "Layered circulation above the ground floor",
-      "Fourth-floor balcony and stairs",
+      "Neighbors crossing the courtyard gallery behind a pink perforated screen",
+      "The market and stairs seen from the lower gallery",
+      "Looking down from the upper stair into the planted courtyard",
       "Diagram of public and residential circulation",
       "Section through the courtyard and housing"
     ]
@@ -84,14 +84,28 @@ const projects = [
 function asset(project, index = 0, variant = "") {
   const plate = project.galleryPlates?.[index];
   if (plate) return "drawings/" + plate + variant + ".webp";
-  return "assets/" + project.slug + "-" + (index + 1) + variant + ".webp";
+  const version = project.slug === "catasta" && index < 3 ? "?v=74" : "";
+  return "assets/" + project.slug + "-" + (index + 1) + variant + ".webp" + version;
 }
 
 function projectLink(project) {
   return "project.html?work=" + encodeURIComponent(project.slug);
 }
+// One entry per playable walk, named for the view in its eye-level preview.
+const walkthroughs = {
+  "sana-nova": "Garden walk",
+  "wave-station": "Train hall",
+  velare: "Theatre entrance",
+  catasta: "Garden terraces",
+  paramorphic: "Timber and string"
+};
+// Version the viewer entry point and its catalog image together.
+const modelVersions = {
+  "sana-nova": "woodland41", "wave-station": "limen-park-45", velare: "velare-8-seating",
+  catasta: "catasta-screen-6", paramorphic: "canopy2", "water-cherry": "cherry-garden-8"
+};
 function modelLink(project) {
-  if (project.slug === "catasta") return "catasta/index.html?v=54";
-  return ["sana-nova","velare","wave-station","paramorphic","water-cherry"].includes(project.slug) ? project.slug + "/index.html?v=35" :
+  const version = modelVersions[project.slug];
+  return version ? project.slug + "/index.html?v=" + version :
     "model.html?work=" + encodeURIComponent(project.slug);
 }

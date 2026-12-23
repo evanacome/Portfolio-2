@@ -6,20 +6,19 @@
   <title>Project | Evan Acome</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="journey.js?v=65"></script>
-  <script defer src="projects.js?v=54"></script>
-  <script defer src="sheets.js?v=40"></script>
-  <script defer src="chapters.js?v=42"></script>
+  <script defer src="journey.js?v=72"></script>
+  <script defer src="projects.js?v=85"></script>
+  <script defer src="chapters.js?v=85"></script>
   <script defer src="extra-data.js?v=42"></script>
   <script defer src="extra-pages.js?v=42"></script>
-  <script defer src="book.js?v=42"></script>
+  <script defer src="book.js?v=85"></script>
   <script defer src="collection.js?v=65"></script>
-  <script defer src="project.js?v=65"></script>
+  <script defer src="project.js?v=85"></script>
   <link rel="stylesheet" href="exhibition.css?v=3">
-  <link rel="stylesheet" href="book.css?v=42">
+  <link rel="stylesheet" href="book.css?v=83">
   <link rel="stylesheet" href="extra-pages.css?v=42">
   <link rel="stylesheet" href="collection.css?v=42">
-  <link rel="stylesheet" href="project-nav.css?v=65">
+  <link rel="stylesheet" href="project-nav.css?v=84">
 </head>
 <body class="detail reading">
   <header class="project-bar" hidden>
@@ -29,7 +28,6 @@
       <span id="trail-name"></span>
     </div>
     <nav aria-label="Project views">
-      <a id="overview-tab" href="#overview">Overview</a>
       <a id="to-book" href="#portfolio">Project Book</a>
       <a id="model" href="#model">3D Model</a>
     </nav>
@@ -43,7 +41,7 @@
       <h1 id="book-name"></h1>
       <nav aria-label="Project navigation">
         <a id="book-back" data-back href="index.html#projects">All projects</a>
-        <a id="book-gallery" href="#photos">Gallery</a>
+        <a id="book-gallery" href="#portfolio">Project Book</a>
         <a id="book-model">3D Model</a>
       </nav>
     </header>
@@ -91,42 +89,64 @@
         </button>
       </div>
       <div id="chapters"></div>
-      <div class="toc-links"><a href="#sheets">Technical sheets</a><a id="following">Next project</a></div>
+      <div class="toc-links"><a href="project.html?work=all">Full Portfolio</a><a id="following">Next project</a></div>
     </dialog>
   </main>
-  <main class="presentation">
-    <figure>
-      <button class="enlarge" type="button" aria-label="Enlarge image" aria-haspopup="dialog">
-        <img id="view" alt="" fetchpriority="high">
-        <span aria-hidden="true"></span>
-      </button>
-      <figcaption aria-live="polite">
-        <span id="caption"></span>
-        <span id="count"></span>
-      </figcaption>
-    </figure>
-    <section class="description">
-      <h1 id="title"></h1>
-      <p class="project-type" id="type"></p>
-      <div class="modes" role="group" aria-label="Overview images">
-        <button id="gallery" aria-controls="views">Renders</button>
-        <button id="drawings" aria-controls="views">Drawings</button>
+  <dialog id="walk-intro" aria-labelledby="walk-name" aria-describedby="walk-controls">
+    <div class="walk-card">
+      <img class="walk-photo" alt="">
+      <div class="walk-copy">
+        <p class="walk-kind">Walkthrough</p>
+        <h2 id="walk-name"></h2>
+        <ul id="walk-controls">
+          <li>
+            <div class="walk-symbol">
+              <div class="keys keyboard"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+              <svg class="touch" viewBox="0 0 44 32" aria-hidden="true">
+                <circle cx="22" cy="16" r="11.5"/><circle cx="22" cy="16" r="5"/>
+                <path d="M5 16h11m12 0h11M8 13l-3 3 3 3m28-6 3 3-3 3"/>
+              </svg>
+            </div>
+            <div><strong>Walk</strong>
+              <p class="keyboard">Use WASD. Hold Shift to walk faster.</p>
+              <p class="touch">Drag the joystick on the left.</p>
+            </div>
+          </li>
+          <li>
+            <div class="walk-symbol">
+              <svg class="keyboard" viewBox="0 0 44 32" aria-hidden="true">
+                <rect x="14.5" y="3" width="15" height="26" rx="7.5"/>
+                <path d="M22 3v9m-7.5 0h15M3 16h8m-5-3-3 3 3 3m27-3h8m-3-3 3 3-3 3"/>
+              </svg>
+              <svg class="touch" viewBox="0 0 44 32" aria-hidden="true">
+                <path d="M4 6h12M7 3 4 6l3 3m19-3h12m-3-3 3 3-3 3M17 29l-7-10q-1-3 2-3l6 4V6a2.5 2.5 0 0 1 5 0v9-2l8 2q3 1 3 5l-2 9Z"/>
+              </svg>
+            </div>
+            <div><strong>Look around</strong>
+              <p class="keyboard">Click and drag the view.</p>
+              <p class="touch">Swipe anywhere in the scene.</p>
+            </div>
+          </li>
+          <li>
+            <div class="walk-symbol">
+              <kbd class="keyboard map-key">M</kbd>
+              <svg class="touch" viewBox="0 0 44 32" aria-hidden="true">
+                <path d="M8 7l9-4 10 4 9-4v22l-9 4-10-4-9 4zM17 3v22M27 7v22"/>
+              </svg>
+            </div>
+            <div><strong>Choose a destination</strong>
+              <p class="keyboard">Press M to open the map.</p>
+              <p class="touch">Tap the project name for the map.</p>
+            </div>
+          </li>
+        </ul>
+        <button type="button" id="walk-start" autofocus>Start walking
+          <svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1 8h24m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button type="button" id="walk-close" aria-label="Close tutorial">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M3 17 17 3"/></svg>
+        </button>
       </div>
-      <div id="views" role="group" aria-label="Select a view"></div>
-      <p id="text"></p>
-      <p id="context"></p>
-      <p id="credit" hidden></p>
-      <a class="next-link" id="next"></a>
-    </section>
-  </main>
-  <dialog id="full" aria-label="Enlarged project image">
-    <form method="dialog"><button class="close" aria-label="Close enlarged image" autofocus></button></form>
-    <div class="zoom-pane" tabindex="0" aria-label="Enlarged view"><img id="large" alt=""></div>
-    <div class="sheet-tools">
-      <button id="prev" aria-label="Previous image">Previous</button>
-      <span id="position" aria-live="polite"></span>
-      <button id="forward" aria-label="Next image">Next</button>
-      <button id="zoom" aria-pressed="false">Zoom in</button>
     </div>
   </dialog>
 </body>

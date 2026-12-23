@@ -4,27 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Model | Evan Acome</title>
+  <script src="projects.js?v=85"></script>
   <script>
-    // Keep the original project links working, including saved moments.
-    const route = new URLSearchParams(location.search);
-    if (route.get("work") === "water-cherry") {
-      route.delete("work");
-      location.replace("water-cherry/index.html" + (route.size ? "?" + route.toString() : "") + location.hash);
-    }
-    if (route.get("work") === "catasta") {
-      route.delete("work");
-      route.set("v","54");
-      location.replace("catasta/index.html" + (route.size ? "?" + route.toString() : "") + location.hash);
-    }
-    // Preserve bookmarks to the original shared Paramorphic viewer.
-    if (new URLSearchParams(location.search).get("work") === "paramorphic") {
-      location.replace("paramorphic/index.html" + location.hash);
+    // Old bookmarks use the same viewer as the Immersive catalog.
+    {
+      const query = new URLSearchParams(location.search);
+      const work = projects.find(item => item.slug === query.get("work"));
+      if (work && modelVersions[work.slug]) {
+        const current = new URL(modelLink(work), location.href);
+        for (const [name, value] of query) {
+          if (name !== "work" && name !== "v") current.searchParams.append(name, value);
+        }
+        current.hash = location.hash;
+        location.replace(current.href);
+      }
     }
   </script>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="model.css">
-  <script defer src="projects.js?v=38"></script>
   <script defer src="moment-link.js?v=39"></script>
   <script defer src="model.js?v=5"></script>
 </head>

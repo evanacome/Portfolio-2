@@ -307,7 +307,8 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     frame.setAttribute("aria-hidden","true");
     const photo = new Image();
     photo.alt = "";
-    photo.src = img.currentSrc || img.src;
+    // Continue from the moving picture that is on screen, not its first frame.
+    photo.src = img.currentFrame?.() || img.currentSrc || img.src;
     frame.append(photo);
     strip.append(frame);
 

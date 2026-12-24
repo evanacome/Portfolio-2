@@ -68,7 +68,8 @@
     note.textContent=document.getElementById("study-note").textContent;
     const actions=document.createElement("nav");
     actions.setAttribute("aria-label","Project views");
-    for(const key of ["portfolio","model"]){
+    for(const key of ["walk","portfolio","model"]){
+      if(field(key).hidden)continue;
       const a=document.createElement("a");
       a.href=field(key).href;
       a.textContent=field(key).textContent;

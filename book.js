@@ -1,13 +1,15 @@
 function projectPages(work) {
   const pages = [], sections = [];
-  for (const [pair, heading, note] of chapters[work.slug]) {
+  const spreads = [];
+  for (const [pair, heading, note, figures] of chapters[work.slug]) {
     sections.push({start: pages.length, label: heading});
+    spreads.push({start: pages.length, heading, note, figures});
     for (const leaf of pair) {
       const alt = work.title + ", page " + (pages.length+1) + ", " + (leaf.label || heading);
       pages.push({...leaf, alt, heading, note});
     }
   }
-  return {pages, sections};
+  return {pages, sections, spreads};
 }
 
 function createBook(work, nextWork, onPage) {
@@ -22,7 +24,7 @@ function createBook(work, nextWork, onPage) {
 
 // All books use the same fold, input and zoom behavior. A section can span
 // several spreads, each with two printed pages or stacked plan sheets.
-function createReader({name, pages, sections, onPage}) {
+function createReader({name, pages, sections, onPage, numbered = 0}) {
   const $ = id => document.getElementById(id);
   const viewport = $("book-viewport"), paper = $("paper"), contents = $("book-contents");
   const prev = $("book-prev"), next = $("book-next");
@@ -55,7 +57,8 @@ function createReader({name, pages, sections, onPage}) {
       $("chapters").append(title);
     }
     const range = document.createElement("span");
-    range.textContent = pad(start+1) + (end - start > 2 ? " to " : " & ") + pad(end);
+    const printed = pages.slice(start, end).filter(leaf => !leaf.blank).map((leaf, n) => numbered ? leaf.number : start+n+1);
+    range.textContent = pad(printed[0]) + (printed.length < 2 ? "" : (printed.length > 2 ? " to " : " & ") + pad(printed.at(-1)));
     button.append(range, label);
     button.onclick = () => {
       contents.close();
@@ -67,6 +70,11 @@ function createReader({name, pages, sections, onPage}) {
   function sheet(i, side) {
     const leaf = document.createElement("div");
     leaf.className = "leaf " + side;
+    // The cover and the back page face an empty table.
+    if (pages[i].blank) {
+      leaf.classList.add("nothing");
+      return leaf;
+    }
     // Keep the plan images at their native resolution for zooming.
     const pageInfo = pages[i];
     if (pageInfo.plans) {
@@ -117,13 +125,14 @@ function createReader({name, pages, sections, onPage}) {
   // the pages underneath it must stay out of the keyboard focus order.
   function openSheet(i, side) {
     const leaf = sheet(i, side);
-    const {view, action, work, offset} = pages[i];
-    if (view && action) {
+    const {links = [], work, offset} = pages[i];
+    for (const {box, view, href, go: target, label} of links) {
       const link = document.createElement("a");
       link.className = "book-qr";
-      link.href = (work ? projectLink(work) + "&page=" + (offset+1) : "") + "#" + view;
-      link.setAttribute("aria-label", action);
-      link.title = action;
+      [link.style.left, link.style.top, link.style.width, link.style.height] = box.map(n => n + "%");
+      link.href = href || (view ? (work ? projectLink(work) + "&page=" + (offset+1) : "") + "#" + view : "#" + target);
+      link.setAttribute("aria-label", label);
+      link.title = label;
       leaf.append(link);
     }
     return leaf;
@@ -136,21 +145,24 @@ function createReader({name, pages, sections, onPage}) {
     if (count === 2) paper.append(openSheet(page+1, "right"));
     $("story-name").textContent = (count === 1 && pages[page].label) || pages[page].heading;
     $("story-note").textContent = (count === 1 && pages[page].singleNote) || pages[page].note;
-    $("folio").textContent = pad(page+1) + (count === 2 ? " & " + pad(page+2) : "") + " / " + pad(pages.length);
+    const shown = pages.slice(page, page+count).filter(leaf => !leaf.blank).map(leaf => pad(numbered ? leaf.number : pages.indexOf(leaf)+1));
+    $("folio").textContent = shown.join(" & ") + " / " + pad(numbered || pages.length);
+    paper.classList.toggle("half-left", count === 2 && !!pages[page+1].blank);
+    paper.classList.toggle("half-right", count === 2 && !!pages[page].blank);
     $("folio").setAttribute("aria-live", "polite");
     $("chapters").querySelectorAll("button").forEach((btn, n) => {
       if (sections[n].start <= page && page < (sections[n+1]?.start ?? pages.length)) btn.setAttribute("aria-current","page");
       else btn.removeAttribute("aria-current");
     });
-    prev.disabled = page === 0;
-    next.disabled = page + count === pages.length;
+    prev.disabled = page === 0 || (count === 1 && !!pages[page-1].blank);
+    next.disabled = page + count === pages.length || (count === 1 && !!pages[page+1].blank);
     title($("format"), count === 2 ? "Single page" : "Two-page spread");
     onPage?.(page);
     // Request just the adjacent leaves. Nothing else loads until the reader turns.
     for (let n = 0; n < count; n++) {
       for (const j of [page-count+n, page+count+n]) {
         if (j >= 0 && j < pages.length) {
-          for (const image of pages[j].plans || [pages[j]]) {
+          for (const image of pages[j].blank ? [] : pages[j].plans || [pages[j]]) {
             const nearby = new Image();
             nearby.fetchPriority = "low";
             nearby.src = image.src;
@@ -171,6 +183,7 @@ function createReader({name, pages, sections, onPage}) {
   function go(n) {
     reset();
     page = Math.max(0, Math.min(pages.length-count, n - n%count));
+    if (count === 1 && pages[page].blank) page += page ? -1 : 1;
     render();
   }
 
@@ -178,7 +191,7 @@ function createReader({name, pages, sections, onPage}) {
   // the spine. Reflect the next leaf across that line to reveal its reverse.
   function begin(dir) {
     const target = page+dir*count;
-    if (target < 0 || target >= pages.length || animation) return false;
+    if (target < 0 || target >= pages.length || animation || (count === 1 && pages[target].blank)) return false;
     const forward = dir > 0;
     const face = count === 1 || !forward ? "left" : "right";
     const other = forward ? "left" : "right";
@@ -310,6 +323,12 @@ function createReader({name, pages, sections, onPage}) {
     } else if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(e.clientY-g.y)) move(dx < 0 ? 1 : -1);
   }
   for (const name of ["pointerup","pointercancel","lostpointercapture"]) paper.addEventListener(name, release);
+  paper.addEventListener("click", e => {
+    const link = e.target.closest(".book-qr[href^='#']");
+    if (!link || !/^#\d+$/.test(link.hash)) return;
+    e.preventDefault();
+    go(pages.findIndex(leaf => leaf.number === Number(link.hash.slice(1))));
+  });
   viewport.addEventListener("wheel", e => {
     if (e.ctrlKey || e.metaKey || turn || !e.deltaY) return;
     if (zoom === 1 && e.deltaY < 0 && paper.contains(e.target)) {

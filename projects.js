@@ -94,15 +94,16 @@ function projectLink(project) {
 // One entry per playable walk, named for the view in its eye-level preview.
 const walkthroughs = {
   "sana-nova": "Garden walk",
-  "wave-station": "Train hall",
+  "wave-station": "Station hall",
   velare: "Theatre entrance",
-  catasta: "Garden terraces",
-  paramorphic: "Timber and string"
+  catasta: "Market court",
+  paramorphic: "Timber and string",
+  "water-cherry": "Pool and pavilions"
 };
 // Version the viewer entry point and its catalog image together.
 const modelVersions = {
-  "sana-nova": "woodland41", "wave-station": "limen-park-45", velare: "velare-8-seating",
-  catasta: "catasta-screen-6", paramorphic: "canopy2", "water-cherry": "cherry-garden-8"
+  "sana-nova": "woodland42-gardens", "wave-station": "limen-park-46-rooms", velare: "velare-9-gardens",
+  catasta: "catasta-screen-7-rooms", paramorphic: "canopy2-figures", "water-cherry": "cherry-garden-8-figures"
 };
 function modelLink(project) {
   const version = modelVersions[project.slug];

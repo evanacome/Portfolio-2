@@ -2,7 +2,7 @@
 // Separate profiles, limbs and props keep the hair and face sharp throughout.
 (() => {
   const dialog = document.getElementById("evan-welcome");
-  if (!dialog?.open) return;
+  if (!dialog || !document.documentElement.dataset.welcome) return;
   const canvas = dialog.querySelector("canvas");
   const pen = canvas.getContext("2d");
   if (!pen) return;
@@ -277,12 +277,10 @@
     pose();
   }
 
+  // Evan crosses the foot of the cover once per visit. He never blocks the page.
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   const balloon=dialog.querySelector(".hello-balloon");
-  const form=dialog.querySelector("form");
-  const events=new AbortController();
-  const opt={signal:events.signal};
-  let frameId, timer, safety, x=0, lastStep=-1, started, greetingAt, waveAt;
+  let frameId, timer, x=0, lastStep=-1, started, greetingAt, waveAt;
   // Reveal the existing text without announcing each keystroke or reflowing the card.
   const lines = [...balloon.querySelectorAll("#hello-name, #hello-line")];
   let typingTimer, introduced = false;
@@ -325,18 +323,14 @@
     clearTimeout(typingTimer);
     cancelAnimationFrame(frameId);
     clearTimeout(timer);
-    clearTimeout(safety);
   }
   function close() {
     cancel();
-    if(dialog.open) dialog.close();
-  }
-  function cleanup() {
-    cancel();
-    events.abort();
     document.documentElement.removeAttribute("data-welcome");
     dialog.remove();
   }
+  // He may stand anywhere along the cover, so measure to each side of him.
+  const reach=away=>(away?dialog.clientWidth-canvas.offsetLeft:canvas.offsetLeft+canvas.clientWidth)+20;
   function appear() {
     cancel();
     introduce();
@@ -349,97 +343,66 @@
   function idle() {
     const now=performance.now();
     const elapsed=now-greetingAt;
+    if(elapsed>6400 && now-waveAt>1500) return leave();
     const waveTime=now-waveAt;
     const waving=waveTime<890;
     const eyes=elapsed%3450;
     const blink=eyes>2230 && eyes<2370;
     const dy=elapsed%2600>1780?1:0;
     draw(0,()=>front(dy,blink,waving?Math.floor(waveTime/112):-1));
-    // At rest only redraw when his posture or expression changes.
-    const delay=waving ? 95 : Math.min(
-      (eyes<2230?2230:eyes<2370?2370:5680)-eyes,
-      (dy?2600:1780)-elapsed%2600);
-    timer=setTimeout(idle,Math.max(16,Math.ceil(delay)));
+    timer=setTimeout(idle,95);
   }
   function greet() {
-    if(reduce.matches || dialog.dataset.action!=="hello") return;
-    if(performance.now()-waveAt<900) return;
+    if(reduce.matches || dialog.dataset.action!=="hello" || performance.now()-waveAt<900) return;
     waveAt=performance.now();
-    clearTimeout(timer);
-    idle();
   }
   function approach(now) {
     started??=now;
-    const px=canvas.clientWidth/64;
-    const distance=dialog.clientWidth/2+px*15;
-    const duration=Math.min(1540,640+distance*.86);
-    // A frame timestamp may slightly predate the event that queued it.
+    const distance=reach();
     const elapsed=Math.max(0,now-started);
-    const t=Math.min(1,elapsed/duration);
+    const t=Math.min(1,elapsed/Math.min(2300,900+distance*1.25));
     if(t>=1) return appear();
     // Walk in from the left and shorten the last step before turning.
-    const remaining=t<.8?1-t/.9:Math.pow(1-t,2)/.36;
-    x=-distance*remaining;
-    const step=Math.floor(elapsed/(distance/px>120 ? 53 : 68));
+    x=-distance*(t<.8?1-t/.9:Math.pow(1-t,2)/.36);
+    const step=Math.floor(elapsed/62);
     if(step!==lastStep) {
       lastStep=step;
-      draw(x,()=>side(step%8,t<.72 && distance/px>108));
+      draw(x,()=>side(step%8,t<.72));
     } else canvas.style.transform="translateX("+Math.round(x)+"px)";
     frameId=requestAnimationFrame(approach);
   }
-  function enter(e) {
-    e.preventDefault();
-    if(e.repeat) return;
-    if(dialog.dataset.action==="leave" || reduce.matches) return close();
+  // A few keystrokes, then he runs off to the right.
+  function leave() {
     cancel();
-    if(dialog.dataset.action==="walk") balloon.style.visibility="hidden";
     dialog.dataset.action="leave";
-    const start=performance.now();
-    const from=x;
-    const reach=from<-1?165:0;
-    const typing=620;
-    const run=Math.min(800,435+dialog.clientWidth*.145);
+    const start=performance.now(), typing=700, run=500+dialog.clientWidth*.5;
     function depart(now) {
       const t=Math.max(0,now-start);
-      if(t<reach) {
-        draw(from*(1-t/reach),()=>side(Math.floor(t/45)%8,true));
-      } else if(t<reach+typing) {
-        const beat=Math.floor((t-reach)/78);
+      if(t<typing) {
+        const beat=Math.floor(t/78);
         draw(0,()=>front(beat%2,false,-1,beat));
       } else {
-        const progress=(t-reach-typing)/run;
-        if(progress>=1) return close();
-        const end=dialog.clientWidth/2+canvas.clientWidth*.48;
-        draw(end*progress*(.65+.35*progress),()=>side(Math.floor((t-reach-typing)/49)%8,true));
+        const p=(t-typing)/run;
+        if(p>=1) return close();
+        draw(reach(true)*p*(.65+.35*p),()=>side(Math.floor((t-typing)/49)%8,true));
       }
       frameId=requestAnimationFrame(depart);
     }
-    safety=setTimeout(close,reach+typing+run+120);
     frameId=requestAnimationFrame(depart);
   }
-  dialog.addEventListener("close",cleanup,{once:true});
-  form.addEventListener("submit",enter,opt);
-  dialog.addEventListener("keydown",e=>{
-    if(e.key==="Tab") dialog.dataset.keys="";
-    if(e.target===dialog && (e.key==="Enter" || e.key===" ")) enter(e);
-  },opt);
-  window.addEventListener("pagehide",close,opt);
-  window.addEventListener("hashchange",close,opt);
-  canvas.addEventListener("pointerenter",greet,opt);
-  canvas.addEventListener("pointerdown",greet,opt);
-  reduce.addEventListener("change",()=>dialog.dataset.action==="leave"?close():appear(),opt);
-  document.addEventListener("visibilitychange",()=>{
-    if(document.hidden) {
-      if(dialog.dataset.action==="leave") close();
-      else cancel();
-    } else if(dialog.open) appear();
-  },opt);
+  canvas.addEventListener("pointerenter",greet);
+  canvas.addEventListener("pointerdown",greet);
+  reduce.addEventListener("change",close);
   try {
     sessionStorage.setItem("ea-welcome",document.documentElement.dataset.welcome);
   } catch { /* Private browsing can disable session storage. */ }
-  if(reduce.matches) appear();
-  else {
+  dialog.hidden=false;
+  if(reduce.matches) {
+    appear();
+    timer=setTimeout(close,12000);
+  } else {
     dialog.dataset.action="walk";
-    approach(performance.now());
+    // Let the cover settle first.
+    timer=setTimeout(()=>{frameId=requestAnimationFrame(approach)},900);
   }
 })();

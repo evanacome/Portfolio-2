@@ -21,6 +21,7 @@ function renderProject() {
   let start=saved?.page??(Number.isSafeInteger(startsAt)&&startsAt>0?startsAt-1:0);
   let page=start,view,frame=null;
   const book=createBook(project,next,i=>{page=i});
+  const column=createColumn({books:[project],next,start:start+1});
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   const tabs=new Map([["portfolio",el("to-book")],["model",el("model")]]);
@@ -62,7 +63,7 @@ function renderProject() {
     let target;
     if (name==="walkthrough") {
       target=new URL("walks/"+slug+".html",location.href);
-      target.searchParams.set("v","85");
+      target.searchParams.set("v","93");
     } else if (name==="computation") {
       target=new URL("computation.html?study="+slug,location.href);
     } else {
@@ -90,7 +91,7 @@ function renderProject() {
     if(direct)route("",false);
     expand(false);
     el("walk-name").textContent=project.title;
-    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp";
+    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp?v=91";
     function dismiss(){
       intro.close();
       if(direct && source==="walkthroughs") {
@@ -142,6 +143,7 @@ function renderProject() {
     expand(false);
     document.title=project.title+" | "+title+" | Evan Acome";
     book.setVisible(reading,start);
+    column.setVisible(reading);
     if(reading)start=undefined;
     if(!reading)launchScene(nextView,modelView);
     window.scrollTo({top:0,behavior:"instant"});

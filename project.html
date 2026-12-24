@@ -4,21 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project | Evan Acome</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://evanacome.github.io/Portfolio-2/">
+  <meta property="og:title" content="Evan Acome | Architecture Portfolio">
+  <meta property="og:description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte. Read the drawings, turn each building in 3D or walk through it.">
+  <meta property="og:image" content="https://evanacome.github.io/Portfolio-2/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Architecture Portfolio by Evan Acome, with project drawings between curtain lines">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=4">
   <script defer src="journey.js?v=72"></script>
-  <script defer src="projects.js?v=85"></script>
-  <script defer src="chapters.js?v=85"></script>
-  <script defer src="extra-data.js?v=42"></script>
-  <script defer src="extra-pages.js?v=42"></script>
-  <script defer src="book.js?v=85"></script>
-  <script defer src="collection.js?v=65"></script>
-  <script defer src="project.js?v=85"></script>
+  <script defer src="projects.js?v=93"></script>
+  <script defer src="chapters.js?v=93"></script>
+  <script defer src="book.js?v=90"></script>
+  <script defer src="column.js?v=90"></script>
+  <script defer src="collection.js?v=93"></script>
+  <script defer src="project.js?v=93"></script>
   <link rel="stylesheet" href="exhibition.css?v=3">
-  <link rel="stylesheet" href="book.css?v=83">
-  <link rel="stylesheet" href="extra-pages.css?v=42">
+  <link rel="stylesheet" href="book.css?v=90">
   <link rel="stylesheet" href="collection.css?v=42">
-  <link rel="stylesheet" href="project-nav.css?v=84">
+  <link rel="stylesheet" href="project-nav.css?v=90">
+  <link rel="stylesheet" href="column.css?v=90">
 </head>
 <body class="detail reading">
   <header class="project-bar" hidden>
@@ -68,6 +76,9 @@
         <p id="story-note"></p>
       </div>
       <div class="book-tools">
+        <a id="save-book" href="downloads/Evan-Acome-Portfolio.pdf" download title="Download the portfolio PDF" aria-label="Download the portfolio PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M3 21h18"/></svg>
+        </a>
         <button id="format" title="Single page" aria-label="Single page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM12 5v14"/></svg>
         </button>
@@ -82,6 +93,7 @@
         </button>
       </div>
     </div>
+    <article id="column" hidden></article>
     <dialog id="book-contents" aria-label="Portfolio contents">
       <div class="toc-head"><h2>Contents</h2>
         <button id="close-toc" autofocus aria-label="Close contents">

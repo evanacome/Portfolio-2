@@ -34,6 +34,8 @@ function setView(n) {
   document.getElementById("study-title").textContent = sheet?.title || "";
   document.getElementById("study-note").textContent = sheet?.note || study.question;
   field("model").href = studyModel(current, sheet);
+  field("walk").hidden = !walkthroughs[current.slug];
+  field("walk").href = projectLink(current) + "&from=walkthroughs#walkthrough";
   field("portfolio").href = projectLink(current) + (sheet ? "&page=" + sheet.page : "") + "#portfolio";
 }
 
@@ -77,7 +79,7 @@ reset.onclick = () => {
 // Numbers reference gallery views. Named renders are exclusive to the cover.
 const spreads = {
   "velare":       [[3, 32], [2, 48], ["theatre-steps", 48, "Velare’s entrance and theatre steps in sunlight"]],
-  "sana-nova":    [[3, 50], [2, 21], [1, 52]],
+  "sana-nova":    [[3, 50], ["street-loop", 50, "Walking along the street beneath the screened labs"], [1, 52]],
   "wave-station": [[3, 52], [1, 50], [4, 48]],
   "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
@@ -141,11 +143,91 @@ async function selectProject(n, initial = false) {
   coverMotion.project(current, project, images, activeView, forward, ()=>showProject(project, images));
 }
 
+// Set the headline to the exact width of the three pictures in any typeface.
+const headline = feature.querySelector("h1");
+function fitHeadline() {
+  headline.style.fontSize = "";
+  if (getComputedStyle(headline).whiteSpace !== "nowrap") return;
+  const range = document.createRange();
+  range.selectNodeContents(headline);
+  const width = range.getBoundingClientRect().width;
+  if (width) headline.style.fontSize = (parseFloat(getComputedStyle(headline).fontSize) * (feature.clientWidth - 1) / width).toFixed(2) + "px";
+}
+fitHeadline();
+document.fonts?.ready.then(fitHeadline);
+window.addEventListener("resize", fitHeadline);
+
+// One short, silent walk plays over its own first frame. The still remains
+// for reduced motion, data saving, slow connections and every transition.
+const loops = {"sana-nova": {view:1, file:"assets/motion/sana-nova-street"}};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const loopButton = document.getElementById("loop-toggle");
+let loop = null, loopStopped = false, loopVisible = true;
+function runLoop() {
+  if (!loop?.src) return;
+  if (loopStopped || !loopVisible || document.hidden) loop.pause();
+  else loop.play().catch(() => { /* The still stays in place. */ });
+}
+function playLoop(project) {
+  loop?.pause();
+  loop?.remove();
+  loop = null;
+  loopButton.hidden = true;
+  const item = loops[project.slug];
+  if (!item || calm.matches || navigator.connection?.saveData) return;
+  const still = photos[item.view].firstElementChild;
+  const video = document.createElement("video");
+  video.className = "loop";
+  video.muted = video.loop = video.playsInline = true;
+  video.setAttribute("muted","");
+  video.setAttribute("playsinline","");
+  video.disablePictureInPicture = true;
+  video.setAttribute("aria-hidden","true");
+  video.tabIndex = -1;
+  video.style.objectPosition = still.style.objectPosition;
+  // Let the photographs and covers arrive first.
+  function load() {
+    if (video !== loop) return;
+    video.src = item.file + ".mp4?v=1";
+    runLoop();
+  }
+  video.addEventListener("playing", () => {
+    if (video !== loop) return;
+    video.classList.add("on");
+    loopButton.hidden = false;
+  }, {once:true});
+  still.currentFrame = () => {
+    if (video !== loop || !video.classList.contains("on") || !video.videoWidth) return "";
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video,0,0);
+    return canvas.toDataURL("image/jpeg",.92);
+  };
+  still.after(video);
+  loop = video;
+  if (document.readyState === "complete") load();
+  else window.addEventListener("load",load,{once:true});
+}
+loopButton.onclick = () => {
+  loopStopped = !loopStopped;
+  loopButton.setAttribute("aria-label", loopStopped ? "Play the walk" : "Pause the walk");
+  loopButton.toggleAttribute("data-stopped", loopStopped);
+  runLoop();
+};
+document.addEventListener("visibilitychange", runLoop);
+calm.addEventListener("change", () => { if (current) playLoop(current); });
+if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => {
+  loopVisible = entry.isIntersecting;
+  runLoop();
+}).observe(strip);
+
 function showProject(project, images) {
   current = project;
   photos.forEach((button,i) => {
     if (button.firstElementChild!==images[i]) button.replaceChildren(images[i]);
   });
+  playLoop(project);
   setView(-1);
   field("type").textContent = project.type;
   field("title").textContent = project.title;
@@ -222,7 +304,7 @@ function addWalkDetail(link,slug) {
       const detail = new Image(672,1050);
       detail.alt = "";
       detail.className = "walk-detail";
-      detail.src = "assets/preview/detail-" + slug + ".webp?v=73";
+      detail.src = "assets/preview/detail-" + slug + ".webp?v=91";
       link.querySelector(".walk-preview").after(detail);
       try {
         await detail.decode();
@@ -240,7 +322,7 @@ const experiences = projects.map(project => {
   link.className = "work";
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=73" alt="" width="640" height="1000" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=92" alt="" width="640" height="1000" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
@@ -272,7 +354,7 @@ function showExperience(view) {
       img.className = "walk-preview";
       img.alt = "";
       img.decoding = "async";
-      img.src = "assets/preview/walk-" + project.slug + ".webp?v=73";
+      img.src = "assets/preview/walk-" + project.slug + ".webp?v=91";
       link.querySelector(".frame img").after(img);
     }
     link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");
@@ -301,6 +383,20 @@ journey.remember("models", () => ({
   showExperience(data.mode || "models");
   document.querySelector('#models button[data-layout="' + data.layout + '"]')?.click();
 });
+
+// The photograph drifts a little against the pointer inside its frame.
+const drift = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");
+for (const row of document.querySelectorAll("#catalog .works")) {
+  row.addEventListener("pointermove", event => {
+    if (!drift.matches || event.pointerType === "touch") return;
+    const cover = event.target.closest(".work");
+    if (!cover) return;
+    const box = cover.querySelector(".frame:not([hidden])").getBoundingClientRect();
+    const side = (value, start, size) => Math.max(-1, Math.min(1, 2 * (value - start) / size - 1)).toFixed(3);
+    cover.style.setProperty("--px", side(event.clientX, box.left, box.width));
+    cover.style.setProperty("--py", side(event.clientY, box.top, box.height));
+  }, {passive:true});
+}
 
 const modeButtons = document.querySelectorAll("#projects .switch [data-mode]");
 function showMode(next) {

@@ -18,7 +18,7 @@
   slot.className = "mast-slot";
   header.before(slot);
   slot.append(header);
-  const sections = ["about","catalog","computations","cv"]
+  const sections = ["catalog","computations","about","cv"]
     .map(id=>document.getElementById(id)).filter(Boolean);
   const home = Boolean(document.querySelector(".opening"));
   const labels = {about:"about", catalog:"catalog", computations:"computations", cv:"about"};

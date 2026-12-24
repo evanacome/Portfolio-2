@@ -1,140 +1,85 @@
-// Each sheet has a label for single-page reading and a caption for its spread.
-// The folder names identify the web exports. Page IDs refer to the source PDFs.
-function chapterSpread(folder, first, left, right, heading, note) {
-  const info = label => typeof label === "string" ? {label} : label;
-  return [printedPair(folder + "-85", first, [info(left), info(right)]), heading, note];
-}
-
-function modelPage(label) {
-  return {label, view:"model", action:"Open the interactive 3D model",
-    singleNote:"Tap the QR code to explore the project in 3D."};
-}
-
-function wood(n, label) {
-  return {src:"pages/wood-85/" + n + ".webp", label, plate:true};
-}
-
-const chapters = {
+// Generated from the printed portfolio. Each spread has two printed pages, a caption,
+// and the figures that phones show in a single column with the text beneath them.
+// A figure can sit in a two-column set, or pan sideways when the drawing is long.
+const pageFile = n => "pages/book/" + String(n).padStart(2, "0") + ".webp";
+const bookSpreads = {
   "sana-nova": [
-    [printedPair("sana-85", 4, [
-      {label:"Sana Nova"},
-      {label:"The garden path"}
-    ]), "A garden beneath the labs", "A public path winds through medicinal plants to the greenhouse."],
-    [printedPair("sana-85", 6, [
-      {label:"Site concept and plan"},
-      {label:"City elevation and site axonometric"}
-    ]), "Two edges of the site", "The bend in I-277 gave the two lab wings their shape and left room for a garden between them."],
-    [printedPair("sana-85", 8, [
-      {label:"Ground floor plan"},
-      {label:"Second and third floor plans"}
-    ]), "At garden level", "The public path meets the atrium stair beneath the research floors."],
-    [printedPair("sana-85", 10, [
-      {label:"Through the atrium"},
-      {label:"A vertical garden"}
-    ]), "Through the atrium", "The stair overlooks the terraced garden. Across the atrium, planting beds climb the greenhouse wall."],
-    [printedPair("sana-85", 12, [
-      {label:"End elevation and cross section"},
-      {label:"Long elevation and longitudinal section"}
-    ]), "Elevations and sections", "The sections show how the stair connects the lab wings across the sloping site."],
-    [printedPair("sana-85", 14, [
-      {label:"Structure above the garden"},
-      {label:"Greenhouse wall detail"}
-    ]), "Above the garden", "The frame lifts the labs over the garden path. At the greenhouse, clear glass replaces the perforated screen."],
-    [printedPair("sana-85", 16, [
-      {label:"Filtering daylight", view:"computation", action:"Open the interactive screen study",
-       singleNote:"Tap the QR code to adjust the screen openings and the angle of the sun."},
-      {label:"Sana Nova from above", view:"model", action:"Open the interactive 3D model",
-       singleNote:"Tap the QR code to explore the building in 3D."}
-    ]), "Filtering daylight", "Select a QR code to explore the perforated screen or open the building in 3D."]
+    {"first": 4, "heading": "A garden beneath the labs", "note": "We raised two lab wings above a public garden. A path through medicinal plants leads to the greenhouse.", "labels": ["Sana Nova", "The garden path"], "figures": [{"src": "pages/book/p04-0.webp", "w": 1151, "h": 1154, "cap": ""}]},
+    {"first": 6, "heading": "Two edges of the site", "note": "The bend in I-277 gave us the first line of the plan. Each side of the divide became one half of the building.", "labels": ["Site plan", "Six steps in the design"], "figures": [{"src": "pages/book/p06-0.webp", "w": 1151, "h": 448, "cap": "Site plan"}, {"set": [{"src": "pages/book/p06-1.webp", "w": 561, "h": 459, "cap": "One block fills the site"}, {"src": "pages/book/p06-2.webp", "w": 561, "h": 459, "cap": "I-277 divides two neighborhoods"}, {"src": "pages/book/p06-3.webp", "w": 561, "h": 459, "cap": "Its bend cuts into both sides"}, {"src": "pages/book/p06-4.webp", "w": 561, "h": 460, "cap": "The lab wings lift off the ground"}, {"src": "pages/book/p06-5.webp", "w": 561, "h": 460, "cap": "A skylit atrium joins them"}, {"src": "pages/book/p06-6.webp", "w": 561, "h": 460, "cap": "The garden passes beneath"}]}]},
+    {"first": 8, "heading": "At garden level", "note": "The public path meets the atrium stair beneath the labs.", "labels": ["Ground floor plan", "Second and third floor plans"], "figures": [{"src": "pages/book/p08-0.webp", "w": 1151, "h": 522, "cap": "Ground floor"}, {"src": "pages/book/p08-1.webp", "w": 1151, "h": 508, "cap": "Second floor"}, {"src": "pages/book/p08-2.webp", "w": 1151, "h": 508, "cap": "Third floor"}]},
+    {"first": 10, "heading": "Through the atrium", "note": "Inside, the stair widens into seats. Outside, curved steps meet the path between the beds. Planting beds step up the edge of the greenhouse.", "labels": ["A place to sit", "A vertical garden"], "figures": [{"src": "pages/book/p10-0.webp", "w": 1151, "h": 1734, "cap": "Inside the greenhouse"}, {"src": "pages/book/p10-1.webp", "w": 1151, "h": 1203, "cap": "The stair and the garden"}, {"src": "pages/book/p10-2.webp", "w": 1151, "h": 1118, "cap": "A vertical garden"}]},
+    {"first": 12, "heading": "One ground", "note": "The street climbs toward the highway, and the garden climbs with it.", "labels": ["End elevation and cross section", "Long elevation and section"], "figures": [{"src": "pages/book/p12-0.webp", "w": 2201, "h": 710, "cap": "Long elevation", "pan": 1}, {"src": "pages/book/p12-1.webp", "w": 2201, "h": 710, "cap": "Longitudinal section", "pan": 1}, {"src": "pages/book/p12-2.webp", "w": 1151, "h": 588, "cap": "Cross section"}]},
+    {"first": 14, "heading": "Above the garden", "note": "The frame carries the research wings over the public path. At the greenhouse, clear glass replaces the perforated screen.", "labels": ["Structure above the garden", "Greenhouse wall detail"], "figures": [{"src": "pages/book/p14-0.webp", "w": 1151, "h": 800, "cap": "The frame over the garden"}, {"src": "pages/book/p14-1.webp", "w": 850, "h": 1530, "cap": "Greenhouse section"}, {"src": "pages/book/p14-2.webp", "w": 1151, "h": 1273, "cap": "Greenhouse wall"}]},
+    {"first": 16, "heading": "Step inside", "note": "Follow the garden path between the two wings, from the street to the greenhouse.", "labels": ["The street edge", "Sana Nova from above"], "figures": [{"src": "pages/book/p16-0.webp", "w": 1150, "h": 889, "cap": ""}, {"src": "pages/book/p16-1.webp", "w": 1151, "h": 804, "cap": "Summer solstice and equinox"}]},
   ],
   "wave-station": [
-    chapterSpread("limen", 18, "Limen Station", "The station and the park",
-      "A station and a park", "A walk between Third Ward and Uptown widens into a station hall."),
-    chapterSpread("limen", 20, "From Third Ward to Uptown", "Arrival, pause, departure",
-      "Arrival, pause, departure", "The roof dips between two crests where the walk crosses the tracks."),
-    chapterSpread("limen", 22, "Six steps in the design", "The train hall from above",
-      "Form and structure", "The hall spans the tracks and curves around the edge of the park."),
-    chapterSpread("limen", 24, "Site plan", "Ticketing hall and dining level",
-      "From the street to the platforms", "The station bridges the rail corridor. Ticketing and dining open onto the park."),
-    chapterSpread("limen", 26, "The music steps", "Concourse and planted terrace",
-      "The music steps", "A piano sits at the foot of the steps where the concourse opens toward the park."),
-    chapterSpread("limen", 28, "Longitudinal section, left", "Longitudinal section, right",
-      "Longitudinal section", "The section follows the changing height of the roof across the hall."),
-    chapterSpread("limen", 30, "Front section, left", "Front section, right",
-      "Front section", "The cut through the station places the platforms against the Charlotte skyline."),
-    chapterSpread("limen", 32, "Structural bays", "Platform edge truss",
-      "Structural bays and edge truss", "The roof grid follows the curved gallery. At the platform edge, a truss spans between the supports."),
-    chapterSpread("limen", 34, "Arrival by rail", "The park walk",
-      "Arrival by rail and the park walk", "The canopy reaches beyond the glass to shelter the walk along the park."),
-    chapterSpread("limen", 36, modelPage("Weaving the roof"), "Limen Station from above",
-      "Weaving the roof", "Two sets of diagonal members form a diamond lattice. Select the QR code to explore the station in 3D.")
+    {"first": 18, "heading": "A station and a park", "note": "A crossing between Third Ward and Uptown widens into a station hall. Beyond the tracks, the roof dips toward a stage and a public lawn.", "labels": ["Limen Station", "The station and the park"], "figures": [{"src": "pages/book/p18-0.webp", "w": 2201, "h": 813, "cap": "", "pan": 1}]},
+    {"first": 20, "heading": "West Trade Street", "note": "Buildings cover 21 percent of the sampled land in Third Ward and 63 percent in Uptown. At the railway between them, the crossing widens into a public hall.", "labels": ["From Third Ward to Uptown", "Six steps in the design"], "figures": [{"src": "pages/book/p20-0.webp", "w": 1151, "h": 873, "cap": "Third Ward and Uptown"}, {"set": [{"src": "pages/book/p20-1.webp", "w": 561, "h": 200, "cap": "Two parts of Charlotte"}, {"src": "pages/book/p20-2.webp", "w": 561, "h": 200, "cap": "One line over the tracks"}, {"src": "pages/book/p20-3.webp", "w": 561, "h": 201, "cap": "The line widens into a hall"}, {"src": "pages/book/p20-4.webp", "w": 561, "h": 201, "cap": "The hall bends around a park"}, {"src": "pages/book/p20-5.webp", "w": 561, "h": 200, "cap": "The roof dips where they meet"}, {"src": "pages/book/p20-6.webp", "w": 561, "h": 200, "cap": "The threshold between them"}]}]},
+    {"first": 22, "heading": "A station and a public hall", "note": "One entrance serves two kinds of visitor. Passengers climb past the dining gallery to a concourse above the trains. Anyone else can turn off at the foot of the stairs and stay for the piano. The solid line leads to the trains, the dotted one to the piano.", "labels": ["Two routes through the hall", "The station from above"], "figures": [{"src": "pages/book/p22-0.webp", "w": 1151, "h": 1200, "cap": "Two routes through the hall"}, {"src": "pages/book/p22-1.webp", "w": 1150, "h": 889, "cap": "The station and the public lawn"}]},
+    {"first": 24, "heading": "Four levels", "note": "Tickets, a café and the music steps sit level with the trains. The dining gallery looks down into the hall, the concourse crosses the tracks, and a garden grows on the roof of the offices.", "labels": ["Ticketing hall and dining gallery", "Concourse and planted terrace"], "figures": [{"src": "pages/book/p24-0.webp", "w": 1151, "h": 1581, "cap": "Ticketing hall"}, {"src": "pages/book/p24-1.webp", "w": 1151, "h": 1581, "cap": "Dining gallery"}, {"src": "pages/book/p24-2.webp", "w": 1151, "h": 1581, "cap": "Concourse"}, {"src": "pages/book/p24-3.webp", "w": 1129, "h": 1598, "cap": "Planted terrace"}]},
+    {"first": 26, "heading": "Cut and closed", "note": "The same view twice, on one ground line. Cut open, the hall steps down from the street and the garden sits above the offices.", "labels": ["The hall cut open", "The hall closed"], "figures": [{"src": "pages/book/p26-0.webp", "w": 1151, "h": 550, "cap": "Cut open"}, {"src": "pages/book/p26-1.webp", "w": 1150, "h": 599, "cap": "Closed"}]},
+    {"first": 28, "heading": "Street to tracks", "note": "One roof rises over the hall, dips at the offices and lifts again over the trains.", "labels": ["Longitudinal section, left", "Longitudinal section, right"], "figures": [{"src": "pages/book/p28-0.webp", "w": 2201, "h": 536, "cap": "Longitudinal section", "pan": 1}]},
+    {"first": 30, "heading": "A frame that leans", "note": "Six columns turn with the hall, four hold the concourse over the tracks, and a ring of leaning tubes carries the roof. The shell lifts off, and one bay slides out with its columns and roof tubes in rust.", "labels": ["Structural frame", "The frame taken apart"], "figures": [{"src": "pages/book/p30-0.webp", "w": 1151, "h": 455, "cap": "The column ring unrolled"}, {"src": "pages/book/p30-1.webp", "w": 1151, "h": 742, "cap": "One bay slides out"}, {"src": "pages/book/p30-2.webp", "w": 884, "h": 1785, "cap": "Layer by layer"}]},
+    {"first": 32, "heading": "Step inside", "note": "Turn the station in 3D, zoom in and visit the four numbered moments.", "labels": ["The park walk", "Limen Station from above"], "figures": [{"src": "pages/book/p32-0.webp", "w": 1150, "h": 828, "cap": "The park walk"}, {"src": "pages/book/p32-1.webp", "w": 1151, "h": 715, "cap": ""}]},
   ],
   "velare": [
-    chapterSpread("velare", 32, "Velare", "The entrance on North Tryon",
-      "The curtain comes to the street", "White fins part around the lobby and balconies of the Carolina Theatre addition."),
-    chapterSpread("velare", 34, "North Tryon and East Sixth", "From fabric to fins",
-      "From fabric to fins", "The folds of a theatre curtain shape the openings toward North Tryon Street."),
-    chapterSpread("velare", 36, "Curtain studies", "The corner from above",
-      "Where the curtain opens", "The fins draw back from the street to frame the entrance."),
-    chapterSpread("velare", 38, "Site plan", "Lobby and upper lobby plans",
-      "From the corner to the lobby", "At Sixth and Tryon, the curved lobby wraps the edge of the historic auditorium."),
-    chapterSpread("velare", 40, "Section axonometric", "Gallery and balcony plans",
-      "Climbing beside the theatre", "The stair follows the open edge of the lobby. Above it, the balcony looks back into the gallery."),
-    chapterSpread("velare", 42, "Longitudinal section", "Floor framing and fin attachment",
-      "The tower in section", "The section locates the tower beside the auditorium. The details follow a floor beam out to the façade."),
-    chapterSpread("velare", 44, "Inside the lobby", modelPage("Velare from above"),
-      "Inside the lobby", "Glass tubes hang in folds above the entrance. Select the QR code to explore Velare in 3D.")
+    {"first": 34, "heading": "The curtain comes to the street", "note": "We turned the theater curtain toward the street. White fins part at the lobby and balconies, putting the audience in view of passersby.", "labels": ["Velare", "The entrance on North Tryon"], "figures": [{"src": "pages/book/p34-0.webp", "w": 1151, "h": 1154, "cap": ""}]},
+    {"first": 36, "heading": "North Tryon Street", "note": "Two views meet at the Carolina Theatre, in to the stage and out to the street. The addition turns the curtain between them into a facade.", "labels": ["North Tryon and East Sixth", "From fabric to fins"], "figures": [{"src": "pages/book/p36-0.webp", "w": 1151, "h": 840, "cap": "Two views on North Tryon"}, {"set": [{"src": "pages/book/p36-1.webp", "w": 561, "h": 564, "cap": "The stage curtain hangs from a rail"}, {"src": "pages/book/p36-2.webp", "w": 561, "h": 564, "cap": "Points pull the cloth open"}, {"src": "pages/book/p36-3.webp", "w": 561, "h": 564, "cap": "The rail folds into a plan"}, {"src": "pages/book/p36-4.webp", "w": 561, "h": 564, "cap": "Each fold becomes the edge of a floor"}, {"src": "pages/book/p36-5.webp", "w": 561, "h": 564, "cap": "The cloth hangs around the floors"}, {"src": "pages/book/p36-6.webp", "w": 561, "h": 564, "cap": "The same points part the fins at the balconies"}]}]},
+    {"first": 38, "heading": "Between the curtain and the glass", "note": "The fins hang clear of the building, tied back to the edge of every floor. Where they part, the floor steps out as a balcony over North Tryon.", "labels": ["Between the curtain and the glass", "Section axonometric"], "figures": [{"src": "pages/book/p38-0.webp", "w": 1151, "h": 1065, "cap": "The curtain and the balconies"}, {"src": "pages/book/p38-1.webp", "w": 1151, "h": 1209, "cap": "Section axonometric"}]},
+    {"first": 40, "heading": "The tower and the theatre", "note": "The tower rises beside the historic auditorium. The lobby connects the two at street level.", "labels": ["Longitudinal section", "Velare from above"], "figures": [{"src": "pages/book/p40-0.webp", "w": 1150, "h": 889, "cap": "From above North Tryon"}, {"src": "pages/book/p40-1.webp", "w": 1151, "h": 929, "cap": "Longitudinal section"}]},
+    {"first": 42, "heading": "Lobby to balcony", "note": "A free plan of columns, benches and one round platform, open to the old auditorium. The black wall marks where the addition meets the theatre.", "labels": ["Lobby plan", "Upper lobby and gallery plans"], "figures": [{"src": "pages/book/p42-0.webp", "w": 1151, "h": 674, "cap": "Lobby"}, {"src": "pages/book/p42-1.webp", "w": 799, "h": 1156, "cap": "Upper lobby"}, {"src": "pages/book/p42-2.webp", "w": 793, "h": 1156, "cap": "Gallery"}, {"src": "pages/book/p42-3.webp", "w": 799, "h": 1156, "cap": "Gallery balcony"}]},
+    {"first": 44, "heading": "Two faces", "note": "Fins cross both street fronts and open at the lobby and the balconies.", "labels": ["East Sixth Street", "North Tryon Street"], "figures": [{"src": "pages/book/p44-0.webp", "w": 2200, "h": 1589, "cap": "North Tryon Street", "pan": 1}, {"src": "pages/book/p44-1.webp", "w": 1151, "h": 1026, "cap": "East Sixth Street"}]},
+    {"first": 46, "heading": "How the curtain hangs", "note": "Each fin clips to a bracket that reaches through the floor edge to the steel behind. Longer and shorter brackets push the curtain out or draw it in.", "labels": ["Fin and bracket detail", "Layers of the facade"], "figures": [{"src": "pages/book/p46-0.webp", "w": 1151, "h": 778, "cap": "Fin and bracket"}, {"set": [{"src": "pages/book/p46-1.webp", "w": 561, "h": 229, "cap": "Fins"}, {"src": "pages/book/p46-2.webp", "w": 561, "h": 235, "cap": "Floors"}, {"src": "pages/book/p46-3.webp", "w": 561, "h": 232, "cap": "Brackets"}, {"src": "pages/book/p46-4.webp", "w": 561, "h": 239, "cap": "Steel frame"}, {"src": "pages/book/p46-5.webp", "w": 561, "h": 214, "cap": "Glass"}, {"src": "pages/book/p46-6.webp", "w": 561, "h": 219, "cap": "Columns and core"}]}]},
+    {"first": 48, "heading": "Two sections", "note": "One long textile hangs under the stair, above the round platform. On the gallery floors, small rooms for art sit along the solid wall and the middle stays open to the lobby.", "labels": ["Section through the lobby", "Section through the gallery"], "figures": [{"src": "pages/book/p48-0.webp", "w": 1151, "h": 641, "cap": "Section through the lobby"}, {"src": "pages/book/p48-1.webp", "w": 1151, "h": 529, "cap": "Section through the gallery"}]},
+    {"first": 50, "heading": "Step inside", "note": "Open the tower in 3D. Turn it and look closer.", "labels": ["A balcony over North Tryon", "Velare from above"], "figures": [{"src": "pages/book/p50-0.webp", "w": 1150, "h": 828, "cap": "A balcony over North Tryon"}, {"src": "pages/book/p50-1.webp", "w": 1151, "h": 634, "cap": ""}]},
   ],
   "catasta": [
-    chapterSpread("catasta", 56, "Catasta", "The courtyard in Wilmore",
-      "Catasta in Wilmore", "The walk home passes a market, a courtyard and a series of planted galleries."),
-    chapterSpread("catasta", 58, "Four lots on West Kingston", "Where the streets meet",
-      "Where the streets meet", "West Kingston Avenue and South Tryon Street set the angle of the two wings."),
-    chapterSpread("catasta", 60, "From the lots to the court", "Gallery and stair circulation",
-      "Form and circulation", "Open stairs connect the staggered galleries across the courtyard."),
-    chapterSpread("catasta", 62, "Café and studios", "A shared terrace",
-      "Café, studios and terrace", "A café opens toward the court. The gym and food court share the terrace above."),
-    chapterSpread("catasta", 64, "Third through fifth floors", "Sixth through eighth floors",
-      "Residential floors", "The plans follow the rooms and galleries from the third floor to the roof garden."),
-    chapterSpread("catasta", 66, "Above the market", "Across the courtyard",
-      "Above the market", "The wings step back at different heights, leaving space to sit along the upper galleries."),
-    chapterSpread("catasta", 68, "Looking up from the market", "Looking down from the landing",
-      "Looking across the court", "The market and the upper landing offer two views of the same stair."),
-    chapterSpread("catasta", 70, "Outside the front door", "Inside the unit",
-      "Outside the front door", "The gallery leads to a single room where the bathroom divides the kitchen from the bed."),
-    chapterSpread("catasta", 72, "A landing becomes a garden", modelPage("Catasta at dusk"),
-      "A landing becomes a garden", "The pink rail follows the stair to a planted terrace. Select the QR code to explore Catasta in 3D.")
+    {"first": 52, "heading": "Catasta in Wilmore", "note": "In Wilmore, the walk home passes a market, a courtyard and a series of planted galleries. Each landing gives neighbors a place to stop.", "labels": ["Catasta", "The courtyard in Wilmore"], "figures": [{"src": "pages/book/p52-0.webp", "w": 1151, "h": 880, "cap": ""}]},
+    {"first": 54, "heading": "Where two scales meet", "note": "Kingston runs past porches and pitched roofs. Across South Tryon, a single building can fill most of a block. The site sits between them.", "labels": ["Wilmore and South End", "Six steps in the design"], "figures": [{"src": "pages/book/p54-0.webp", "w": 1151, "h": 770, "cap": "Wilmore and South End"}, {"set": [{"src": "pages/book/p54-1.webp", "w": 561, "h": 459, "cap": "Four lots on West Kingston Avenue"}, {"src": "pages/book/p54-2.webp", "w": 561, "h": 459, "cap": "Low wings frame a market and court"}, {"src": "pages/book/p54-3.webp", "w": 561, "h": 459, "cap": "Two floors of rooms cross the wings"}, {"src": "pages/book/p54-4.webp", "w": 561, "h": 459, "cap": "The next pair turns away from them"}, {"src": "pages/book/p54-5.webp", "w": 561, "h": 459, "cap": "The last pair turns back again"}, {"src": "pages/book/p54-6.webp", "w": 561, "h": 459, "cap": "Galleries join every landing"}]}]},
+    {"first": 56, "heading": "The walk home", "note": "Take away the rooms and the stairs, landings and open galleries still hold together. Every front door opens onto them.", "labels": ["Galleries and stairs", "Across the courtyard"], "figures": [{"src": "pages/book/p56-0.webp", "w": 1150, "h": 814, "cap": "The galleries over the court"}, {"src": "pages/book/p56-1.webp", "w": 1151, "h": 510, "cap": "Stairs, landings and galleries"}]},
+    {"first": 58, "heading": "Above the market", "note": "Each pair of floors turns, so its roof becomes the next terrace.", "labels": ["Section, left", "Section, right"], "figures": [{"src": "pages/book/p58-0.webp", "w": 2200, "h": 1080, "cap": "Section through the court", "pan": 1}]},
+    {"first": 60, "heading": "Floors that turn", "note": "The market opens to the court. Above it, the wings shift with each pair of floors.", "labels": ["Market and court", "Upper floor plans"], "figures": [{"src": "pages/book/p60-0.webp", "w": 1150, "h": 828, "cap": "Market and court"}, {"set": [{"src": "pages/book/p60-1.webp", "w": 561, "h": 549, "cap": "Second floor, shared rooms and terraces"}, {"src": "pages/book/p60-2.webp", "w": 561, "h": 549, "cap": "Third and fourth floors"}, {"src": "pages/book/p60-3.webp", "w": 561, "h": 545, "cap": "Fifth and sixth floors"}, {"src": "pages/book/p60-4.webp", "w": 561, "h": 545, "cap": "Seventh and eighth floors"}]}]},
+    {"first": 62, "heading": "Four pairs of floors", "note": "Lifted apart, each pair shows its own turn.", "labels": ["Four pairs of floors", "Room, gym and studios"], "figures": [{"src": "pages/book/p62-0.webp", "w": 1151, "h": 1520, "cap": "Lifted apart"}, {"src": "pages/book/p62-1.webp", "w": 1150, "h": 291, "cap": "A room"}, {"src": "pages/book/p62-2.webp", "w": 1150, "h": 280, "cap": "The gym"}, {"src": "pages/book/p62-3.webp", "w": 1150, "h": 309, "cap": "The studios"}]},
+    {"first": 64, "heading": "Two front doors", "note": "The kitchen sits by the door, the bath in the middle and the bed at the window. Each window angles out from the wall to catch a longer view.", "labels": ["Two rooms", "Outside the front door"], "figures": [{"src": "pages/book/p64-0.webp", "w": 1150, "h": 814, "cap": "Outside the front door"}, {"src": "pages/book/p64-1.webp", "w": 1151, "h": 957, "cap": "Two rooms"}]},
+    {"first": 66, "heading": "Step inside", "note": "Open the building in 3D. Follow the stair, then move the sun past dusk.", "labels": ["Looking down from the landing", "Catasta from above"], "figures": [{"src": "pages/book/p66-0.webp", "w": 1150, "h": 828, "cap": "Looking down from the landing"}, {"src": "pages/book/p66-1.webp", "w": 1151, "h": 696, "cap": ""}]},
   ],
   "paramorphic": [
-    chapterSpread("paramorphic", 74, "Paramorphic", "The chemistry exhibition",
-      "Chemistry at full scale", "Timber frames and taut strings form a bench, a display and a canopy at the scale of a child."),
-    chapterSpread("paramorphic", 76, "Testing at full scale", "Straight lines, curved surfaces",
-      "Straight lines, curved surfaces", "Rotating a timber frame changes the angle of every string. Together the straight strands trace a curve."),
-    chapterSpread("paramorphic", 78, "In the schoolyard", modelPage("Paramorphic from above"),
-      "In the schoolyard", "Children can gather around a demonstration or watch from the edge. Select the QR code to explore the exhibit in 3D.")
+    {"first": 68, "heading": "Chemistry at the scale of a child", "note": "We built a chemistry exhibit at the scale of a child. Timber frames and taut strings form a bench, a display and a canopy.", "labels": ["Paramorphic", "The chemistry exhibition"], "figures": [{"src": "pages/book/p68-0.webp", "w": 1151, "h": 974, "cap": ""}]},
+    {"first": 70, "heading": "Straight lines, curved surfaces", "note": "We tested each action on its own before joining them. Rotating one frame changes the angle of every string, and the straight threads trace a curve.", "labels": ["Four actions", "Six steps in the design"], "figures": [{"set": [{"src": "pages/book/p70-0.webp", "w": 561, "h": 351, "cap": "Sit"}, {"src": "pages/book/p70-1.webp", "w": 561, "h": 353, "cap": "Demonstrate"}, {"src": "pages/book/p70-2.webp", "w": 561, "h": 363, "cap": "Display"}, {"src": "pages/book/p70-3.webp", "w": 561, "h": 350, "cap": "Shade"}]}, {"set": [{"src": "pages/book/p70-4.webp", "w": 560, "h": 449, "cap": "One unit"}, {"src": "pages/book/p70-5.webp", "w": 561, "h": 410, "cap": "Copy and mirror"}, {"src": "pages/book/p70-6.webp", "w": 561, "h": 419, "cap": "Grow and expand"}, {"src": "pages/book/p70-7.webp", "w": 560, "h": 448, "cap": "Rotate"}, {"src": "pages/book/p70-8.webp", "w": 561, "h": 410, "cap": "Thread the strings"}, {"src": "pages/book/p70-9.webp", "w": 561, "h": 419, "cap": "Bench, display and canopy"}]}]},
+    {"first": 72, "heading": "Testing at full scale", "note": "We built each study around a person to test seat height, reach and clearance. The last one holds all four actions in a single frame.", "labels": ["Full scale studies", "From four studies to one frame"], "figures": [{"src": "pages/book/p72-0.webp", "w": 1150, "h": 614, "cap": ""}, {"src": "pages/book/p72-1.webp", "w": 1151, "h": 616, "cap": ""}, {"src": "pages/book/p72-2.webp", "w": 1150, "h": 763, "cap": "Four actions in one frame"}]},
+    {"first": 74, "heading": "A set of studs", "note": "The pieces are cut and notched ahead, then packed flat. On site, it sets up in about four hours.", "labels": ["A set of studs", "The finished exhibit"], "figures": [{"src": "pages/book/p74-0.webp", "w": 1150, "h": 889, "cap": "The finished exhibit"}, {"set": [{"src": "pages/book/p74-1.webp", "w": 552, "h": 341, "cap": "Notch. Studs lock into each other"}, {"src": "pages/book/p74-2.webp", "w": 551, "h": 341, "cap": "Bolt. One hour"}, {"src": "pages/book/p74-3.webp", "w": 551, "h": 341, "cap": "Paint. Color marks where to sit and stand"}, {"src": "pages/book/p74-4.webp", "w": 551, "h": 341, "cap": "Thread. Over 500 pins, three hours"}]}]},
+    {"first": 76, "heading": "In the schoolyard", "note": "Children can gather around a demonstration or watch from the low edge of the structure.", "labels": ["Elevation", "In the schoolyard"], "figures": [{"src": "pages/book/p76-0.webp", "w": 1150, "h": 828, "cap": ""}, {"src": "pages/book/p76-1.webp", "w": 1151, "h": 545, "cap": ""}]},
+    {"first": 78, "heading": "Step inside", "note": "Open the schoolyard in 3D. Walk around the frame and look up through the strings.", "labels": ["Watching filtration", "Paramorphic from above"], "figures": [{"src": "pages/book/p78-0.webp", "w": 1151, "h": 921, "cap": "Watching filtration"}, {"src": "pages/book/p78-1.webp", "w": 1151, "h": 651, "cap": ""}]},
   ],
   "water-cherry": [
-    chapterSpread("water-cherry", 46, "Water Cherry House", "The garden elevation",
-      "Reconstructing Water Cherry House", "The rhythm of timber bays helped me reconstruct Kengo Kuma’s house around a pond."),
-    chapterSpread("water-cherry", 48, "Measuring the courtyard", "Lower and upper levels",
-      "Measuring the courtyard", "I aligned photographs along the pond’s edges to estimate the depth of each terrace."),
-    [[{src:"pages/water-cherry-85/50.webp", label:"Form studies"}, wood(2,"Exploded axonometric")],
-      "Taking the house apart", "The roof, upper floor and timber frame lift away to reveal how the rooms fit together."],
-    [[wood(1,"Site axonometric"), {src:"pages/water-cherry-85/51.webp", label:"Section through the courtyard"}],
-      "Around the pond", "The roofline traces the edge of the courtyard. The cutaway follows the rooms along the water."],
-    [[wood(4,"Room cutaway"), wood(5,"The reverse view")],
-      "Inside a timber bay", "Two views of the same room show how the partitions frame a view of the garden."],
-    chapterSpread("water-cherry", 52, "Covered crossings", "Looking through timber",
-      "Looking through timber", "Timber slats cast strips of light across the floor beside the bath."),
-    chapterSpread("water-cherry", 54, "Across the pond", modelPage("Water Cherry House from above"),
-      "Across the pond", "A gap between the roofs frames the tree and its reflection. Select the QR code to explore the house in 3D.")
-  ]
+    {"first": 80, "heading": "How much of a house can a photograph reveal?", "note": "I used the rhythm of timber bays to reconstruct Kengo Kuma’s house around a pond.", "labels": ["Water Cherry House", "The house from the garden"], "figures": [{"src": "pages/book/p80-0.webp", "w": 1151, "h": 949, "cap": ""}]},
+    {"first": 82, "heading": "A house around a pond", "note": "The house is broken into small pavilions, and the water runs between them. Cherry trees stand along the edge of the garden.", "labels": ["Site axonometric", "Six steps in the design"], "figures": [{"src": "pages/book/p82-0.webp", "w": 1151, "h": 655, "cap": "Site axonometric"}, {"set": [{"src": "pages/book/p82-1.webp", "w": 561, "h": 417, "cap": "Separate pavilions"}, {"src": "pages/book/p82-2.webp", "w": 561, "h": 417, "cap": "A pond between them"}, {"src": "pages/book/p82-3.webp", "w": 561, "h": 410, "cap": "Covered crossings"}, {"src": "pages/book/p82-4.webp", "w": 561, "h": 417, "cap": "Low roofs and deep eaves"}, {"src": "pages/book/p82-5.webp", "w": 561, "h": 417, "cap": "Glass toward the garden"}, {"src": "pages/book/p82-6.webp", "w": 561, "h": 410, "cap": "A walk around the water"}]}]},
+    {"first": 84, "heading": "Measuring the courtyard", "note": "I aligned photographs along the pond’s edges to estimate the depth of each terrace. The living room opens to a terrace over the lower roofs.", "labels": ["Lower level", "Upper level"], "figures": [{"src": "pages/book/p84-0.webp", "w": 1151, "h": 702, "cap": "Lower level"}, {"src": "pages/book/p84-1.webp", "w": 1151, "h": 794, "cap": "Upper level"}]},
+    {"first": 86, "heading": "Covered crossings", "note": "Separate pavilions connect along the water’s edge. The main pavilion lifts the living room above the baths. Across the pond, the bedroom stays close to the water.", "labels": ["Covered crossings", "Two floors, then one"], "figures": [{"src": "pages/book/p86-0.webp", "w": 1151, "h": 704, "cap": "Along the pond"}, {"src": "pages/book/p86-1.webp", "w": 1150, "h": 280, "cap": "Across the pond"}, {"src": "pages/book/p86-2.webp", "w": 1150, "h": 379, "cap": "Main pavilion"}]},
+    {"first": 88, "heading": "Layer by layer", "note": "I took the main pavilion apart to see how the screens, frame and roof meet. The railings and roof fins are pulled out to the sides.", "labels": ["Beside the pond", "Layer by layer"], "figures": [{"src": "pages/book/p88-0.webp", "w": 1150, "h": 828, "cap": "Beside the pond"}, {"src": "pages/book/p88-1.webp", "w": 1151, "h": 1077, "cap": "Roof, fins, eaves, rooms and frame"}]},
+    {"first": 90, "heading": "Inside a timber bay", "note": "The room opens to the veranda through a line of posts and shoji. A wall of timber slats screens the bath from the garden, and storage sits between the two rooms.", "labels": ["The bedroom", "The bath behind it"], "figures": [{"src": "pages/book/p90-0.webp", "w": 1151, "h": 791, "cap": "The bedroom"}, {"src": "pages/book/p90-1.webp", "w": 1151, "h": 844, "cap": "The bath behind it"}]},
+    {"first": 92, "heading": "Looking through timber", "note": "The bath frames a single view of the garden. Along the front, the spacing of the timber bays gave me the measure of the house.", "labels": ["Looking through timber", "The garden from the bath"], "figures": [{"src": "pages/book/p92-0.webp", "w": 1150, "h": 828, "cap": ""}, {"src": "pages/book/p92-1.webp", "w": 1151, "h": 509, "cap": "The garden from the bath"}, {"src": "pages/book/p92-2.webp", "w": 1151, "h": 223, "cap": "Garden front"}]},
+    {"first": 94, "heading": "Step inside", "note": "Open the house in 3D. Cut through the floors and walk around the pond.", "labels": ["Across the garden", "The house taken apart"], "figures": [{"src": "pages/book/p94-0.webp", "w": 1150, "h": 828, "cap": "Across the garden"}, {"src": "pages/book/p94-1.webp", "w": 1151, "h": 737, "cap": ""}]},
+  ],
 };
 
-// Keep both sides of each printed spread together. Use the numbered
-// sheets independently on small screens and in the full portfolio.
-function printedPair(folder, first, details = []) {
-  return [first, first + 1].map((n, i) => ({
-    src: "pages/" + folder + "/" + n + ".webp", ...details[i]
-  }));
+// Hot areas on the printed pages, as percentages of the sheet.
+const frontMatter = {
+  index: [{"box": [6.82, 23.2, 12.88, 62.75], "go": 4, "label": "Open this project"}, {"box": [6.82, 86.27, 12.88, 2.61], "go": 16, "label": "Open this project"}, {"box": [21.52, 23.2, 12.88, 62.75], "go": 18, "label": "Open this project"}, {"box": [21.52, 86.27, 12.88, 2.61], "go": 32, "label": "Open this project"}, {"box": [36.21, 23.2, 12.88, 62.75], "go": 34, "label": "Open this project"}, {"box": [36.21, 86.27, 12.88, 2.61], "go": 50, "label": "Open this project"}, {"box": [50.91, 23.2, 12.88, 62.75], "go": 52, "label": "Open this project"}, {"box": [50.91, 86.27, 12.88, 2.61], "go": 66, "label": "Open this project"}, {"box": [65.61, 23.2, 12.88, 62.75], "go": 68, "label": "Open this project"}, {"box": [65.61, 86.27, 12.88, 2.61], "go": 78, "label": "Open this project"}, {"box": [80.3, 23.2, 12.88, 62.75], "go": 80, "label": "Open this project"}, {"box": [80.3, 86.27, 12.88, 2.61], "go": 94, "label": "Open this project"}],
+  about: [{"box": [81.18, 8.42, 12.38, 1.96], "href": "mailto:evan.acome@gmail.com", "label": "evan.acome@gmail.com"}, {"box": [85.73, 10.49, 7.84, 1.96], "href": "tel:+19106224374", "label": "+19106224374"}, {"box": [79.7, 12.57, 13.86, 1.96], "href": "https://www.linkedin.com/in/evanacome", "label": "//www.linkedin.com/in/evanacome"}, {"box": [6.82, 78.51, 22.77, 9.89], "href": "https://evanacome.github.io/Portfolio-2/", "label": "//evanacome.github.io/Portfolio-2/"}],
+  back: [{"box": [6.44, 86.01, 14.67, 3.23], "href": "mailto:evan.acome@gmail.com", "label": "evan.acome@gmail.com"}, {"box": [77.45, 85.93, 15.98, 3.23], "href": "https://www.linkedin.com/in/evanacome", "label": "//www.linkedin.com/in/evanacome"}, {"box": [84.51, 83.72, 9.32, 3.23], "href": "tel:+19106224374", "label": "+19106224374"}]
+};
+const chapters = {};
+for (const [slug, spreads] of Object.entries(bookSpreads)) {
+  chapters[slug] = spreads.map(({first, heading, note, labels, figures}, i) => {
+    const pair = labels.map((label, side) => ({src: pageFile(first + side), label, number: first + side}));
+    if (i === spreads.length - 1) {
+      pair[1].links = [{box: [82.5, 77, 11.5, 16], view: "model", label: "Open the interactive 3D model"}];
+      if (slug === "sana-nova") pair[1].links = [
+        {box: [84.5, 77, 9.5, 16], view: "model", label: "Open the interactive 3D model"},
+        {box: [73.8, 77, 9.5, 16], view: "computation", label: "Open the interactive screen study"}
+      ];
+    }
+    return [pair, heading, note, figures];
+  });
 }

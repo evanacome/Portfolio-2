@@ -57,29 +57,14 @@
   }
   for (const deck of decks) {
     const {button, id} = deck;
-    // A selection keeps the expanded row in place even when the mouse leaves.
+    // One row is always open. The headings switch between them.
     deck.tools.addEventListener("click",()=>{preview=false;cancelTimers()});
-    // Wait for intentional mouse movement so scrolling under a resting
-    // cursor can't open a stack. Touch and keyboard use the button directly.
-    button.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || !mouse.matches || active === id || enter || event.buttons) return;
-      if (justClosed === id || (active && !preview)) return;
-      enter = setTimeout(() => {
-        enter = null;
-        if (button.matches(":hover")) display(id,"hover");
-      },active ? 200 : 100);
-    });
-    button.addEventListener("pointerleave",()=>{
-      clearTimeout(enter);
-      enter = null;
-      if (justClosed === id) justClosed = null;
-    });
     button.addEventListener("click",event=>{
       if (preview && active === id && event.detail && performance.now() < protectUntil) {
         preview=false;
         return;
       }
-      display(active === id ? null : id, event.pointerType === "mouse" ? "mouse" : "direct");
+      display(id, event.pointerType === "mouse" ? "mouse" : "direct");
     });
     deck.row.addEventListener("click",event=>{
       if (event.detail && performance.now()<protectUntil) {
@@ -89,20 +74,6 @@
       }
     },true);
   }
-  catalog.addEventListener("pointerenter",()=>clearTimeout(leave));
-  catalog.addEventListener("pointerleave",event=>{
-    if (event.pointerType !== "mouse" || !preview) return;
-    leave = setTimeout(()=>{
-      if (preview && !catalog.matches(":hover,:focus-within") && !document.querySelector("dialog[open]"))
-        display(null,"mouse");
-    },210);
-  });
-  catalog.addEventListener("keydown",event=>{
-    if (event.key !== "Escape" || !active) return;
-    const opener=decks.find(deck=>deck.id===active).button;
-    display(null);
-    opener.focus({preventScroll:true});
-  });
   mouse.addEventListener("change",()=>{
     cancelTimers();
     preview=false;
@@ -112,7 +83,7 @@
   // Preserve existing section links and links to individual project covers.
   function destination(hash) {
     const id = hash.slice(1);
-    if (id === "catalog") display(null);
+    if (id === "catalog") display("projects");
     else if (id === "walkthroughs" || id === "models") {
       display("models");
       showExperience(id);
@@ -127,14 +98,14 @@
   });
   window.addEventListener("hashchange",()=>destination(location.hash));
   if (!journey.previous?.catalog) {
-    if (requestedView==="drawings") display("projects");
+    display("models");
     destination(location.hash);
   }
   journey.remember("catalog",()=>{
     const deck=decks.find(item=>item.id===active);
     return {active,left:deck?.row.scrollLeft || 0};
   },data=>{
-    display(data.active);
+    display(data.active || "models");
     const deck=decks.find(item=>item.id===active);
     if (deck) deck.row.scrollLeft=data.left;
   });

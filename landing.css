@@ -58,13 +58,6 @@
   #models-tools .layouts {order:1; margin:0}
   #models-tools .experiences {font-size:var(--heading)}
 }
-/* Pixel Evan walks along the top edge of the covers. */
-@media (min-width:761px) {
-  #evan-welcome {--pixel:1.5px; bottom:calc(-1 * (var(--tabs) + var(--tabs-gap)))}
-  #evan-welcome {--stand:calc(var(--edge) + 4.3 * clamp(16px,1.24vw,24px) - 14px)}
-  #evan-welcome canvas {left:var(--stand)}
-  .hello-balloon {left:calc(var(--stand) + 57 * var(--pixel)); width:206px}
-}
 /* Short laptop screens still show the covers. */
 @media (min-width:761px) and (max-height:800px) {
   .opening {--feature:min(72vw,93svh); --peek:clamp(84px,17svh,140px); padding-block:1.6svh 1.6svh; row-gap:1.8svh}
@@ -96,7 +89,5 @@
   #loop-toggle {left:calc(100% / 3 - 4px); bottom:-2px}
   #catalog {--heading:16px; --clear:8px}
   #catalog #models-tools {order:1; margin-top:14px}
-  #evan-welcome {bottom:calc(-1 * (var(--tabs) + var(--tabs-gap)))}
-  #evan-welcome canvas {pointer-events:none}
 }
 @media (max-width:760px) {.opening .feature h1 {margin-bottom:18px}}

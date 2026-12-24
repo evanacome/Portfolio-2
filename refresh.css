@@ -2,8 +2,10 @@
 .catalog-toggle svg {display:none}
 #catalog .catalog-toggle[aria-expanded=true] {text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em}
 /* Six walkthroughs, so the row keeps the same columns in both views. */
+@media (min-width:961px), (min-width:761px) and (min-height:501px), (min-width:761px) and (pointer:fine) {
 #catalog #models-sheets[data-layout=grid][data-mode=walkthroughs]:not([inert]) {
   grid-template-columns:repeat(6,minmax(0,1fr)); margin-right:0;
+}
 }
 /* The walkthrough is the first thing to try. */
 #feature-walk {display:inline-flex; align-items:center; gap:.5em; font-weight:600}

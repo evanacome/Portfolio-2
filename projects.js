@@ -102,8 +102,8 @@ const walkthroughs = {
 };
 // Version the viewer entry point and its catalog image together.
 const modelVersions = {
-  "sana-nova": "woodland42-gardens", "wave-station": "limen-park-46-rooms", velare: "velare-9-gardens",
-  catasta: "catasta-screen-7-rooms", paramorphic: "canopy2-figures", "water-cherry": "cherry-garden-8-figures"
+  "sana-nova": "daylight-50", "wave-station": "daylight-50", velare: "daylight-50",
+  catasta: "daylight-50", paramorphic: "daylight-50", "water-cherry": "daylight-50"
 };
 function modelLink(project) {
   const version = modelVersions[project.slug];

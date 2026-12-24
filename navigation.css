@@ -60,6 +60,8 @@ body.computation .section-head {align-items:baseline;margin-bottom:clamp(27px,4.
 #models .works[data-layout=grid] .frame {height:auto;min-height:0;aspect-ratio:16/25}
 #models .orbit {position:absolute;right:12px;bottom:12px;width:clamp(24px,2vw,36px);color:white;filter:drop-shadow(0 1px 2px #000a)}
 #models .works[data-layout=list] .orbit {display:none}
+/* The 3D covers are drawn on white paper, so their mark is dark. */
+#models .works:not([data-mode=walkthroughs]) .orbit {color:#2b2d33;filter:none}
 #models .work:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 @media(max-width:1020px){
  .masthead .facade-mark {margin-left:2.7vw}

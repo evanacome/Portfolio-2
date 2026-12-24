@@ -79,7 +79,7 @@ reset.onclick = () => {
 // Numbers reference gallery views. Named renders are exclusive to the cover.
 const spreads = {
   "velare":       [[3, 32], [2, 48], ["theatre-steps", 48, "Velare’s entrance and theatre steps in sunlight"]],
-  "sana-nova":    [[3, 50], ["street-loop", 50, "Walking along the street beneath the screened labs"], [1, 52]],
+  "sana-nova":    [[3, 50], ["street-loop", 50, "The street edge in late sun, with the screened labs above"], [1, 52]],
   "wave-station": [[3, 52], [1, 50], [4, 48]],
   "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
@@ -188,7 +188,7 @@ function playLoop(project) {
   // Let the photographs and covers arrive first.
   function load() {
     if (video !== loop) return;
-    video.src = item.file + ".mp4?v=1";
+    video.src = item.file + ".mp4?v=2";
     runLoop();
   }
   video.addEventListener("playing", () => {
@@ -211,7 +211,7 @@ function playLoop(project) {
 }
 loopButton.onclick = () => {
   loopStopped = !loopStopped;
-  loopButton.setAttribute("aria-label", loopStopped ? "Play the walk" : "Pause the walk");
+  loopButton.setAttribute("aria-label", loopStopped ? "Play the film" : "Pause the film");
   loopButton.toggleAttribute("data-stopped", loopStopped);
   runLoop();
 };
@@ -301,10 +301,10 @@ function addWalkDetail(link,slug) {
     if (!detailHover.matches || modelGallery.dataset.mode !== "walkthroughs" || link.querySelector(".walk-detail")) return;
     timer = setTimeout(async () => {
       if (modelGallery.dataset.mode !== "walkthroughs" || modelGallery.inert) return;
-      const detail = new Image(672,1050);
+      const detail = new Image(880,1375);
       detail.alt = "";
       detail.className = "walk-detail";
-      detail.src = "assets/preview/detail-" + slug + ".webp?v=91";
+      detail.src = "assets/preview/detail-" + slug + ".webp?v=101";
       link.querySelector(".walk-preview").after(detail);
       try {
         await detail.decode();
@@ -322,7 +322,7 @@ const experiences = projects.map(project => {
   link.className = "work";
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=92" alt="" width="640" height="1000" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=101" alt="" width="880" height="1813" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
@@ -350,11 +350,11 @@ function showExperience(view) {
     link.hidden = walking && !walk;
     if (link.hidden) continue;
     if (walking && !link.querySelector(".walk-preview")) {
-      const img = new Image(672,1050);
+      const img = new Image(880,1375);
       img.className = "walk-preview";
       img.alt = "";
       img.decoding = "async";
-      img.src = "assets/preview/walk-" + project.slug + ".webp?v=91";
+      img.src = "assets/preview/walk-" + project.slug + ".webp?v=101";
       link.querySelector(".frame img").after(img);
     }
     link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");

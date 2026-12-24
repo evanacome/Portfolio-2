@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#153c40;--glass:rgba(255,255,250,.924);--tint:#007d81;--wash:#fbd6d3;--gap:clamp(18px,3.15vw,68px);--base:calc(24px + env(safe-area-inset-bottom));--blur:blur(16px);--shade:0 4px 22px #132a301a;--chip:44px}
-body.night{--glass:rgba(17,32,52,.94);--ink:#f0f6f4;--tint:#88dcd3;--wash:#814259;color-scheme:dark;background:#152136}
-html,body,main{margin:0;height:100%;width:100%;overflow:hidden}body{background:#ecece7;color:var(--ink);font:13px/1.32 "Helvetica Neue",Helvetica,Arial,sans-serif;user-select:none}
+body.night{--glass:rgba(17,32,52,.94);--ink:#f0f6f4;--tint:#88dcd3;--wash:#814259;color-scheme:dark;background:radial-gradient(ellipse at 50% 31%,#304261,#131f33 59%,#0f1929)}
+html,body,main{margin:0;height:100%;width:100%;overflow:hidden}body{background:radial-gradient(ellipse at 46% 36%,#f3f9fd,#cfe4f4 57%,#a3c8e6);color:var(--ink);font:13px/1.32 "Helvetica Neue",Helvetica,Arial,sans-serif;user-select:none}
 [hidden]{display:none!important}button,a,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:none;padding:0;text-decoration:none;border-radius:30px}
 button:hover,a:hover{background:var(--wash)}
@@ -41,7 +41,6 @@ p{line-height:1.55;opacity:.85}p+p{margin-top:10px}
 .pin{position:absolute;left:0;top:0;width:34px;height:34px;font-size:12px;font-weight:500;background:#00767a;color:white;border:3px solid #fff9;box-shadow:0 0 0 3px #fffa,0 1px 14px #1234;will-change:transform}
 .pin:hover{background:#b43a56}
 #detail{left:var(--gap);bottom:var(--base);width:266px;padding:22px}
-#near{padding:7px 13px;margin-top:10px;border-radius:24px;background:#f8d7dc;color:#572537;line-height:1.2;font-size:13px;min-height:32px}#near:hover,#near:focus-visible{background:#ffbfc9}
 #detail h2{font-size:26px;margin:8px 0 10px}#detail footer{margin-top:17px}
 #overview{margin-right:auto;font-size:12px;padding-right:9px}#leave{position:absolute;right:9px;top:10px;width:30px}#help{padding:20px}
 dialog{color:inherit;border:0;width:min(1140px,95vw);padding:16px;border-radius:16px}

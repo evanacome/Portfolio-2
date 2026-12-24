@@ -7,18 +7,9 @@
     (() => {
       const params = new URLSearchParams(location.search);
       if (params.get("view") === "computation") location.replace("index.html#computations");
-      // Linked projects, drawings and saved reading positions bypass the welcome.
+      // Linked projects, drawings and saved reading positions bypass the opening.
       if (params.has("view") || params.has("cover") || location.hash || history.state?.position) return;
-      const visit = params.get("preview") || "home";
-      const intro = params.get("intro");
-      if (intro !== "trace") {
-        try {
-          const seen = sessionStorage.getItem("ea-welcome");
-          if (intro !== "pixel" && (visit === "home" ? seen : seen === visit)) return;
-        } catch { /* The welcome also works with storage disabled. */ }
-        document.documentElement.dataset.welcome = visit;
-        return;
-      }
+      if (params.get("intro") !== "trace") return;
       // Keep the previous façade opening available at ?intro=trace.
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.documentElement.classList.add("cover-enter");
@@ -45,26 +36,24 @@
   <link rel="stylesheet" href="studies.css?v=82">
   <link rel="stylesheet" href="axon.css?v=40">
   <link rel="stylesheet" href="signature.css">
-  <link rel="stylesheet" href="greeting.css?v=92">
-  <script defer src="greeting.js?v=92"></script>
   <script defer src="journey.js?v=72"></script>
   <script defer src="cover-pen.js?v=70"></script>
   <script defer src="signature.js?v=2"></script>
-  <script defer src="projects.js?v=93"></script>
+  <script defer src="projects.js?v=100"></script>
   <script defer src="studies.js?v=90"></script>
   <script defer src="cover-motion.js?v=92"></script>
-  <script defer src="home.js?v=92"></script>
+  <script defer src="home.js?v=101"></script>
   <script defer src="study-colors.js"></script>
   <script defer src="axon-data.js?v=65"></script>
   <script defer src="computation.js?v=73"></script>
-  <link rel="stylesheet" href="navigation.css?v=65">
+  <link rel="stylesheet" href="navigation.css?v=101">
   <script defer src="navigation.js?v=90"></script>
   <link rel="stylesheet" href="experiments.css?v=60">
   <link rel="stylesheet" href="mobile.css?v=76">
   <script defer src="mobile.js?v=90"></script>
   <link rel="stylesheet" href="catalog.css?v=90">
-  <link rel="stylesheet" href="refresh.css?v=90">
-  <link rel="stylesheet" href="landing.css?v=93">
+  <link rel="stylesheet" href="refresh.css?v=101">
+  <link rel="stylesheet" href="landing.css?v=101">
   <script defer src="catalog.js?v=92"></script>
 </head>
 <body id="top">
@@ -95,14 +84,14 @@
           </button>
           <div id="triptych" role="group" aria-label="Project views and drawings">
             <button class="view" type="button"><img class="side" src="assets/preview/sana-nova-3-768.webp" srcset="assets/preview/sana-nova-3-768.webp 768w, assets/preview/sana-nova-3-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Inside the multistory greenhouse" style="object-position: 50% center" width="1900" height="1425" fetchpriority="high"></button>
-            <button class="view" type="button"><img src="assets/preview/sana-nova-street-loop-768.webp" srcset="assets/preview/sana-nova-street-loop-768.webp 768w, assets/preview/sana-nova-street-loop-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Walking along the street beneath the screened labs" style="object-position: 50% center" width="1280" height="1280" fetchpriority="high"></button>
+            <button class="view" type="button"><img src="assets/preview/sana-nova-street-loop-768.webp?v=100" srcset="assets/preview/sana-nova-street-loop-768.webp?v=100 768w, assets/preview/sana-nova-street-loop-1280.webp?v=100 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Walking along the street beneath the screened labs" style="object-position: 50% center" width="1280" height="1280" fetchpriority="high"></button>
             <button class="view" type="button"><img class="side" src="assets/preview/sana-nova-1-768.webp" srcset="assets/preview/sana-nova-1-768.webp 768w, assets/preview/sana-nova-1-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Covered garden path beneath the research floors" style="object-position: 52% center" width="1900" height="1424" fetchpriority="high"></button>
             <button id="paired" type="button" disabled aria-haspopup="dialog" aria-label="Enlarge drawing">
               <img alt="">
               <span class="enlarge" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
             </button>
           </div>
-          <button id="loop-toggle" type="button" aria-label="Pause the walk" hidden></button>
+          <button id="loop-toggle" type="button" aria-label="Pause the film" hidden></button>
           <div id="view-names" role="group" aria-label="View drawings">
             <button type="button" aria-controls="paired">Greenhouse<i aria-hidden="true"></i></button>
             <button type="button" aria-controls="paired">Street edge<i aria-hidden="true"></i></button>
@@ -137,15 +126,6 @@
           <button id="all-views" type="button" hidden>All views</button>
         </div>
       </section>
-      <div id="evan-welcome" hidden>
-        <div class="hello-balloon">
-          <div class="hello-note">
-            <strong id="hello-name">Hi, I’m Evan.</strong>
-            <p id="hello-line">You can walk through every building here.</p>
-          </div>
-        </div>
-        <canvas width="64" height="54" aria-hidden="true"></canvas>
-      </div>
       <div class="lower"></div>
     </div>
 
@@ -315,6 +295,7 @@
   </main>
   <footer>
     <a class="brand" href="#top"><img src="assets/preview/velare-linework.png" alt="" width="44" height="34">Evan Acome</a>
+    <a href="credits.txt" class="link">Model credits</a>
     <a href="#top" class="link">Back to top</a>
   </footer>
   <dialog id="plate-reader" aria-labelledby="plate-title">

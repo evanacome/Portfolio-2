@@ -1,0 +1,19 @@
+Credits
+
+Cars in the 3D models and walkthroughs
+Simplified and recolored from these models. All are shared under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Tesla 2018 Model 3    Ameer Studio (https://sketchfab.com/uchiha.321abc)
+https://sketchfab.com/3d-models/tesla-2018-model-3-5ef9b845aaf44203b6d04e2c677e444f
+
+2019 Skoda Karoq    BHP3D (https://sketchfab.com/BHP3D)
+https://sketchfab.com/3d-models/2019-skoda-karoq-7e359874ebe744158eddc37c9da8f487
+
+2023 Toyota GR Corolla    XENVOR creations (https://sketchfab.com/srineshchethiya)
+https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e
+
+Mini Cooper S    Car2022 (https://sketchfab.com/Car2022)
+https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3
+
+Interactive viewers    Three.js, MIT license
+Sky and surface scans    Poly Haven, CC0

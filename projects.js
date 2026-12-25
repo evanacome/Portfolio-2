@@ -93,7 +93,7 @@ function projectLink(project) {
 }
 // One entry per playable walk, named for the view in its eye-level preview.
 const walkthroughs = {
-  "sana-nova": "Garden walk",
+  "sana-nova": "Reflecting pool",
   "wave-station": "Station hall",
   velare: "Theatre entrance",
   catasta: "Market court",

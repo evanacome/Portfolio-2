@@ -188,7 +188,7 @@ function playLoop(project) {
   // Let the photographs and covers arrive first.
   function load() {
     if (video !== loop) return;
-    video.src = item.file + ".mp4?v=2";
+    video.src = item.file + ".mp4?v=3";
     runLoop();
   }
   video.addEventListener("playing", () => {
@@ -354,7 +354,7 @@ function showExperience(view) {
       img.className = "walk-preview";
       img.alt = "";
       img.decoding = "async";
-      img.src = "assets/preview/walk-" + project.slug + ".webp?v=102";
+      img.src = "assets/preview/walk-" + project.slug + ".webp?v=103";
       link.querySelector(".frame img").after(img);
     }
     link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");

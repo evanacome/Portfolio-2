@@ -91,7 +91,7 @@ function renderProject() {
     if(direct)route("",false);
     expand(false);
     el("walk-name").textContent=project.title;
-    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp?v=103";
+    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp?v=104";
     function dismiss(){
       intro.close();
       if(direct && source==="walkthroughs") {

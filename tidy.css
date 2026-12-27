@@ -1,0 +1,44 @@
+/* Between the pictures and the covers: one line about the project, one arrow, one row of tabs. */
+@media (min-width:761px) and (min-height:501px), (min-width:961px), (min-width:761px) and (pointer:fine) {
+  .opening {--feature:min(76vw,112svh,1660px); --line:46px; padding-bottom:clamp(74px,11svh,124px)}
+  .opening .feature {--label-height:0px; position:relative}
+
+  /* The three names live on their pictures, and answer to the pointer. */
+  #triptych .view::after {
+    content:attr(data-label); position:absolute; z-index:2; left:calc(var(--gutter) / 2 + 10px); bottom:10px;
+    padding:5px 9px 6px; background:#fff; color:var(--black); font-size:13px; line-height:1.2; letter-spacing:-.015em;
+    opacity:0; transform:translateY(4px); transition:opacity .25s ease, transform .25s ease; pointer-events:none;
+  }
+  #triptych:not([data-view],[data-motion]) .view:is(:hover,:focus-visible)::after {opacity:1; transform:none}
+  :is(.reel-on,.reel-wait) #triptych .view::after {opacity:0}
+
+  /* With a drawing open, the names take the caption's line so you can move between them. */
+  .opening .caption {box-sizing:border-box; min-height:var(--line); padding:0; align-items:center}
+  .opening .caption p {min-height:0; flex-wrap:nowrap; align-items:center; white-space:nowrap}
+  .opening .caption #feature-award:not([hidden]) {flex-basis:auto}
+  #view-names {position:absolute; z-index:2; top:100%; left:0; right:0; height:var(--line); border:0; visibility:hidden}
+  #view-names button {min-height:var(--line)}
+  #triptych[data-view] ~ #view-names {visibility:visible}
+  .feature:has(#triptych[data-view]) .caption {visibility:hidden}
+  .opening .study-copy {position:absolute; top:100%; left:0; right:0; margin:0; min-height:0; visibility:hidden}
+  .feature:has(#triptych[data-view]) .study-copy {visibility:visible}
+
+  .scroll-cue {bottom:clamp(18px,3svh,38px); transition:opacity .2s ease}
+  .scroll-cue span {display:none}
+  .opening:has(#triptych[data-view]) .scroll-cue {opacity:0; pointer-events:none}
+  .intro-skip {top:calc(100% + var(--line))}
+
+  /* Two tabs in the middle. The layout switch sits with the heading it belongs to. */
+  #models-tools sup {display:none}
+  #catalog #models-tools {left:0; right:0; transform:none; justify-content:center; pointer-events:none}
+  #catalog #models-tools:not([inert]) > * {pointer-events:auto}
+  #models-tools .layouts {position:absolute; right:calc(var(--heading) * 5.4); top:0}
+  #models-tools .layouts svg {width:15px; height:15px}
+}
+@media (min-width:761px) and (max-height:800px) {
+  .opening {--feature:min(76vw,106svh); padding-bottom:70px}
+  .scroll-cue {bottom:16px}
+}
+/* An award says more than the building type when there is only room for one. */
+@container (max-width:800px) {.caption p:has(#feature-award:not([hidden])) #feature-type {display:none}}
+@media (min-width:761px) and (hover:none) {#triptych:not([data-view],[data-motion]) .view::after {opacity:1; transform:none}}

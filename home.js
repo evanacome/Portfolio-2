@@ -28,6 +28,7 @@ function setView(n) {
     photos[i].disabled = !!sheet && !selected;
     photos[i].setAttribute("aria-label", label + ". " + action);
     labels[i].firstChild.nodeValue = label;
+    photos[i].dataset.label = label;
     labels[i].setAttribute("aria-label", label + ". " + action);
     labels[i].setAttribute("aria-pressed", String(selected));
   });

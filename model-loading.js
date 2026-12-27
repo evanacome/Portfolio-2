@@ -2,7 +2,7 @@
 // the project assembles on a turning axon until the real thing is ready, then hands over.
 (() => {
   const script=document.currentScript,{model,title,kind="model"}=script.dataset;
-  const base=new URL("arrive/",script.src).href,walk=kind==="walk",version="?v=1";
+  const base=new URL("arrive/",script.src).href,walk=kind==="walk",version="?v=2";
   const host=document.createElement("div");
   host.id="model-loading";
   const root=host.attachShadow({mode:"open"});
@@ -133,4 +133,22 @@
   find("button").onclick=dismiss;
   timer=setTimeout(dismiss,walk?120000:45000);
   window.arriving=true;
+
+  // On computers, get the scene's materials ready before the scene starts. Phones use lighter materials, so they skip this.
+  window.arrivalReady=(async()=>{
+    if(!matchMedia("(pointer:fine)").matches||!navigator.hardwareConcurrency||navigator.hardwareConcurrency<4)return;
+    try{
+      await new Promise((done,fail)=>{const tag=document.createElement("script");tag.src=base+"materials.js"+version;tag.onload=done;tag.onerror=fail;document.head.append(tag)});
+      await prepareMaterials(base+model+(walk?"-walk":"")+".mat"+version);
+    }catch(error){console.warn("Materials will be prepared by the scene itself.",error)}
+  })();
+  // The scene's own scripts wait in the page until then, already downloaded.
+  document.addEventListener("DOMContentLoaded",async()=>{
+    await arrivalReady;
+    for(const tag of document.querySelectorAll('script[type="text/arrive"]')){
+      const next=document.createElement("script");
+      next.src=tag.dataset.src;next.async=false;
+      tag.replaceWith(next);
+    }
+  },{once:true});
 })();

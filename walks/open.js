@@ -121,6 +121,7 @@
       if (open) { open--; return new TransformStream(); }
       return new Native(format);
     };
+    await window.arrivalReady;
     const text = new TextDecoder().decode(parts[pack.code]);
     for (const source of text.split(pack.cut)) {
       const script = document.createElement("script");

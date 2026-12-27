@@ -10,7 +10,7 @@
   const style = document.createElement("style");
   style.textContent = "#walk-load{position:fixed;inset:auto 0 0;z-index:99999;display:grid;gap:10px;padding:0 24px 24px;font:15px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#fff;mix-blend-mode:difference;pointer-events:none}#walk-load p{margin:0}#walk-load i{height:2px;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .25s}";
   document.head.append(style);
-  document.body.append(bar);
+  if (!window.arriving) document.body.append(bar);
   const total = pack.files.reduce((sum, file) => sum + file.bytes, 0);
   let loaded = 0;
   const show = () => {
@@ -130,6 +130,8 @@
     bar.remove();
   } catch (error) {
     console.error(error);
+    document.body.append(bar);
+    document.body.dataset.ready = "error";
     bar.firstChild.textContent = "The walkthrough could not load. Check the connection and reload the page.";
   }
 })();

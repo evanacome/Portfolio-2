@@ -102,8 +102,8 @@ const walkthroughs = {
 };
 // Version the viewer entry point and its catalog image together.
 const modelVersions = {
-  "sana-nova": "daylight-50", "wave-station": "daylight-50", velare: "daylight-50",
-  catasta: "daylight-50", paramorphic: "daylight-50", "water-cherry": "daylight-50"
+  "sana-nova": "daylight-51", "wave-station": "daylight-51", velare: "daylight-51",
+  catasta: "daylight-51", paramorphic: "daylight-51", "water-cherry": "daylight-51"
 };
 function modelLink(project) {
   const version = modelVersions[project.slug];

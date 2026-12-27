@@ -63,7 +63,7 @@ function renderProject() {
     let target;
     if (name==="walkthrough") {
       target=new URL("walks/"+slug+".html",location.href);
-      target.searchParams.set("v","93");
+      target.searchParams.set("v","94");
     } else if (name==="computation") {
       target=new URL("computation.html?study="+slug,location.href);
     } else {
@@ -91,7 +91,7 @@ function renderProject() {
     if(direct)route("",false);
     expand(false);
     el("walk-name").textContent=project.title;
-    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp?v=106";
+    intro.querySelector("img").src="assets/preview/walk-"+slug+".webp?v=107";
     function dismiss(){
       intro.close();
       if(direct && source==="walkthroughs") {

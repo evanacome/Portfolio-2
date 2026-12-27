@@ -1,176 +1,136 @@
-// Run at the start of each viewer, before its geometry or rendering bundle.
-// The existing WebGL and fallback lifecycles stay in charge of readiness.
+// The loading screen of every 3D model and walkthrough. It runs before the page's own scripts:
+// the project assembles on a turning axon until the real thing is ready, then hands over.
 (() => {
-  const {model,title}=document.currentScript.dataset;
+  const script=document.currentScript,{model,title,kind="model"}=script.dataset;
+  const base=new URL("arrive/",script.src).href,walk=kind==="walk",version="?v=1";
   const host=document.createElement("div");
   host.id="model-loading";
   const root=host.attachShadow({mode:"open"});
-  const detail={
-    "sana-nova":"Choose a numbered point to see the garden and labs up close.",
-    "wave-station":"Choose a numbered point to see the station up close.",
-    "velare":"Choose a numbered point to explore the theatre and tower.",
-    "catasta":"Use the layers icon to move through all eight floors.",
-    "water-cherry":"Use the layers icon to reveal the two levels of the house.",
-    "paramorphic":"Use the pin icon to reveal the numbered viewpoints."
-  };
   const pan=model==="paramorphic"?"Right-drag":"Shift + drag";
+  const mouse=walk?["WASD to walk","Drag to look"]:["Drag to orbit","Scroll to zoom",pan+" to pan"];
+  const touch=walk?["Pad to walk","Drag to look"]:["Drag to orbit","Pinch to zoom","Two fingers to pan"];
+  const keys=(names,list)=>`<span class="${names}">${list.map(text=>`<span>${text}</span>`).join("")}</span>`;
   root.innerHTML=`
     <style>
-      :host {
-        all:initial;position:fixed;inset:0;z-index:2147483646;
-        display:grid;overflow:auto;overscroll-behavior:contain;
-        color:#141413;background:#fff;cursor:default;isolation:isolate;
-        font-family:"Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;
-        font-size:clamp(14px,1vw,17px);font-weight:400;line-height:1.35;
-        letter-spacing:-.02em;text-align:center;-webkit-font-smoothing:antialiased;
-        -webkit-text-size-adjust:100%;transition:opacity .32s ease;
-      }
-      * {box-sizing:border-box}
-      article {width:100%;max-width:1100px;margin:auto;padding:30px 18px}
-      h1 {font:inherit;font-size:clamp(28px,min(9vw,8.6vh),88px);font-weight:500;
-        letter-spacing:-.061em;line-height:1.06;margin:0;text-wrap:balance}
-      svg {display:block;fill:none;stroke:currentColor;stroke-width:1.25;
-        stroke-linecap:round;stroke-linejoin:round;margin:auto}
-      .axon {width:clamp(76px,11.5vh,120px);margin-bottom:clamp(18px,3.3vh,38px)}
-      .guides {stroke:#aaa9a3;stroke-width:.8}
-      .track {height:1px;width:clamp(112px,11vw,166px);background:#d9d9d5;overflow:hidden;margin:0 auto}
-      .track::after {content:"";display:block;height:100%;width:42%;background:#171715;
-        animation:trace 1.45s ease-in-out infinite alternate}
-      @keyframes trace {from{transform:translateX(-48%)}to{transform:translateX(188%)}}
-      .state {position:relative;margin:clamp(20px,3vh,34px) auto 0;min-height:44px}
-      .status,button {display:block;margin:auto;font:inherit;letter-spacing:-.018em;
-        font-size:clamp(13px,.96vw,16px);line-height:44px}
-      .status {color:#666660}
-      button {display:none;background:none;border:0;color:inherit;cursor:pointer;padding:0 14px}
-      button:hover,button:focus-visible {text-decoration:underline;text-underline-offset:4px}
-      :host([data-ready]) .status {display:none}
-      :host([data-ready]) button {display:block}
-      :host([data-ready]) .track::after {width:100%;animation:none;transform:none}
+      :host {all:initial;position:fixed;inset:0;z-index:2147483646;display:block;overflow:hidden;
+        background:#fff;color:#141413;cursor:default;isolation:isolate;opacity:1;
+        font:400 15px/1.35 "Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;letter-spacing:-.01em;
+        -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;transition:opacity .95s cubic-bezier(.4,0,.3,1)}
       :host([data-leaving]) {opacity:0;pointer-events:none}
-      .guide {display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,34em);
-        margin:clamp(26px,6vh,74px) auto 0}
-      .gesture {position:relative}
-      .gesture + .gesture::before {content:"";position:absolute;left:0;top:7%;bottom:7%;width:1px;background:#e1e1dd}
-      .gesture svg {width:26px;height:26px;stroke-width:1.35}
-      strong {display:block;font-weight:500;font-size:1.08em;margin:10px 0 2px;letter-spacing:-.035em}
-      .action,p {color:#656561;font-size:clamp(13px,.96vw,16px)}
-      p {margin:clamp(22px,4.5vh,52px) auto 0;max-width:48ch;text-wrap:balance}
+      * {box-sizing:border-box}
+      canvas {position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+      canvas.on {opacity:1}
+      header {font-size:17px;position:absolute;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top))}
+      h1 {font:inherit;font-weight:500;margin:0}
+      .wait {display:block;margin-top:2px}
+      .wait i {font-style:normal;animation:wait 1.5s infinite}
+      .wait i:nth-child(2) {animation-delay:.2s}
+      .wait i:nth-child(3) {animation-delay:.4s}
+      @keyframes wait {0%,70%,100%{opacity:1}35%{opacity:.15}}
+      footer {color:#4c4c48}
+      footer {position:absolute;left:28px;right:28px;bottom:max(26px,env(safe-area-inset-bottom));display:grid;gap:12px}
+      .row {display:flex;justify-content:space-between;align-items:end;gap:20px;min-height:44px}
+      .mouse,.touch {display:flex;flex-wrap:wrap;gap:4px 20px;padding-bottom:4px}
       .touch {display:none}
-      @media (pointer:coarse), (hover:none) {
-        .mouse {display:none}
-        .touch {display:inline}
-      }
-      @media (max-width:600px) {
-        article {padding-inline:12px}
-        .guide {margin-top:38px}
-        .gesture svg {width:24px;height:24px}
-        p {max-width:33ch;margin-top:30px}
-        .action {display:block;padding-inline:4px;text-wrap:balance}
-      }
-      @media (max-height:500px) {
-        article {padding-block:12px}
-        .axon {display:none}
-        .state {margin-top:14px}
-        .guide {margin-top:12px}
-        strong {margin-top:5px}
-        p {margin-top:16px}
-      }
-      @media (max-height:300px) {
-        .gesture svg {display:none}
-        p {margin-top:10px}
-        .guide {margin-top:2px}
-      }
-      @media (prefers-reduced-motion:reduce) {
-        :host {transition:none}
-        .track::after {animation:none}
-      }
+      @media (pointer:coarse),(hover:none) {.mouse{display:none}.touch{display:flex}}
+      .track {height:1px;background:#e2e2de;overflow:hidden}
+      .track i {display:block;height:100%;background:#141413;transform:scaleX(0);transform-origin:0 0}
+      button {font:inherit;letter-spacing:inherit;color:#141413;background:none;border:0;margin:0 -10px 0 0;padding:0 10px;height:44px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
+      :host([data-ready]) button {opacity:1;visibility:visible}
+      button:hover,button:focus-visible {text-decoration:underline;text-underline-offset:4px}
+      .say {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      @media (max-width:600px) {header{left:20px;top:max(20px,env(safe-area-inset-top))}footer{left:20px;right:20px;font-size:14px}}
+      @media (max-height:360px) {.mouse,.touch{display:none}}
+      @media (prefers-reduced-motion:reduce) {.wait i{animation:none}:host{transition-duration:.2s}}
     </style>
-    <article aria-labelledby="model-name">
-      <svg class="axon" viewBox="0 0 116 96" aria-hidden="true">
-        <g class="guides">
-          <path d="M58 3v90 M5 21l106 54 M5 75l106-54 M10 36l48-24 48 24 M10 60l48 24 48-24"/>
-          <path stroke-dasharray="2 3" d="M58 16v32L27 64 M58 48l31 16"/>
-          <ellipse cx="58" cy="48" rx="55" ry="16" transform="rotate(-12 58 48)" stroke-dasharray="2 2"/>
-        </g>
-        <path d="M27 32l31-16 31 16v32L58 80 27 64z M27 32l31 16 31-16 M58 48v32"/>
-        <path stroke-width=".7" d="M35 36v32 M43 40v32 M51 44v32"/>
-        <path d="M5 56c1 9 25 13 57 6 26-6 46-16 49-24"/>
-        <circle cx="111" cy="38" r="2.5" fill="currentColor"/>
-      </svg>
-      <h1 id="model-name"></h1>
-      <div class="state">
-        <div class="track" aria-hidden="true"></div>
-        <span class="status" role="status">Loading 3D model</span>
-        <button type="button">Enter model <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="guide" role="group" aria-label="Model controls">
-        <div class="gesture">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="M6 12C-5 17 5 22 18 17S26 8 22 9m-.5-3L22 9l3 .8"/></svg>
-          <strong>Orbit</strong>
-          <span class="action"><span class="mouse">Click and drag</span><span class="touch">One-finger drag</span></span>
-        </div>
-        <div class="gesture">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M18 18l6.5 6.5M8.5 12h7M12 8.5v7"/></svg>
-          <strong>Zoom</strong>
-          <span class="action"><span class="mouse">Scroll</span><span class="touch">Pinch</span></span>
-        </div>
-        <div class="gesture">
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3v22M3 14h22M10 7l4-4 4 4M10 21l4 4 4-4M7 10l-4 4 4 4M21 10l4 4-4 4"/></svg>
-          <strong>Pan</strong>
-          <span class="action"><span class="mouse">${pan}</span><span class="touch">Two-finger drag</span></span>
-        </div>
-      </div>
-      <p></p>
-    </article>`;
-  root.querySelector("h1").textContent=title;
-  root.querySelector("p").textContent=detail[model];
+    <canvas aria-hidden="true"></canvas>
+    <header><h1></h1><span class="wait">Loading ${walk?"walkthrough":"3D model"}<i>.</i><i>.</i><i>.</i></span></header>
+    <footer><div class="row">${keys("mouse",mouse)}${keys("touch",touch)}<button type="button">Skip</button></div><div class="track" aria-hidden="true"><i></i></div></footer>
+    <p class="say" role="status">Loading ${walk?"walkthrough":"3D model"}</p>`;
+  const find=q=>root.querySelector(q),line=find(".track i"),canvas=find("canvas");
+  find("h1").textContent=title;
   document.body.append(host);
 
-  // Fast loads still leave enough time to read the controls. The visitor
-  // can enter immediately once the viewer reports its first rendered frame.
-  const started=performance.now();
-  const ready=()=>document.body.matches(".ready,[data-ready='yes']");
-  const observer=new MutationObserver(check);
-  let timer;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches,began=performance.now();
+  let seen=false;
+  try{seen=sessionStorage.getItem("arrive-"+model)==="1";sessionStorage.setItem("arrive-"+model,"1")}catch{}
+  // The full build plays once per visit. After that the same project comes together faster.
+  const speed=seen?2.1:1;
+  let teller=null,playing=false,failed=false,ready=false,gone=false,timer,worker=null,run=null;
+  const tell=message=>{if(teller)teller(message)};
+  const size=()=>({w:innerWidth,h:innerHeight});
+  function heard(message){
+    if(message.type==="start"){playing=true;canvas.className="on"}
+    if(message.type==="leave")dismiss();
+    if(message.type==="fail"){failed=true;canvas.remove();if(ready)dismiss()}
+  }
+  const plan={name:model,kind,still,speed,dpr:devicePixelRatio||1,url:base+model+".bin"+version,...size()};
+  if(!window.DecompressionStream)heard({type:"fail"});
+  else if(canvas.transferControlToOffscreen&&window.Worker){
+    try{
+      worker=new Worker(base+"player.js"+version);
+      worker.onmessage=event=>heard(event.data);
+      worker.onerror=()=>heard({type:"fail"});
+      const screen=canvas.transferControlToOffscreen();
+      worker.postMessage({...plan,canvas:screen},[screen]);
+      teller=message=>worker.postMessage(message);
+    }catch{heard({type:"fail"})}
+  }else{
+    const player=document.createElement("script");
+    player.src=base+"player.js"+version;
+    player.onerror=()=>heard({type:"fail"});
+    player.onload=async()=>{try{run=arrival(canvas,await openPieces(plan.url),{...plan,...size()},heard);teller=message=>run?.tell(message);if(ready)tell({ready:true})}catch{heard({type:"fail"})}};
+    document.head.append(player);
+  }
+  // The line follows the build, and the last stretch waits for the page itself.
+  line.animate([{transform:"scaleX(0)"},{transform:"scaleX(.9)"}],{duration:(still?2500:7200)/speed,fill:"forwards",easing:"cubic-bezier(.25,.1,.5,1)"});
+
   function dismiss(){
-    if(host.hasAttribute("data-leaving"))return;
+    if(gone)return;
+    gone=true;
     observer.disconnect();
     clearTimeout(timer);
-    document.removeEventListener("keydown",key);
+    removeEventListener("resize",resize);
+    document.removeEventListener("keydown",key,true);
+    const held=host.contains(document.activeElement);
     host.setAttribute("data-leaving","");
-    if(host.hasAttribute("data-ready") && root.activeElement)document.getElementById("stage")?.focus({preventScroll:true});
-    host.addEventListener("transitionend",()=>host.remove(),{once:true});
-    setTimeout(()=>host.remove(),370);
+    if(held||!walk)document.getElementById("stage")?.focus({preventScroll:true});
+    setTimeout(()=>{tell({stop:true});worker?.terminate();host.remove()},still?260:1000);
   }
+  function resize(){tell(size())}
   function key(event){
-    if(event.key==="Escape" || event.key==="Enter"){
-      event.preventDefault();
-      dismiss();
-    }
+    if(ready&&(event.key==="Escape"||event.key==="Enter")){event.preventDefault();event.stopPropagation();dismiss()}
   }
+  const cover=()=>document.querySelector("#load, #loading, #intro");
+  const opened=()=>{
+    if(!walk)return document.body.matches(".ready,[data-ready='yes']");
+    const old=document.querySelector("#load, #loading");
+    return document.body.dataset.ready==="yes"||!!old&&(old.hidden||old.classList.contains("gone")||old.style.opacity==="0");
+  };
   function check(){
-    if(ready()){
-      observer.disconnect();
-      clearTimeout(timer);
-      // On slower loads fade straight through, without flashing a button.
-      const remaining=2900-(performance.now()-started);
-      if(remaining<600)return dismiss();
-      host.setAttribute("data-ready","");
-      document.addEventListener("keydown",key);
-      host.addEventListener("click",dismiss,{once:true});
-      timer=setTimeout(dismiss,remaining);
-      return;
-    }
-    // Let each viewer show its own error, drawing link, or render fallback.
-    const status=document.querySelector("#intro #status, #load span");
-    if(document.body.classList.contains("gallery") || /could not|unavailable|webgl/i.test(status?.textContent||""))dismiss();
+    if(gone||ready)return;
+    // Let each page show its own error, drawing link, or fallback.
+    const old=cover(),words=old?.textContent||"";
+    if(document.body.dataset.ready==="error"||document.body.classList.contains("gallery")||/could not|unavailable|enable webgl/i.test(words))return dismiss();
+    if(!opened())return;
+    ready=true;
+    observer.disconnect();
+    host.setAttribute("data-ready","");
+    find(".say").textContent=walk?"Walkthrough ready":"3D model ready";
+    line.animate([{transform:"scaleX(1)"}],{duration:900,fill:"forwards",easing:"ease-out"});
+    clearTimeout(timer);
+    timer=setTimeout(dismiss,16000);
+    tell({ready:true});
+    if(failed)setTimeout(dismiss,Math.max(300,1500-(performance.now()-began)));
+    // The page is open but the pieces never arrived: do not keep anyone waiting.
+    else setTimeout(()=>setTimeout(()=>{if(!playing)dismiss()},500),4500);
   }
-  observer.observe(document.body,{attributes:true,attributeFilter:["class","data-ready"]});
-  document.addEventListener("DOMContentLoaded",()=>{
-    if(host.hasAttribute("data-leaving")||host.hasAttribute("data-ready"))return;
-    const message=document.querySelector("#intro #status, #load span");
-    if(message)observer.observe(message,{childList:true,subtree:true,characterData:true});
-    check();
-  },{once:true});
-  timer=setTimeout(dismiss,45000);
+  const observer=new MutationObserver(check);
+  observer.observe(document.documentElement,{attributes:true,subtree:true,childList:true,characterData:true,attributeFilter:["class","data-ready","hidden","style"]});
+  document.addEventListener("DOMContentLoaded",check,{once:true});
+  document.addEventListener("keydown",key,true);
+  addEventListener("resize",resize);
+  find("button").onclick=dismiss;
+  timer=setTimeout(dismiss,walk?120000:45000);
+  window.arriving=true;
 })();

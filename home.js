@@ -354,7 +354,7 @@ function showExperience(view) {
       img.className = "walk-preview";
       img.alt = "";
       img.decoding = "async";
-      img.src = "assets/preview/walk-" + project.slug + ".webp?v=106";
+      img.src = "assets/preview/walk-" + project.slug + ".webp?v=107";
       link.querySelector(".frame img").after(img);
     }
     link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");

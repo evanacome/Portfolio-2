@@ -9,6 +9,14 @@
       if (params.get("view") === "computation") location.replace("index.html#computations");
       // Linked projects, drawings and saved reading positions bypass the opening.
       if (params.has("view") || params.has("cover") || location.hash || history.state?.position) return;
+      // The opening film plays once per visit.
+      let seen = false;
+      try { seen = sessionStorage.getItem("intro") === "seen"; } catch {}
+      if (params.get("intro") === "reel" || (!seen && !params.has("intro"))) {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData)
+          document.documentElement.classList.add("reel-wait");
+        return;
+      }
       if (params.get("intro") !== "trace") return;
       // Keep the previous façade opening available at ?intro=trace.
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -40,9 +48,10 @@
   <script defer src="cover-pen.js?v=70"></script>
   <script defer src="signature.js?v=2"></script>
   <script defer src="projects.js?v=101"></script>
-  <script defer src="studies.js?v=90"></script>
+  <script defer src="studies.js?v=91"></script>
   <script defer src="cover-motion.js?v=92"></script>
-  <script defer src="home.js?v=108"></script>
+  <script defer src="home.js?v=109"></script>
+  <script defer src="intro.js?v=5"></script>
   <script defer src="study-colors.js"></script>
   <script defer src="axon-data.js?v=65"></script>
   <script defer src="computation.js?v=73"></script>
@@ -54,6 +63,7 @@
   <link rel="stylesheet" href="catalog.css?v=90">
   <link rel="stylesheet" href="refresh.css?v=101">
   <link rel="stylesheet" href="landing.css?v=101">
+  <link rel="stylesheet" href="intro.css?v=2">
   <script defer src="catalog.js?v=92"></script>
 </head>
 <body id="top">
@@ -84,7 +94,7 @@
           </button>
           <div id="triptych" role="group" aria-label="Project views and drawings">
             <button class="view" type="button"><img class="side" src="assets/preview/sana-nova-3-768.webp" srcset="assets/preview/sana-nova-3-768.webp 768w, assets/preview/sana-nova-3-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Inside the multistory greenhouse" style="object-position: 50% center" width="1900" height="1425" fetchpriority="high"></button>
-            <button class="view" type="button"><img src="assets/preview/sana-nova-street-loop-768.webp?v=100" srcset="assets/preview/sana-nova-street-loop-768.webp?v=100 768w, assets/preview/sana-nova-street-loop-1280.webp?v=100 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Walking along the street beneath the screened labs" style="object-position: 50% center" width="1280" height="1280" fetchpriority="high"></button>
+            <button class="view" type="button"><img src="assets/preview/sana-nova-overall-axon-768.webp" srcset="assets/preview/sana-nova-overall-axon-768.webp 768w, assets/preview/sana-nova-overall-axon-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Overall axonometric drawing of Sana Nova and its street" style="object-position: 38% center" width="1280" height="1280" fetchpriority="high"></button>
             <button class="view" type="button"><img class="side" src="assets/preview/sana-nova-1-768.webp" srcset="assets/preview/sana-nova-1-768.webp 768w, assets/preview/sana-nova-1-1280.webp 1280w" sizes="(max-width:760px) 76vw, min(40vw,66svh)" alt="Covered garden path beneath the research floors" style="object-position: 52% center" width="1900" height="1424" fetchpriority="high"></button>
             <button id="paired" type="button" disabled aria-haspopup="dialog" aria-label="Enlarge drawing">
               <img alt="">
@@ -127,6 +137,10 @@
         </div>
       </section>
       <div class="lower"></div>
+      <a class="scroll-cue" href="#catalog" aria-label="Scroll down to the projects">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="22" cy="22" r="20" stroke-width="1"/><path d="M22 13v18m-7-7 7 7 7-7"/></svg>
+        <span aria-hidden="true">Scroll for projects</span>
+      </a>
     </div>
 
     <section id="catalog" aria-labelledby="catalog-heading" data-open="models">

@@ -79,7 +79,7 @@ reset.onclick = () => {
 // Numbers reference gallery views. Named renders are exclusive to the cover.
 const spreads = {
   "velare":       [[3, 32], [2, 48], ["theatre-steps", 48, "Velare’s entrance and theatre steps in sunlight"]],
-  "sana-nova":    [[3, 50], ["street-loop", 50, "The street edge in late sun, with the screened labs above"], [1, 52]],
+  "sana-nova":    [[3, 50], ["overall-axon", 38, "Overall axonometric drawing of Sana Nova and its street"], [1, 52]],
   "wave-station": [[3, 52], [1, 50], [4, 48]],
   "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
@@ -159,7 +159,7 @@ window.addEventListener("resize", fitHeadline);
 
 // One short, silent walk plays over its own first frame. The still remains
 // for reduced motion, data saving, slow connections and every transition.
-const loops = {"sana-nova": {view:1, file:"assets/motion/sana-nova-street"}};
+const loops = {};
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const loopButton = document.getElementById("loop-toggle");
 let loop = null, loopStopped = false, loopVisible = true;

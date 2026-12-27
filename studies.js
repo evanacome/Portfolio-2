@@ -24,7 +24,7 @@ const studies = {
     question: "How can a research center keep its garden open to the neighborhood?",
     cover: [
       ["Greenhouse", plate("sana-nova-8", "End elevation", "The greenhouse is visible through a break in the screen, with planting beds stacked behind the glass.", 9, "Greenhouse")],
-      ["Street edge", pairedDrawings.sanaSite],
+      ["Street edge", plate("sana-nova-7", "Long elevation", "The screened labs lift off the ground, leaving the garden open to the street below.", 9, "Perforated screen")],
       ["Garden path", plate("sana-nova-10", "Landscape section", "As the ground falls away, the floor of the lab becomes a canopy over the public path.", 10, "Entry garden")]
     ],
     drawings: previewCrop(pairedDrawings.sanaSite, 46, 50, 117),

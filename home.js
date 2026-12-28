@@ -84,7 +84,7 @@ const spreads = {
   "wave-station": [[3, 52], ["park-walk", 42, "Drawing of the park walk beneath Limen Station’s canopy"], [4, 48]],
   "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
-  "water-cherry": [["bath-garden", 45, "The garden seen from the timber-lined bath"], [2, 51], [3, 49]]
+  "water-cherry": [["bath-garden", 45, "The garden seen from the timber-lined bath"], ["garden-view", 50, "Drawing of the Water Cherry House in its garden, with pools and cherry trees"], [3, 49]]
 };
 // The cover has its own project order.
 const coverOrder = ["sana-nova", "wave-station", "velare", "catasta", "water-cherry"];

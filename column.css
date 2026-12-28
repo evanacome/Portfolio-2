@@ -35,10 +35,33 @@ body.in-column {overflow:auto; background:#fff}
 #column li strong {font-weight:500; font-size:18px; letter-spacing:-.04em; white-space:nowrap}
 #column li span {font-size:14px; color:#62625e; text-align:right; line-height:1.2}
 #column .front {padding-bottom:40px}
+#reader #column .as-book {display:inline-flex; align-items:center; min-height:44px; margin-top:14px; padding:0; border:0; background:none; color:#171816; font-size:16px; letter-spacing:-.02em; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.28em}
+#reader #column .front .as-book {margin-left:var(--side)}
 .plate-zoom {width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#fff}
-.plate-zoom .pane {width:100%; height:100%; overflow:auto; display:flex}
+.plate-zoom .pane {width:100%; height:100%; overflow:auto; display:flex; overscroll-behavior:contain}
 .plate-zoom img {margin:auto; flex:none; max-width:none; height:auto}
-.plate-zoom .close {position:fixed; right:14px; top:14px; min-height:44px; padding:0 18px; background:#171816; color:#fff; font-size:15px}
+.plate-zoom .close {position:fixed; right:12px; top:12px; width:46px; height:46px; min-height:0; padding:0; border-radius:50%; background:#171816; color:#fff}
+.plate-zoom .tip {position:fixed; left:0; right:0; bottom:22px; margin:0; text-align:center; font-size:14px; color:#62625e; pointer-events:none; animation:tip-out .5s 2.4s forwards}
+@keyframes tip-out {to {opacity:0}}
+/* Book on a phone held upright: full width pages and a way back. */
+.book-strip, #book-contents .phone-only {display:none}
+.phone-book .book-strip {display:flex; justify-content:space-between; align-items:center; min-height:48px; padding:0 clamp(14px,4.8vw,28px); font-size:15px; letter-spacing:-.02em; background:#fff; border-bottom:1px solid #dadbd7}
+#reader .book-strip button {min-height:44px; padding:0; border:0; background:none; font-size:15px; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.28em}
+.book-strip span {color:#62625e; font-size:14px}
+body.phone-book #reader {grid-template-rows:auto minmax(0,1fr) auto}
+body.phone-book:not(.has-project) #reader {grid-template-rows:auto auto minmax(0,1fr) auto}
+.phone-book #format, .phone-book #expand {display:none !important}
+/* Book on a phone held sideways: the pages take the whole screen. */
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse) {
+  body.reading.has-project {--bar-height:0px}
+  body.reading .project-bar, body.reading .book-head {display:none !important}
+  body.reading:not(.has-project) #reader {grid-template-rows:minmax(0,1fr) auto}
+  body.reading #book-stage {margin-top:0 !important}
+  body.reading .book-foot {min-height:44px; padding-block:0}
+  #reader #format, #reader #expand {display:none !important}
+  #book-contents .phone-only {display:inline}
+  .toc-links {flex-wrap:wrap}
+}
 /* The cover and back page sit alone on the table. */
 .leaf.nothing {background:none}
 #reader .leaf.nothing::after {content:none}

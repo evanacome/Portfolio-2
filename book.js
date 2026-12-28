@@ -1,3 +1,12 @@
+// Shown under the opening page of each book, where the printed credits are small.
+const projectCredits = {
+  "sana-nova": "Master’s Studio Design Award. With Carly Ly-Hang and Alex Montgomery.",
+  velare: "Design Excellence Award. With Danielle Heckler.",
+  paramorphic: "Design Excellence Award for Aesthetic & Craft Merit. With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui.",
+  "wave-station": "A proposal for Charlotte Gateway Station.",
+  catasta: "Single-room occupancy housing in Wilmore, Charlotte.",
+  "water-cherry": "Case study of a house by Kengo Kuma."
+};
 function projectPages(work) {
   const pages = [], sections = [];
   const spreads = [];
@@ -6,7 +15,7 @@ function projectPages(work) {
     spreads.push({start: pages.length, heading, note, figures});
     for (const leaf of pair) {
       const alt = work.title + ", page " + (pages.length+1) + ", " + (leaf.label || heading);
-      pages.push({...leaf, alt, heading, note});
+      pages.push({...leaf, alt, heading, note, credits: pages.length < 2 ? projectCredits[work.slug] : ""});
     }
   }
   return {pages, sections, spreads};
@@ -109,8 +118,9 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
   // Keep the sheet edges on whole pixels, including where a drawing crosses the spine.
   function size() {
     const w = viewport.clientWidth, h = viewport.clientHeight;
-    const gap = w < 620 ? 16 : 32;
-    const margin = w < 720 ? 14 : Math.min(110, w * .059);
+    // Phones give the page all of the width they have.
+    const gap = h < 420 ? 10 : w < 620 ? 16 : 32;
+    const margin = count === 1 && w < 520 ? 0 : w < 720 ? 14 : Math.min(110, w * .059);
     const ratio = count === 1 && compact.matches ? (pages[page].portraitRatio || 22/17) : 22/17;
     width = Math.max(1, Math.floor(Math.min((w-2*margin)/count, (h-gap)*ratio)));
     height = Math.round(width/ratio);
@@ -130,7 +140,7 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
       const link = document.createElement("a");
       link.className = "book-qr";
       [link.style.left, link.style.top, link.style.width, link.style.height] = box.map(n => n + "%");
-      link.href = href || (view ? (work ? projectLink(work) + "&page=" + (offset+1) : "") + "#" + view : "#" + target);
+      link.href = href || (view ? (work ? projectLink(work, "page=" + (offset+1)) : "") + "#" + view : "#" + target);
       link.setAttribute("aria-label", label);
       link.title = label;
       leaf.append(link);
@@ -144,7 +154,8 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
     paper.replaceChildren(openSheet(page, "left"));
     if (count === 2) paper.append(openSheet(page+1, "right"));
     $("story-name").textContent = (count === 1 && pages[page].label) || pages[page].heading;
-    $("story-note").textContent = (count === 1 && pages[page].singleNote) || pages[page].note;
+    // The opening page already prints its paragraph. Show the award and team there instead.
+    $("story-note").textContent = pages[page].credits || (count === 1 && pages[page].singleNote) || pages[page].note;
     const shown = pages.slice(page, page+count).filter(leaf => !leaf.blank).map(leaf => pad(numbered ? leaf.number : pages.indexOf(leaf)+1));
     $("folio").textContent = shown.join(" & ") + " / " + pad(numbered || pages.length);
     paper.classList.toggle("half-left", count === 2 && !!pages[page+1].blank);
@@ -358,7 +369,10 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
     else size();
   });
   resize.observe(viewport);
-  return { go, setVisible(value, start = page) {
+  return { go,
+    get number() { return pages[page].number ?? pages[page+1]?.number ?? 0; },
+    turnTo(number) { go(Math.max(0, pages.findIndex(leaf => leaf.number === number))); },
+    setVisible(value, start = page) {
     visible = value;
     if (contents.open) contents.close();
     if (visible) go(start);

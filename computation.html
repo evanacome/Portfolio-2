@@ -3,27 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Project pages embed this page to show one study. Any other visit goes to
+    // the Computation section on the home page, so there is only one of them.
+    if (window === parent) {
+      const study = new URLSearchParams(location.search).get("study") || (location.hash === "#paramorphic-weave" ? "paramorphic" : "");
+      const page = {"sana-nova":"sana-nova", "wave-station":"limen-station", velare:"velare", paramorphic:"paramorphic"}[study];
+      location.replace(page ? page + ".html#computation" : "index.html#computations");
+    }
+  </script>
   <title>Computation | Evan Acome</title>
   <meta name="description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte and architectural intern at Cline Design Associates.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://evanacome.github.io/Portfolio-2/">
-  <meta property="og:title" content="Evan Acome | Architecture Portfolio">
-  <meta property="og:description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte. Read the drawings, turn each building in 3D or walk through it.">
-  <meta property="og:image" content="https://evanacome.github.io/Portfolio-2/assets/share.jpg">
+  <meta property="og:url" content="https://evanacome.github.io/Portfolio-2/computation.html">
+  <meta property="og:title" content="Computation | Evan Acome">
+  <meta property="og:description" content="Rules and curves behind six projects by Evan Acome. Drag a point and the station roof changes shape.">
+  <meta property="og:image" content="https://evanacome.github.io/Portfolio-2/assets/share/computation.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Architecture Portfolio by Evan Acome, with project drawings between curtain lines">
+  <meta property="og:image:alt" content="The roof of Limen Station drawn as a grid">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="portfolio.css?v=51">
+  <link rel="stylesheet" href="portfolio.css?v=110">
   <link rel="stylesheet" href="studies.css?v=40">
   <link rel="stylesheet" href="axon.css?v=40">
   <link rel="stylesheet" href="signature.css">
-  <script defer src="journey.js?v=65"></script>
+  <script defer src="journey.js?v=110"></script>
   <script defer src="cover-pen.js?v=51"></script>
-  <script defer src="signature.js?v=2"></script>
-  <script defer src="projects.js?v=102"></script>
-  <script defer src="studies.js?v=91"></script>
+  <script defer src="signature.js?v=110"></script>
+  <script defer src="projects.js?v=110"></script>
+  <script defer src="studies.js?v=110"></script>
   <script defer src="study-colors.js"></script>
   <script defer src="axon-data.js?v=65"></script>
   <script defer src="axon-ink.js?v=48"></script>
@@ -36,8 +45,8 @@
   <script defer src="process-ink.js?v=60"></script>
   <script defer src="study-keys.js?v=59"></script>
   <script defer src="experiments.js?v=59"></script>
-  <script defer src="axon.js?v=65"></script>
-  <script defer src="computation.js?v=74"></script>
+  <script defer src="axon.js?v=110"></script>
+  <script defer src="computation.js?v=110"></script>
   <link rel="stylesheet" href="navigation.css?v=101">
   <script defer src="navigation.js?v=90"></script>
   <link rel="stylesheet" href="experiments.css?v=60">

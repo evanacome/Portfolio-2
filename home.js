@@ -36,8 +36,8 @@ function setView(n) {
   document.getElementById("study-note").textContent = sheet?.note || study.question;
   field("model").href = studyModel(current, sheet);
   field("walk").hidden = !walkthroughs[current.slug];
-  field("walk").href = projectLink(current) + "&from=walkthroughs#walkthrough";
-  field("portfolio").href = projectLink(current) + (sheet ? "&page=" + sheet.page : "") + "#portfolio";
+  field("walk").href = projectLink(current, "from=walkthroughs") + "#walkthrough";
+  field("portfolio").href = projectLink(current, sheet ? "page=" + sheet.page : "") + "#portfolio";
 }
 
 // Settle any earlier gesture before handling a new one. A slow decode must
@@ -323,7 +323,7 @@ const experiences = projects.map(project => {
   link.className = "work";
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=103" alt="" width="1000" height="1562" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=104" alt="" width="1000" height="1562" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
@@ -358,7 +358,7 @@ function showExperience(view) {
       img.src = "assets/preview/walk-" + project.slug + ".webp?v=108";
       link.querySelector(".frame img").after(img);
     }
-    link.href = projectLink(project) + (walking ? "&from=walkthroughs#walkthrough" : "&from=models#model");
+    link.href = projectLink(project, walking ? "from=walkthroughs" : "from=models") + (walking ? "#walkthrough" : "#model");
     link.setAttribute("aria-label",walking ? "Walk through " + project.title : "Explore " + project.title + " in 3D");
     caption.textContent = walking ? walk : project.type;
   }

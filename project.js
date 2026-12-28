@@ -1,4 +1,4 @@
-const slug = new URLSearchParams(location.search).get("work") || "sana-nova";
+const slug = document.documentElement.dataset.work || new URLSearchParams(location.search).get("work") || "sana-nova";
 const project = projects.find(item => item.slug === slug);
 const el = id => document.getElementById(id);
 
@@ -21,7 +21,7 @@ function renderProject() {
   let start=saved?.page??(Number.isSafeInteger(startsAt)&&startsAt>0?startsAt-1:0);
   let page=start,view,frame=null;
   const book=createBook(project,next,i=>{page=i});
-  const column=createColumn({books:[project],next,start:start+1});
+  const column=createColumn({books:[project],next,start:start+1,reader:book});
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   const tabs=new Map([["portfolio",el("to-book")],["model",el("model")]]);

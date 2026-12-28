@@ -51,7 +51,7 @@ const studyLines={
   velare:"We turned the theater curtain toward the street. Six points pull its folds open at the balconies.",
   "the-rise":"Tubes trace the mountain profile. One curve spaces them around a place to sit.",
   paramorphic:"Straight threads between tilted timbers read as a curve. Each timber turns 10° from the last.",
-  "designed-friction":"The orange frames line up from one eye position. Step aside and the view slips apart."
+  "designed-friction":"The frames line up from one eye position. Step aside and the view slips apart."
 };
 const entries=computationWorks.map((project,index)=>{
   const drawing=assemblies[project.slug],card=document.createElement("article");

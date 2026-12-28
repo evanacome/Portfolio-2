@@ -1,10 +1,10 @@
 "use strict";
 // Phones read the portfolio as one column. The drawings are cropped from the
 // printed sheets, and the captions are real text at a comfortable size.
-function createColumn({books, next, front = false, start = 0}) {
+function createColumn({books, next, front = false, start = 0, reader}) {
   const phone = matchMedia("(max-width:760px) and (orientation:portrait)");
   const room = document.getElementById("column");
-  let visible = false, built = false, printed = false;
+  let visible = false, built = false, printed = false, on = false, place = 0;
   const make = (tag, name, text) => {
     const node = document.createElement(tag);
     if (name) node.className = name;
@@ -46,28 +46,51 @@ function createColumn({books, next, front = false, start = 0}) {
   document.body.append(viewer);
   viewer.onclick = event => { if (event.target.closest(".close")) viewer.close(); };
   function enlarge(src, alt, ratio) {
-    const close = make("button", "close", "Close");
+    const close = make("button", "close");
+    close.setAttribute("aria-label", "Close drawing");
     const pane = make("div", "pane");
     const img = new Image();
     img.alt = alt;
     img.src = src;
-    img.style.width = Math.max(innerWidth * 1.9, innerHeight * .8 * ratio) + "px";
+    // Open with the whole drawing in view. A tap moves closer to that spot.
+    let near = false;
+    const fit = () => Math.min(innerWidth, innerHeight * .94 * ratio);
+    const size = () => { img.style.width = fit() * (near ? 2.5 : 1) + "px"; };
+    img.onclick = event => {
+      const box = img.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
+      near = !near;
+      viewer.querySelector(".tip")?.remove();
+      size();
+      pane.scrollLeft = x * img.offsetWidth - pane.clientWidth / 2;
+      pane.scrollTop = y * img.offsetHeight - pane.clientHeight / 2;
+    };
+    viewer.resized = size;
+    size();
+    const tip = make("p", "tip", "Tap to zoom");
     pane.append(img);
-    viewer.replaceChildren(pane, close);
+    viewer.replaceChildren(pane, tip, close);
     viewer.setAttribute("aria-label", alt);
     viewer.showModal();
-    img.decode().catch(() => {}).then(() => {
-      pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
-      pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
-    });
+  }
+
+  window.addEventListener("resize", () => { if (viewer.open) viewer.resized?.(); });
+
+  function bookButton(text) {
+    const button = make("button", "as-book", text);
+    button.type = "button";
+    button.onclick = () => { printed = true; update(); };
+    return button;
   }
 
   function chapter(work) {
     const section = make("section", "chapter");
     section.id = "read-" + work.slug;
-    projectPages(work).spreads.forEach(({start, heading, note, figures}, i, all) => {
+    const {spreads, pages: sheets} = projectPages(work);
+    spreads.forEach(({start, heading, note, figures}, i, all) => {
       const part = make("div", "part");
       part.dataset.page = start + 1;
+      part.dataset.number = sheets[start].number;
       const pictures = figures.flatMap(item => {
         if (!item.set) return [picture(item, heading)];
         const set = make("div", "set");
@@ -78,6 +101,7 @@ function createColumn({books, next, front = false, start = 0}) {
         const title = make("header", "opener");
         title.append(make(front ? "h2" : "h1", "", work.title), make("p", "", work.type),
           make("p", "lead", note));
+        if (!front) title.append(bookButton("View as a book"));
         part.append(title, ...pictures);
       } else {
         part.append(make("h3", "", heading), make("p", "", note), ...pictures);
@@ -113,7 +137,7 @@ function createColumn({books, next, front = false, start = 0}) {
         item.append(link);
         list.append(item);
       });
-      cover.append(img, list);
+      cover.append(img, list, bookButton("View as a book"));
       room.append(cover);
     }
     room.append(...books.map(chapter));
@@ -123,10 +147,6 @@ function createColumn({books, next, front = false, start = 0}) {
     const save = action("downloads/Evan-Acome-Portfolio.pdf", "Download the portfolio");
     save.download = "";
     end.append(save);
-    const pages = make("button", "", "See the printed pages");
-    pages.type = "button";
-    pages.onclick = () => { printed = true; update(); };
-    end.append(pages);
     room.append(end);
     if (start > 1 && !front) {
       const part = [...room.querySelectorAll(".part")].filter(item => Number(item.dataset.page) <= start).at(-1);
@@ -134,11 +154,44 @@ function createColumn({books, next, front = false, start = 0}) {
     }
   }
 
+  // The book and the column follow each other, so turning the phone sideways
+  // and back keeps the reader on the same drawing.
+  const parts = () => [...room.querySelectorAll(".part")];
+  function follow() {
+    if (!on) return;
+    const line = innerHeight * .4;
+    const part = parts().filter(item => item.getBoundingClientRect().top <= line).at(-1);
+    place = part && !(front && scrollY < innerHeight * .5) ? Number(part.dataset.number) : 0;
+  }
+  window.addEventListener("scroll", follow, {passive: true});
+  function scrollToPlace(number) {
+    const all = parts(), part = all.filter(item => Number(item.dataset.number) <= number).at(-1);
+    if (part && (front || part !== all[0])) part.scrollIntoView({behavior: "instant"});
+    else window.scrollTo({top: 0, behavior: "instant"});
+  }
+
+  // A way back from the book on a phone held upright.
+  const strip = make("div", "book-strip");
+  const back = make("button", "", "Scrolling view");
+  back.type = "button";
+  back.onclick = () => { printed = false; update(); };
+  strip.append(back, make("span", "", "Turn sideways for two pages"));
+  document.getElementById("book-stage").before(strip);
+
   function update() {
-    const on = visible && phone.matches && !printed;
+    const was = on;
+    on = visible && phone.matches && !printed;
     document.body.classList.toggle("in-column", on);
+    document.body.classList.toggle("phone-book", visible && phone.matches && printed);
     room.hidden = !on;
     if (on && !built) build();
+    else if (on && !was && reader) {
+      const number = reader.number;
+      requestAnimationFrame(() => scrollToPlace(number));
+    } else if (was && !on && visible) {
+      reader?.turnTo(place || 1);
+      window.scrollTo({top: 0, behavior: "instant"});
+    }
   }
   phone.addEventListener("change", update);
   return {setVisible(value) { visible = value; update(); }};

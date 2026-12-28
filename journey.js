@@ -4,6 +4,8 @@
 const journey=(()=>{
   const key="ea-navigation";
   const page=location.pathname.split("/").pop()||"index.html";
+  const works="sana-nova|limen-station|velare|catasta|paramorphic|water-cherry";
+  const isProject=new RegExp("^(?:project|"+works+")\\.html$");
   const previous=history.state?.position;
   const archive=[];
   let origin=history.state?.originView;
@@ -27,7 +29,7 @@ const journey=(()=>{
     if(page==="computation.html"||document.querySelector("#axon[open]"))return "Computation";
     if(page==="studies.html")return "Studies";
     if(page==="extra-work.html")return "Studies";
-    if(page==="project.html")return document.body.classList.contains("collection")?"Full Portfolio":"Project";
+    if(isProject.test(page))return document.body.classList.contains("collection")?"Full Portfolio":"Project";
     // Two sections can share a viewport. Return to the one that opened the link.
     const names={about:"About",projects:"Projects",computations:"Computation",models:"Immersive",cv:"CV"};
     if(link?.closest(".masthead,#site-menu"))return "Home";
@@ -36,7 +38,7 @@ const journey=(()=>{
   function prepare(href,link){
     const dest=new URL(href,location.href);
     if(dest.pathname===location.pathname&&dest.search===location.search)return;
-    if(!/\/(?:extra-book|project|extra-work|studies|computation)\.html$/.test(dest.pathname)||dest.origin!==location.origin)return;
+    if(!new RegExp("/(?:extra-book|project|extra-work|studies|computation|"+works+")\\.html$").test(dest.pathname)||dest.origin!==location.origin)return;
     keep();
     try{
       sessionStorage.setItem(key,JSON.stringify({to:dest.href,time:Date.now(),origin:{label:label(link),href:location.href}}));

@@ -193,13 +193,14 @@ h2 { font-size: var(--head); font-weight: 600; letter-spacing: -.064em; line-hei
 #cv {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,2.17fr);
-  grid-template-areas: "title experience" "skills research" "skills work" "skills awards";
+  grid-template-areas: "title experience" "skills education" "skills research" "skills work" "skills awards";
   gap: clamp(30px,2.6vw,44px) 4vw;
   align-items: start;
 }
 #cv-title { grid-area: title; font-size:calc(var(--head) * .8); color:#373735; font-weight:500; }
 #cv .cv-experience { grid-area: experience; }
 #cv .cv-skills { grid-area: skills; }
+#cv .cv-education { grid-area: education; }
 #cv .cv-research { grid-area: research; }
 #cv .accomplishments { grid-area: work; }
 #cv .honors { grid-area: awards; }
@@ -273,7 +274,7 @@ dialog p { color: var(--grey); font-size: 15px; }
   .section-head { margin-bottom: 25px; }
   .switch { gap: 15px; }
   .bio { display: block; }
-  #cv { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "experience" "skills" "research" "work" "awards"; }
+  #cv { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "experience" "education" "skills" "research" "work" "awards"; }
   .portraits { width: min(91%, 368px); margin: 28px auto 36px; }
   .bio-text { max-width: none; }
 }

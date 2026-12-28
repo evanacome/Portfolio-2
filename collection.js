@@ -38,6 +38,7 @@ function openCollection() {
   const workIndex = document.querySelector(".toc-links a");
   workIndex.href = "studies.html";
   workIndex.textContent = "Studies";
+  byId("toc-model").remove();
   byId("following").href = "index.html";
   byId("following").textContent = "Home";
 
@@ -53,7 +54,7 @@ function openCollection() {
       byId("book-name").textContent = work?.title || "Portfolio";
       byId("book-gallery").hidden = byId("book-model").hidden = !work;
       if (work) {
-        byId("book-gallery").href = projectLink(work) + "&page=" + (offset + 1);
+        byId("book-gallery").href = projectLink(work, "page=" + (offset + 1));
         byId("book-model").href = projectLink(work) + "#model";
       }
       const hash = "#" + (number || pages[index+1]?.number || 1);
@@ -61,7 +62,7 @@ function openCollection() {
     }
   });
   const column = createColumn({
-    front: true, start: Number(location.hash.slice(1)) || 0,
+    front: true, reader, start: Number(location.hash.slice(1)) || 0,
     books: ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry"]
       .map(slug => projects.find(project => project.slug === slug))
   });

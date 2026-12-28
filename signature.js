@@ -27,7 +27,7 @@
         </div>
         <div class="signature-links">
           <button type="button" class="restore">Restore original</button>
-          <a href="project.html?work=velare&amp;page=4">View project</a>
+          <a href="velare.html?page=4">View project</a>
         </div>
       </div>
     </div>`;

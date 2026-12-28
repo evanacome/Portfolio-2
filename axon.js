@@ -528,7 +528,7 @@ const openAssembly=(()=>{
     replay.textContent=spec.kind==="timber"&&!reduced.matches?"Full cycle":"Replay";
     q("#axon-state").textContent=work.slug==="wave-station"?"Axonometric view":spec.tower?"Façade drawing":"Line drawing";
     dialog.classList.toggle("tower-view",!!spec.tower);
-    q("#axon-book").href=work.book?work.link:projectLink(work)+"&page="+studies[work.slug].computation.page;
+    q("#axon-book").href=work.book?work.link:projectLink(work,"page="+studies[work.slug].computation.page);
     q("#axon-book").textContent=work.book?work.linkText:"Project Book";
     q("#axon-sheet").textContent=work.book?(work.slug==="the-rise"?"Memorial book":"Room studies"):"Original drawing";
     drawing.hidden=!spec.kind;

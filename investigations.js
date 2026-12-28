@@ -5,11 +5,11 @@
   // Each image carries its own observation. The cover can be any image in the study.
   const items = [
     {
-      name:"A curtain on Tryon", source:"Velare", tags:["Drawings","Research"], medium:"Interactive drawing",
+      name:"A curtain on Tryon", date:"Spring 2025", source:"Velare", tags:["Drawings","Research"], medium:"Interactive drawing",
       cover:"assets/velare-linework.png", ratio:1.32, lab:true
     },
     {
-      name:"Designed Friction", source:"Diploma research", tags:["Research","Drawings"], medium:"Perspective drawing",
+      name:"Designed Friction", date:"Ongoing", source:"Diploma research", tags:["Research","Drawings"], medium:"Perspective drawing",
       ratio:.75, process:"One-point perspective studies in Illustrator",
       images:[
         [room(1),"Classroom · Procession","What makes someone slow down at the threshold? I broke the floor into a sequence of orange planes and drew them toward a single vanishing point."],
@@ -58,8 +58,8 @@
       ]
     },
     {
-      name:"Timber and tension", source:"Paramorphic", tags:["Fabrication","Built Work"], medium:"Full-scale tests", ratio:1.16, coverIndex:1,
-      process:"Design-build studio · Fall 2025", link:"project.html?work=paramorphic&view=study#model", action:"Explore the 3D studies",
+      name:"Timber and tension", date:"Fall 2025", source:"Paramorphic", tags:["Fabrication","Built Work"], medium:"Full-scale tests", ratio:1.16, coverIndex:1,
+      process:"Design-build studio · Fall 2025", link:"paramorphic.html?view=study#model", action:"Explore the 3D studies",
       images:[
         [drawing("paramorphic-4"),"Testing at full scale","Working with the frames at full scale let us check them against a body in motion. Could someone sit, reach or demonstrate an experiment?"],
         [drawing("paramorphic-3"),"Four families","We tested variations for seating, demonstration, display and shade."],
@@ -77,8 +77,8 @@
       ]
     },
     {
-      name:"Light along the garden", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", tags:["Drawings","Academic"], medium:"Sun and section", ratio:1.05,
-      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery", link:"project.html?work=sana-nova&page=13",
+      name:"Light along the garden", date:"Fall 2026", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", tags:["Drawings","Academic"], medium:"Sun and section", ratio:1.05,
+      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery · Fall 2026", link:"sana-nova.html?page=13",
       images:[
         [drawing("sana-nova-17"),"Solstice","The sun path traces the exposure of the two wings around a garden that stays open to the neighborhood."],
         [drawing("sana-nova-11"),"Growing in section","Planting beds rise up the south wall, carrying the garden to the research floors."],
@@ -99,6 +99,7 @@
     const work=extraProjects.find(p=>p.id===item.id);
     item.link=bookLinkFor(work.id);
     item.action="Project Book";
+    item.date=work.term;
     item.process=[work.place,work.term,work.credit].join(" · ");
     views[work.id].forEach((caption,i)=>{
       const url=extra(work.id+"-"+(i+1));
@@ -110,13 +111,39 @@
   const archive = get("archive"), viewer = get("study-reader");
   const area = viewer.querySelector(".study-image"), image = area.firstElementChild;
   const picks = get("picks");
-  const observer = new ResizeObserver(entries => {
-    // Measure the real captions as well as the artwork, including wrapped labels.
-    for (const entry of entries) {
-      const card = entry.target;
-      card.style.gridRowEnd = "span " + Math.ceil(card.offsetHeight/4);
-    }
-  });
+  // Give every card a column so that the columns end as level as they can.
+  // The first card of each column keeps its place at the top of the page.
+  let arranging = 0;
+  function arrange() {
+    arranging = 0;
+    const cards = [...archive.children].filter(card => !card.hidden);
+    const columns = getComputedStyle(archive).gridTemplateColumns.split(" ").length;
+    const spans = cards.map(card => Math.ceil(card.offsetHeight / 4));
+    const totals = Array(columns).fill(0), chosen = [];
+    let best = Infinity, layout = null;
+    (function place(i) {
+      if (i === cards.length) {
+        const gap = Math.max(...totals) - Math.min(...totals);
+        if (gap < best) { best = gap; layout = [...chosen]; }
+        return;
+      }
+      const only = i < columns ? i : -1;
+      for (let c = 0; c < columns; c++) {
+        if (only >= 0 && c !== only) continue;
+        totals[c] += spans[i]; chosen[i] = c;
+        place(i + 1);
+        totals[c] -= spans[i];
+      }
+    })(0);
+    const next = Array(columns).fill(1);
+    cards.forEach((card, i) => {
+      const c = layout[i];
+      card.style.gridArea = next[c] + " / " + (c + 1) + " / span " + spans[i] + " / span 1";
+      next[c] += spans[i];
+    });
+  }
+  const later = () => { arranging ||= requestAnimationFrame(arrange); };
+  const observer = new ResizeObserver(later);
   for (const item of items) {
     const card=document.createElement("article");
     card.className="specimen";
@@ -127,7 +154,7 @@
     picture.src=item.cover || item.images[item.coverIndex||0][0];
     picture.parentElement.style.aspectRatio=item.ratio;
     card.querySelector(".specimen-name").textContent=item.id?item.source:item.name;
-    card.querySelector(".specimen-medium").textContent=item.id?item.name:item.medium;
+    card.querySelector(".specimen-medium").textContent=[item.id?item.name:item.medium,item.date].filter(Boolean).join(" · ");
     if (item.lab) trigger.dataset.velare="";
     else trigger.onclick=()=>open(item);
     if(item.id){
@@ -151,6 +178,7 @@
     filters.forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
     select.selectedIndex=i;
     items.forEach((item,n)=>archive.children[n].hidden=i!==0&&!item.tags.includes(button.textContent));
+    later();
   });
   if (location.hash === "#geometry") filters.find(button => button.textContent === "Drawings")?.click();
   let study, at, touch;

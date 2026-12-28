@@ -3,7 +3,7 @@
 const projects = [
   {
     slug: "sana-nova", title: "Sana Nova", type: "Health research center",
-    context: "Charlotte, NC", focus: "56%",
+    context: "Charlotte, NC · Fall 2026", focus: "56%",
     credit: "ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery",
     text: "A garden path runs beneath the research floors at Sana Nova. Beside The Pearl, the building brings laboratories for medicinal plants together with a multistory greenhouse. The sloping ground remains open to the neighborhood.",
     views: [
@@ -88,8 +88,13 @@ function asset(project, index = 0, variant = "") {
   return "assets/" + project.slug + "-" + (index + 1) + variant + ".webp" + version;
 }
 
-function projectLink(project) {
-  return "project.html?work=" + encodeURIComponent(project.slug);
+// Each project has its own page, so a shared link shows that project's picture.
+// The pages are copies of project.html made by tools/project-pages.py.
+function projectPage(slug) {
+  return (slug === "wave-station" ? "limen-station" : slug) + ".html";
+}
+function projectLink(project, query = "") {
+  return projectPage(project.slug) + (query && "?" + query);
 }
 // One entry per playable walk, named for the view in its eye-level preview.
 const walkthroughs = {

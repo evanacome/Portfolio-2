@@ -83,9 +83,8 @@ const studies = {
 };
 
 function studyModel(work, sheet) {
-  let base = projectLink(work);
-  if(sheet?.moment)base+=sheet.moment==="studies"?"&view=study":"&moment="+encodeURIComponent(sheet.moment);
-  return base+"#model";
+  const query = !sheet?.moment ? "" : sheet.moment === "studies" ? "view=study" : "moment=" + encodeURIComponent(sheet.moment);
+  return projectLink(work, query) + "#model";
 }
 
 // One full-resolution viewer serves both the three cover drawings and the six index studies.
@@ -117,7 +116,7 @@ function showPlate(n) {
   reader.querySelector("#plate-project").textContent = work.title;
   reader.querySelector("#plate-title").textContent = sheet.title;
   reader.querySelector("#plate-caption").textContent = sheet.note;
-  reader.querySelector("#plate-book").href = projectLink(work) + "&page=" + sheet.page;
+  reader.querySelector("#plate-book").href = projectLink(work, "page=" + sheet.page);
   reader.querySelector("#plate-model").href = studyModel(work, sheet);
   print.alt = label;
   print.classList.toggle("fine-lines", sheet.src.endsWith(".png"));

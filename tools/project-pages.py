@@ -3,7 +3,7 @@ that project's own picture and title. Run it from the site folder after any
 change to project.html:  python3 tools/project-pages.py"""
 import html, pathlib, re
 
-SITE = "https://evanacome.github.io/Portfolio-2/"
+SITE = "https://evanacome.com/"
 PAGES = {
     "sana-nova": ("sana-nova", "Sana Nova", "A health research center in Charlotte. Two lab wings rise above a public garden, and a path through medicinal plants leads to the greenhouse."),
     "limen-station": ("wave-station", "Limen Station", "A proposal for Charlotte Gateway Station. A crossing between Third Ward and Uptown widens into a station hall beside a public park."),

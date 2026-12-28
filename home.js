@@ -323,7 +323,7 @@ const experiences = projects.map(project => {
   link.className = "work";
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=102" alt="" width="880" height="1813" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=103" alt="" width="1000" height="1562" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
@@ -427,8 +427,6 @@ modeButtons.forEach(button => button.onclick = () => showMode(button.dataset.mod
 
 selectProject(selected, true);
 coverMotion.arrive();
-const requestedView = new URLSearchParams(location.search).get("view");
-if (requestedView === "drawings") showMode(requestedView);
 feature.querySelector(".previous").onclick = () => selectProject(selected - 1);
 feature.querySelector(".next").onclick = () => selectProject(selected + 1);
 
@@ -461,7 +459,7 @@ strip.addEventListener("touchend", e => {
 journey.remember("home",()=>({selected:featured.indexOf(current),activeView,mode,layout:gallery.dataset.layout,left:gallery.scrollLeft,
     paired:reader.open&&sequence.length===3,sheet:reader.open&&!document.querySelector("#axon[open]")?position:null}),
   data=>{
-    selectProject(data.selected,true);setView(data.activeView);showMode(data.mode);
+    selectProject(data.selected,true);setView(data.activeView);
     document.querySelector('#projects button[data-layout="'+data.layout+'"]')?.click();
     gallery.scrollLeft=data.left;
     if(data.sheet!=null){

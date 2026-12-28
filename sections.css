@@ -41,3 +41,9 @@
   #models-tools .experiences {order:0; font-size:14px; gap:16px}
   #models-tools .layouts {order:1; margin:0}
 }
+/* With one control left, the phone keeps it beside the heading. */
+@media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  #catalog #projects-tools {margin:-42px 0 10px; pointer-events:none}
+  #catalog #projects-tools .work-controls {justify-content:flex-end}
+  #catalog #projects-tools button {pointer-events:auto}
+}

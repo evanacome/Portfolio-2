@@ -47,7 +47,7 @@
   const wide = box.clientWidth / box.clientHeight < .72;
   film.classList.toggle("wide",wide);
   (wide ? strip : box).append(film); strip.after(skip);
-  film.src = "assets/motion/intro.mp4?v=4";
+  film.src = "assets/motion/intro.mp4?v=5";
   film.play().catch(leave);
 
   function fly() {

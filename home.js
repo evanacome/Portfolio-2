@@ -81,7 +81,7 @@ reset.onclick = () => {
 const spreads = {
   "velare":       [[3, 32], [2, 48], ["theatre-steps", 48, "Velare’s entrance and theatre steps in sunlight"]],
   "sana-nova":    [[3, 50], ["overall-axon", 38, "Overall axonometric drawing of Sana Nova and its street"], [1, 52]],
-  "wave-station": [[3, 52], [1, 50], [4, 48]],
+  "wave-station": [[3, 52], ["park-walk", 42, "Drawing of the park walk beneath Limen Station’s canopy"], [4, 48]],
   "catasta":      [[2, 39], ["kingston", 50, "Catasta’s galleries and market seen from above West Kingston Avenue"], [3, 53]],
   "paramorphic":  [[2, 50], [1, 35], ["shade", 35, "The timber shade structure on the exhibition lawn"]],
   "water-cherry": [["bath-garden", 45, "The garden seen from the timber-lined bath"], [2, 51], [3, 49]]

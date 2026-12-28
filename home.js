@@ -141,7 +141,27 @@ async function selectProject(n, initial = false) {
   if (project===current) return;
   await Promise.allSettled(images.map(img => img.decode()));
   if (request!==coverRequest) return;
-  coverMotion.project(current, project, images, activeView, forward, ()=>showProject(project, images));
+  const ready = await coverMotion.prepare(current, project, images, activeView, forward);
+  if (request!==coverRequest) return;
+  coverMotion.project(project, images, activeView, forward, ready, ()=>showProject(project, images));
+}
+
+// Fetch the neighbors once the page is quiet, so an arrow answers at once.
+const warmed = new Map();
+function warmNeighbors() {
+  if (navigator.connection?.saveData) return;
+  for (const step of [1,-1]) {
+    const project = featured[(featured.indexOf(current) + step + featured.length) % featured.length];
+    if (warmed.has(project.slug)) continue;
+    const images = spreadPhotos(project, false);
+    warmed.set(project.slug, images);
+    images.forEach(img => img.decode().catch(() => warmed.delete(project.slug)));
+  }
+}
+function warmWhenQuiet() {
+  if (document.readyState !== "complete") return window.addEventListener("load", warmWhenQuiet, {once:true});
+  if ("requestIdleCallback" in window) requestIdleCallback(warmNeighbors, {timeout:2000});
+  else setTimeout(warmNeighbors, 300);
 }
 
 // Set the headline to the exact width of the three pictures in any typeface.
@@ -240,6 +260,7 @@ function showProject(project, images) {
     award.querySelector("span").textContent = recognition.querySelector("h3").textContent;
   }
   field("title").href = projectLink(project) + "#portfolio";
+  warmWhenQuiet();
 }
 
 // Portraits in Projects can use a different gallery view and crop from the carousel.

@@ -61,10 +61,10 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     return {canvas, ctx, w:canvas.width, h:canvas.height};
   }
 
-  // Only the patterned wipe needs a canvas, at a fixed size.
-  function paint(ctx, img, w, h) {
+  // Only the patterned wipe needs a canvas, at a fixed size. Pass a plain copy:
+  // drawImage crops in file pixels, but a srcset image reports its layout size.
+  function paint(ctx, img, focus, w, h) {
     const k = Math.min(img.naturalWidth/w, img.naturalHeight/h);
-    const focus = parseFloat(img.style.objectPosition) / 100;
     ctx.drawImage(img, (img.naturalWidth-w*k)*focus, (img.naturalHeight-h*k)/2,
       w*k, h*k, 0, 0, w, h);
   }
@@ -301,14 +301,10 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
   }
   // Solve object-fit only at the endpoints. The photo and its crop share a
   // single easing curve, so zoom never stops abruptly as the window narrows.
-  function photoLayer(img, box, tile, x, grey, opening, timing) {
+  function photoLayer(img, photo, box, tile, x, grey, opening, timing) {
     const frame = document.createElement("div");
     frame.className = "cover-crop";
     frame.setAttribute("aria-hidden","true");
-    const photo = new Image();
-    photo.alt = "";
-    // Continue from the moving picture that is on screen, not its first frame.
-    photo.src = img.currentFrame?.() || img.currentSrc || img.src;
     frame.append(photo);
     strip.append(frame);
 
@@ -332,12 +328,27 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     return {frame,crop};
   }
 
-  function project(previous, next, images, active, forward, commit) {
-    if (reduced.matches || !strip.animate || images.some(img=>!img.naturalWidth)) return commit();
+  // Decode plain copies of the two moving photographs before anything moves,
+  // so the first frame is never blank.
+  async function prepare(previous, next, images, active, forward) {
     const [a,b] = matches[forward ? previous.slug : next.slug] || [1,1];
     const from = active>=0 ? active : forward ? a : b, to = forward ? b : a;
     const before = photos[from].firstElementChild, after = images[to];
-    if (!before.naturalWidth) return commit();
+    const [beforeCopy, afterCopy] = [before,after].map(img => {
+      const photo = new Image();
+      photo.alt = "";
+      // Continue from the moving picture that is on screen, not its first frame.
+      photo.src = img.currentFrame?.() || img.currentSrc || img.src;
+      return photo;
+    });
+    await Promise.allSettled([beforeCopy.decode(), afterCopy.decode()]);
+    return {from, to, before, after, beforeCopy, afterCopy};
+  }
+
+  function project(next, images, active, forward, ready, commit) {
+    const {from, to, before, after, beforeCopy, afterCopy} = ready;
+    if (reduced.matches || !strip.animate || images.some(img=>!img.naturalWidth)) return commit();
+    if (!before.naturalWidth || !beforeCopy.naturalWidth || !afterCopy.naturalWidth) return commit();
     const surface = layer(strip);
     if (!surface) return commit();
     const {canvas,ctx,w,h} = surface;
@@ -347,9 +358,10 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
     const duration = expand+wipe+settle;
     const wide = expand/duration, narrow = (expand+wipe)/duration;
     const timing = {fill:"both", easing:"cubic-bezier(.4,0,.32,1)"};
-    const incoming = photoLayer(after,box,tile,end,to!==1,false,
+    const focus = parseFloat(after.style.objectPosition)/100;
+    const incoming = photoLayer(after,afterCopy,box,tile,end,to!==1,false,
       {...timing, delay:expand+wipe, duration:settle});
-    const outgoing = photoLayer(before,box,tile,origin.left-box.left,active<0 && from!==1,true,
+    const outgoing = photoLayer(before,beforeCopy,box,tile,origin.left-box.left,active<0 && from!==1,true,
       {...timing, duration:expand});
     incoming.frame.style.visibility = "hidden";
     let changed = false;
@@ -362,7 +374,7 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
         pattern(ctx,next.slug,w,h,(t-wide)/(narrow-wide));
         ctx.clip();
         ctx.setTransform(1,0,0,1,0,0);
-        paint(ctx,after,w,h);
+        paint(ctx,afterCopy,focus,w,h);
         ctx.restore();
       }
       // Change the grid while it is fully covered. Let the browser animate
@@ -385,5 +397,5 @@ function createCoverMotion({feature, strip, photos, labels, pair}) {
       names.style.opacity = caption.style.opacity = copy.style.opacity = "";
     }, incoming.crop);
   }
-  return {arrive, section, project, finish};
+  return {arrive, section, prepare, project, finish};
 }

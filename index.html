@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="landing.css?v=101">
   <link rel="stylesheet" href="intro.css?v=2">
   <link rel="stylesheet" href="tidy.css?v=1">
-  <script defer src="catalog.js?v=92"></script>
+  <link rel="stylesheet" href="sections.css?v=1">
+  <script defer src="catalog.js?v=93"></script>
 </head>
 <body id="top">
   <a class="skip" href="#catalog">Skip to projects</a>
@@ -144,16 +145,12 @@
       </a>
     </div>
 
-    <section id="catalog" aria-labelledby="catalog-heading" data-open="models">
+    <section id="catalog" aria-labelledby="catalog-heading" data-open="all">
       <h2 id="catalog-heading">Projects</h2>
       <section id="projects" aria-labelledby="work-heading">
-        <h3 id="work-heading">
-          <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="projects-sheets projects-tools">
-            Portfolio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
-          </button>
-        </h3>
-        <div id="projects-sheets" class="works" inert data-layout="grid"></div>
-        <div id="projects-tools" class="catalog-tools" inert>
+        <h3 id="work-heading">Portfolio</h3>
+        <div id="projects-sheets" class="works" data-layout="grid"></div>
+        <div id="projects-tools" class="catalog-tools">
           <div class="work-controls">
             <div class="switch" role="group" aria-label="Project views">
               <button type="button" aria-pressed="true" data-mode="renders">Renders</button>
@@ -170,11 +167,7 @@
         </div>
       </section>
       <section id="models" aria-labelledby="models-heading">
-        <h3 id="models-heading">
-          <button class="catalog-toggle" type="button" aria-expanded="true" aria-controls="models-sheets models-tools">
-            Immersive<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h22"/><path d="M12 1v22"/></svg>
-          </button>
-        </h3>
+        <h3 id="models-heading">Immersive</h3>
         <div id="models-tools" class="catalog-tools">
           <div class="switch experiences" id="walkthroughs" role="group" aria-label="Immersive views">
             <button type="button" aria-controls="models-sheets" aria-pressed="true" data-experience="models">3D Models <sup></sup></button>

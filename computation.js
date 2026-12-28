@@ -44,6 +44,15 @@ async function showAssembly(project,art,restore){
     }
   }finally{art.removeAttribute("aria-busy")}
 }
+// What each study does, in one or two short sentences.
+const studyLines={
+  "sana-nova":"The screen shades the labs without closing them in. The size of each hole sets how much light gets through.",
+  "wave-station":"One curve sets the height of every roof section.",
+  velare:"We turned the theater curtain toward the street. Six points pull its folds open at the balconies.",
+  "the-rise":"Tubes trace the mountain profile. One curve spaces them around a place to sit.",
+  paramorphic:"Straight threads between tilted timbers read as a curve. Each timber turns 10° from the last.",
+  "designed-friction":"The orange frames line up from one eye position. Step aside and the view slips apart."
+};
 const entries=computationWorks.map((project,index)=>{
   const drawing=assemblies[project.slug],card=document.createElement("article");
   const [a,b,measure]=studyTitles[project.slug];
@@ -62,7 +71,7 @@ const entries=computationWorks.map((project,index)=>{
       <span class="enlarge" aria-hidden="true">+</span>
     </button>
     <h3><button type="button" aria-haspopup="dialog">${project.title}</button></h3>
-    <p class="study-kind">${drawing.subject}</p>`;
+    <p class="study-kind">${studyLines[project.slug]}</p>`;
   studyGallery.append(card);
   const art=card.querySelector(".technical");
   card.querySelectorAll("button").forEach(b=>b.onclick=()=>showAssembly(project,art));

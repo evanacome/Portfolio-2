@@ -265,12 +265,14 @@ function showProject(project, images) {
 
 // Portraits in Projects can use a different gallery view and crop from the carousel.
 // Named pictures belong to the covers and leave the project galleries unchanged.
+// The "light" ones are lighter color grades of the same renders, kept only as previews.
 const portraits = {
+  "sana-nova": { picture: "light" },
   "wave-station": { picture: "park-walk", focus: "42%", alt: "Drawing of the park walk beneath Limen Station’s canopy" },
   "catasta": { picture: "kingston", focus: "46%", alt: "Catasta’s galleries and market seen from above West Kingston Avenue" },
-  "paramorphic": { picture: "motion", alt: "Children moving around the outdoor chemistry exhibit" },
-  "velare": { cover: 1, focus: "49%" },
-  "water-cherry": { cover: 1, focus: "44%" }
+  "paramorphic": { picture: "motion-light", alt: "Children moving around the outdoor chemistry exhibit" },
+  "velare": { cover: 1, picture: "light", focus: "49%" },
+  "water-cherry": { cover: 1, picture: "light", focus: "44%" }
 };
 let mode = "renders";
 const cards = projects.map((project, i) => {

@@ -3,6 +3,10 @@
 (() => {
   const script=document.currentScript,{model,title,kind="model"}=script.dataset;
   const base=new URL("arrive/",script.src).href,walk=kind==="walk",version="?v=2";
+  // The line that fills takes the project's color, the same one its controls use.
+  const color={"sana-nova":"#03808a","wave-station":"#2467c9",velare:"#8d2746",catasta:"#c4305c",paramorphic:"#a9691f","water-cherry":"#262423"}[model]||"#141413";
+  // The site's own font, so the title is light on every computer.
+  try{const face=new FontFace("Inter Site","url("+new URL("assets/fonts/inter-4.woff2",script.src).href+")",{weight:"100 900",display:"swap"});document.fonts.add(face);face.load().catch(()=>{})}catch{}
   const host=document.createElement("div");
   host.id="model-loading";
   const root=host.attachShadow({mode:"open"});
@@ -14,14 +18,14 @@
     <style>
       :host {all:initial;position:fixed;inset:0;z-index:2147483646;display:block;overflow:hidden;
         background:#fff;color:#141413;cursor:default;isolation:isolate;opacity:1;
-        font:400 15px/1.35 "Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;letter-spacing:-.01em;
+        font:400 14px/1.35 "Inter Site","Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;letter-spacing:-.01em;
         -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;transition:opacity .95s cubic-bezier(.4,0,.3,1)}
       :host([data-leaving]) {opacity:0;pointer-events:none}
       * {box-sizing:border-box}
       canvas {position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
       canvas.on {opacity:1}
-      header {font-size:17px;position:absolute;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top))}
-      h1 {font:inherit;font-weight:500;margin:0}
+      header {font-size:14px;position:absolute;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top))}
+      h1 {font:inherit;font-size:clamp(34px,3.5vw,60px);font-weight:250;line-height:1.05;letter-spacing:-.034em;margin:0 0 8px}
       .wait {display:block;margin-top:2px}
       .wait i {font-style:normal;animation:wait 1.5s infinite}
       .wait i:nth-child(2) {animation-delay:.2s}
@@ -34,7 +38,7 @@
       .touch {display:none}
       @media (pointer:coarse),(hover:none) {.mouse{display:none}.touch{display:flex}}
       .track {height:1px;background:#e2e2de;overflow:hidden}
-      .track i {display:block;height:100%;background:#141413;transform:scaleX(0);transform-origin:0 0}
+      .track i {display:block;height:100%;background:${color};transform:scaleX(0);transform-origin:0 0}
       button {font:inherit;letter-spacing:inherit;color:#141413;background:none;border:0;margin:0 -10px 0 0;padding:0 10px;height:44px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
       :host([data-ready]) button {opacity:1;visibility:visible}
       button:hover,button:focus-visible {text-decoration:underline;text-underline-offset:4px}

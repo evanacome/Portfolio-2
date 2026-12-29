@@ -39,7 +39,7 @@ h2, .section-head h1, .computation h1, #cv-title,
 @media (min-width:761px) {
   .masthead nav, .project-bar nav {
     --tab:#70706b; --tab-on:#11110f; text-transform:lowercase; letter-spacing:0;
-    font-size:clamp(14px,1vw,18px); gap:clamp(18px,2.5vw,52px);
+    font-size:clamp(12px,.82vw,15px); gap:clamp(16px,2.2vw,44px);
   }
   :is(.masthead.on-black,.project-bar.inverse) nav {--tab:#a6a6a1; --tab-on:#fff}
   .masthead nav a, .project-bar nav a, .project-bar.inverse nav a {color:var(--tab); font-weight:350; transition:color .2s ease}

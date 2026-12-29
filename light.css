@@ -59,3 +59,25 @@ h2, .section-head h1, .computation h1, #cv-title,
 
 /* The top row keeps its height without the small curtain that sat at its right end. */
 @media (min-width:761px) and (min-height:501px) {.masthead:not(.floating) {min-height:clamp(56px,4.9vw,80px)}}
+
+/* Portfolio covers: three across, in the shape of the renders. Phones keep the row you swipe. */
+@media (min-width:761px) and (min-height:501px) {
+  #catalog #projects-sheets[data-layout=grid] {
+    grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(34px,4vw,80px) clamp(20px,3.2vw,64px);
+  }
+  #catalog #projects-sheets[data-layout=grid] .frame {height:auto; aspect-ratio:4/3}
+  #catalog #projects-sheets[data-layout=grid] .work {text-align:left}
+  #catalog #projects-sheets[data-layout=grid] .work-type {margin-inline:0; max-width:none}
+}
+
+/* The drawn lines belong to the opening. They fade out before the covers, which sit on white. */
+#catalog::before {
+  content:""; position:absolute; z-index:-1; inset:0 calc(var(--edge) * -1);
+  background:linear-gradient(#fff0,#fff clamp(60px,9svh,110px)); pointer-events:none;
+}
+
+/* A phone held sideways: the grid and list buttons go to the right, clear of the heading. */
+@media (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
+  #catalog #projects-tools {justify-content:flex-end}
+  #catalog #projects-tools .work-controls {margin-left:auto}
+}

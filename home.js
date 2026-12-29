@@ -279,7 +279,7 @@ const cards = projects.map((project, i) => {
   card.innerHTML = `
     <a class="frame" href="${projectLink(project)}#portfolio" aria-label="Open ${project.title}">
       <img alt="${project.views[cover]}"
-           sizes="(max-width:760px) min(135vw,74svh), min(54vw,80svh)" loading="lazy" decoding="async" fetchpriority="low">
+           sizes="(max-width:760px) min(135vw,74svh), 31vw" loading="lazy" decoding="async" fetchpriority="low">
     </a>
     <button type="button" class="frame technical" aria-haspopup="dialog" hidden>
       <img alt="" loading="lazy"><span class="enlarge" aria-hidden="true">+</span>

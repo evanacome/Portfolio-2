@@ -92,6 +92,9 @@ const coverPen = (() => {
       const wasPage=page.visible, wasNegative=negative.visible;
       negative.visible = top < innerHeight && bottom > 0;
       page.visible = top > 0 || bottom < innerHeight;
+      // The covers sit on white, so nothing is drawn while they fill the window.
+      const covers = document.getElementById("catalog")?.getBoundingClientRect();
+      if (covers && covers.top < -110 && bottom >= innerHeight) page.visible = false;
       if ((page.visible&&!wasPage)||(negative.visible&&!wasNegative)) render();
     }
     function resize() {

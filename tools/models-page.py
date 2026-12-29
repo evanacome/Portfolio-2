@@ -15,6 +15,7 @@ MODELS = [
         [(M+"paramorphic-strings-detail", "Strings stretched across the timber frames, with the exhibit’s three steps"), (M+"paramorphic-platform-detail", "Blue painted edges on the leaning posts and platform"), (M+"paramorphic-seat-detail", "A seat made of bent, slotted boards")],
         [(M+"paramorphic-demonstration", "Curved wood tracks and blue trays on two posts"), (M+"paramorphic-exhibit", "The whole exhibit"), (M+"paramorphic-shade", "Leaning timbers with a canopy of string and white shades")]]),
     ("sana-nova", "Sana Nova", "sana-nova.html", "With Carly Ly-Hang and Alex Montgomery", [
+        [(M+"sana-nova-plan", "The model from above, with curved cuts in the wood roof and the garden inside the bend")],
         [(M+"sana-nova-glass-detail", "The curved glass wall over the drop-off"), (M+"sana-nova-screen-detail", "The wood screen wrapping the end of a wing")],
         [(M+"sana-nova-garden-detail", "The garden running beneath the raised floors"), (M+"sana-nova-courtyard-detail", "The courtyard inside the bend")],
         [(M+"sana-nova-greenhouse-detail", "The glass greenhouse roof"), (M+"sana-nova-axon", "The whole model, two wood wings above the public garden")]]),

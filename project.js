@@ -1,5 +1,6 @@
 const slug = document.documentElement.dataset.work || new URLSearchParams(location.search).get("work") || "sana-nova";
-const project = projects.find(item => item.slug === slug);
+const project = projects.concat(pageProjects).find(item => item.slug === slug);
+const hasBook = !!chapters[slug];
 const el = id => document.getElementById(id);
 
 function renderProject() {
@@ -10,7 +11,9 @@ function renderProject() {
   bar.hidden=false;
   document.body.classList.add("has-project");
   el("trail-name").textContent=project.title;
-  el("return").href="index.html#"+project.slug;
+  el("return").href="index.html#"+(hasBook?project.slug:"computation");
+  // A project without a book is reached from the Computation wheel.
+  if (!hasBook) el("return").textContent = "Computation";
   const source = params.get("from");
   if (source === "models" || source === "walkthroughs") {
     el("return").href = "index.html#" + source;
@@ -20,13 +23,16 @@ function renderProject() {
   const startsAt=Number(params.get("page"));
   let start=saved?.page??(Number.isSafeInteger(startsAt)&&startsAt>0?startsAt-1:0);
   let page=start,view,frame=null;
-  const book=createBook(project,next,i=>{page=i});
-  const column=createColumn({books:[project],next,reader:book});
+  const none={setVisible(){}};
+  const book=hasBook?createBook(project,next,i=>{page=i}):none;
+  const column=hasBook?createColumn({books:[project],next,reader:book}):none;
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   // A project with a story opens on it, and keeps its book one tab away.
-  const story=stories[slug]&&createStory({project,next,room:el("story"),links:[["#portfolio","Project book"],["#model","3D model"],...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[])]});
-  const tabs=new Map([["portfolio",el("to-book")],["model",el("model")]]);
+  const story=stories[slug]&&createStory({project,next,room:el("story"),links:[...(hasBook?[["#portfolio","Project book"],["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[])]});
+  const tabs=new Map(hasBook?[["portfolio",el("to-book")],["model",el("model")]]:[]);
+  // With only its own page to show, a project needs no tabs.
+  if(!hasBook)nav.hidden=true;
   if(story){
     const link=document.createElement("a");
     link.href="#project";
@@ -123,7 +129,7 @@ function renderProject() {
   function route(hash,change=true,modelView){
     // Legacy photo and overview links open the same book as the project cover.
     // A drawings link from a model skips the opening render.
-    const nextView=tabs.has(hash.slice(1)) ? hash.slice(1) : story && hash!=="#sheets" && !params.has("page") ? "project" : "portfolio";
+    const nextView=tabs.has(hash.slice(1)) ? hash.slice(1) : story && (!hasBook || hash!=="#sheets" && !params.has("page")) ? "project" : "portfolio";
     if(nextView==="walkthrough" && view!==nextView)return teachWalk();
     if(intro.open)intro.close();
     if(hash==="#sheets") start=2;

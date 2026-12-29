@@ -273,5 +273,34 @@ const stories = {
       {src: "bath", w: 2055, h: 900, wide: "l", cap: "The garden from the bath"},
       {src: "front", w: 2045, h: 363, wide: "full", cap: "Garden front"}
     ]
+  },
+  "schwarz-diamond": {
+    facts: ["Computational Practice", "Spring 2025", "With Kim Truong, Ali Chaaraoui and Danielle Heckler"],
+    even: true,
+    rows: [
+      {src: "opening", w: 2200, h: 1375, wide: "l", alt: "A lavender wall of repeated curved cells rising to a point in a brick piazza at dusk, lit along its base"},
+      {lead: "The Schwarz diamond is a curved surface that repeats without end. We scripted one piece of it, multiplied it into walls, then worked out how to build it from flat strips."},
+      {src: "cell", w: 1920, h: 1080, wide: "l", cap: "Openings in every cell", alt: "Close view along a pink wall, with the sky showing through a round opening"},
+      {heading: "From surface to strips", text: "Two cells make the piece we set out to build. A mesh divides the surface, and neighboring faces join into strips that can lie flat."},
+      {set: 3, name: "moves", items: [
+        {src: "star-1", w: 1056, h: 996, cap: "Two cells, one surface"},
+        {src: "star-2", w: 1056, h: 996, cap: "Divided into a mesh"},
+        {src: "star-3", w: 1056, h: 996, cap: "Joined into strips"}]},
+      {src: "apart", w: 2544, h: 1590, wide: "l", cap: "The strips pulled apart. Diagrams by Ali Chaaraoui", alt: "Four groups of colored strips pulled away from a line drawing of the two cells"},
+      {heading: "One strip at a time", text: "Every strip has a number that gives its place in the surface. Round tabs along the edges carry the holes that fasten it to its neighbors."},
+      {set: 2, name: "two match", items: [
+        {src: "place", w: 1824, h: 1500, cap: "Finding strip 17", alt: "Line drawing of the two cells with strips 17, 19 and 20 colored blue"},
+        {src: "strip", w: 2154, h: 1650, cap: "Strip 17, flat and with its tabs", alt: "Strip 17 as a flat blue shape, and below it the outline with round tabs and holes"}]},
+      {heading: "The script", text: "Kim Truong and I wrote the scripts. This one unrolls the strips, numbers them, adds the tabs and holes, and fits everything onto sheets for cutting."},
+      {src: "script", w: 2800, h: 853, wide: "l", cap: "Grasshopper script", alt: "Grasshopper script, with the steps for tabs, holes and sheets grouped in lilac"},
+      {src: "sheets", w: 2600, h: 989, wide: "l", cap: "40 strips on 17 sheets, each 24 by 18 inches", alt: "Seventeen cut sheets with numbered strips laid out on them"},
+      {heading: "From a cell to a wall", text: "Repeated, the cells stack into walls that bend, step down and open into a gate. I rendered them in a piazza at dusk, with light along the base."},
+      {src: "gate", w: 2200, h: 1375, wide: "l", cap: "The gate", alt: "Two walls of cells meeting at an opening, pink on one side and violet on the other"},
+      {src: "inside", w: 1440, h: 900, wide: "l", cap: "Inside the walls", alt: "A pink wall stepping down behind black counters, with the gate at the right"},
+      {src: "between", w: 1920, h: 1080, wide: "l", cap: "Between two walls", alt: "A passage between two tall lavender walls"},
+      {src: "night", w: 2200, h: 1375, wide: "l", cap: "From above, after dark", alt: "Two enclosures glowing at the base in the dark piazza"},
+      {src: "wall", w: 2200, h: 1375, wide: "l", cap: "Along the wall", alt: "Close view along the lavender wall toward a brick tower"}
+      // The photos of the built model go here, last on the page.
+    ]
   }
 };

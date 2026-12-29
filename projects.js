@@ -81,6 +81,11 @@ const projects = [
   }
 ];
 
+// Projects with a scrolling page but no book, 3D model or place on the home page yet.
+const pageProjects = [
+  {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication"}
+];
+
 function asset(project, index = 0, variant = "") {
   const plate = project.galleryPlates?.[index];
   if (plate) return "drawings/" + plate + variant + ".webp";

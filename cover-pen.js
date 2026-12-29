@@ -52,7 +52,7 @@ const coverPen = (() => {
       ctx.resetTransform();
       ctx.clearRect(0,0,w,h);
       ctx.setTransform(scale,0,0,scale,0,(h-1224*scale)/2);
-      ctx.strokeStyle = white ? "#fff" : "#777474";
+      ctx.strokeStyle = white || document.body.classList.contains("dark") ? "#fff" : "#777474";
       ctx.lineJoin = "round";
       let guides = false, dashed = false;
       ctx.globalAlpha = .37;
@@ -121,7 +121,7 @@ const coverPen = (() => {
     function sync() {
       stop();
       if (reduced.matches) return render();
-      if (!document.hidden && !document.querySelector("dialog[open]") && !resume)
+      if (!document.hidden && !document.querySelector("dialog[open]") && !document.body.classList.contains("open") && !resume)
         frame=requestAnimationFrame(tick);
     }
     // Give scrolling and the full-screen viewers priority over the paper.
@@ -132,6 +132,15 @@ const coverPen = (() => {
       clearTimeout(resume);
       resume=setTimeout(()=>{resume=0;sync()},125);
     },{passive:true});
+    // The home page's wheel does not scroll. It says when it turns, and rests the
+    // paper while a project covers it. Its computation side draws in white.
+    window.addEventListener("wheelturn",()=>{
+      if (reduced.matches) return;
+      stop();
+      clearTimeout(resume);
+      resume=setTimeout(()=>{resume=0;sync()},125);
+    });
+    new MutationObserver(()=>{render();sync()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
     const dialogs=new MutationObserver(sync);
     document.addEventListener("DOMContentLoaded",()=>{
       for (const d of document.querySelectorAll("dialog")) dialogs.observe(d,{attributes:true,attributeFilter:["open"]});

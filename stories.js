@@ -31,6 +31,7 @@ const stories = {
         {src: "plan-1", w: 660, h: 945, cap: "Upper lobby"},
         {src: "plan-2", w: 660, h: 945, cap: "Gallery"},
         {src: "plan-3", w: 660, h: 945, cap: "Gallery balcony"}]},
+      {src: "route", w: 3000, h: 1822, wide: "full", phone: {src: "route-phone", w: 1100, h: 2275}, cap: "The public route, from the sidewalk to the hall", alt: "Velare’s public floors drawn apart and stepping up to the right, with one red line running from the sidewalk through the lobby, mezzanine, upper lobby, gallery, balcony and restaurant to the hall"},
       {src: "curtain", w: 2000, h: 2075, wide: "l", cap: "The lower floors, cut open", alt: "Cutaway of Velare’s lower floors: the lecture hall, bar and restrooms on the top level, stairs and balconies below, with the fins parting around them"},
       {heading: "Under the stair", text: "One long textile hangs under the stair, above the round platform. On the gallery floors, small rooms for art sit along the solid wall and the middle stays open to the lobby."},
       {src: "section-lobby", w: 2055, h: 1061, wide: "l", cap: "Section through the lobby", tags: [[14.7, "Cafe"], [46.9, "Hanging textile"], [86.5, "Upper lobby"]]},

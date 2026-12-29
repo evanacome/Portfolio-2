@@ -60,6 +60,8 @@ function createStory({project, next, room, links}) {
   }
   window.addEventListener("resize", () => { if (viewer.open) viewer.resized(); });
 
+  // A wide drawing can carry a second, upright version for phones.
+  const phone = matchMedia("(max-width:760px)");
   let first = true;
   function picture(item, size) {
     const figure = make("figure"), button = make("button", "plate"), img = new Image(item.w, item.h);
@@ -76,8 +78,18 @@ function createStory({project, next, room, links}) {
     img.src = folder + item.src + ".webp";
     button.type = "button";
     button.setAttribute("aria-label", "Enlarge: " + name);
-    button.onclick = () => enlarge(item, name);
-    button.append(img);
+    button.onclick = () => enlarge(item.phone && phone.matches ? item.phone : item, name);
+    if (item.phone) {
+      const upright = make("source"), both = make("picture");
+      upright.media = phone.media;
+      upright.srcset = folder + item.phone.src + ".webp";
+      upright.width = item.phone.w;
+      upright.height = item.phone.h;
+      figure.classList.add("two-ways");
+      figure.style.setProperty("--shape-phone", item.phone.w / item.phone.h);
+      both.append(upright, img);
+      button.append(both);
+    } else button.append(img);
     if (item.labels) button.append(labels(item));
     if (item.tags) {
       const tags = make("div", "tags");

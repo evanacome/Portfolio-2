@@ -42,11 +42,11 @@ const stories = {
         {src: "model-corner", w: 1650, h: 2311, cap: "Model, the corner at street level", alt: "The model’s corner, with fins gathering into thin strands before they reach the ground"},
         {src: "model-base", w: 1650, h: 2200, cap: "Fins part at the ground", alt: "Close view of the model’s lowest floors, with the fins crossing in front of the entrance"}]},
       {heading: "Behind the curtain", text: "Fins clip to brackets at every floor, and the brackets bolt to the steel behind. Half the curtain is drawn aside to show the frame that carries it. Structure by Danielle Heckler. The steel layout and joints shown are proposed."},
-      {src: "structure", w: 1600, h: 1700, wide: "m", cap: "The tower with half the curtain drawn aside"},
+      {src: "structure-white", w: 1600, h: 1677, wide: "m", cap: "The tower with half the curtain drawn aside"},
       {set: 3, name: "joints", items: [
-        {src: "joint-1", w: 610, h: 550, cap: "Bracket. Bolts to the floor edge through a thermal pad"},
-        {src: "joint-2", w: 610, h: 550, cap: "Fin splice. Fixed at one floor, free to slide at the next"},
-        {src: "joint-3", w: 610, h: 550, cap: "Column. Girders bolt to plates welded to a round column"}]},
+        {src: "joint-white-1", w: 610, h: 550, cap: "Bracket. Bolts to the floor edge through a thermal pad"},
+        {src: "joint-white-2", w: 610, h: 550, cap: "Fin splice. Fixed at one floor, free to slide at the next"},
+        {src: "joint-white-3", w: 610, h: 550, cap: "Column. Girders bolt to plates welded to a round column"}]},
       {src: "above", w: 2200, h: 1579, wide: "l", cap: "From above North Tryon"},
       {set: 2, name: "models", items: [
         {src: "model-crown", w: 1650, h: 2200, cap: "Model, the top floors", alt: "Close view of the top of the model, with the fins rising past the roof edge"},

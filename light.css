@@ -81,3 +81,6 @@ h2, .section-head h1, .computation h1, #cv-title,
   #catalog #projects-tools {justify-content:flex-end}
   #catalog #projects-tools .work-controls {margin-left:auto}
 }
+
+/* The walking figure keeps its outline on the lighter Walkthrough covers. */
+#models [data-mode=walkthroughs] .orbit {filter:drop-shadow(0 0 1px #000c) drop-shadow(0 1px 3px #0009)}

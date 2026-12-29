@@ -316,6 +316,7 @@ if ("IntersectionObserver" in window) {
   nearProjects.observe(gallery);
 } else loadPortraits();
 // Share the covers between the folded stack and the two immersive views.
+// These are lighter color grades, matching the Portfolio covers above.
 // Only a project's own page starts a WebGL viewer.
 const modelGallery = document.querySelector("#models .works");
 const experienceButtons = document.querySelectorAll("#models-tools [data-experience]");
@@ -332,7 +333,7 @@ function addWalkDetail(link,slug) {
       const detail = new Image(880,1375);
       detail.alt = "";
       detail.className = "walk-detail";
-      detail.src = "assets/preview/detail-" + slug + ".webp?v=102";
+      detail.src = "assets/preview/detail-" + slug + "-light.webp?v=102";
       link.querySelector(".walk-preview").after(detail);
       try {
         await detail.decode();
@@ -350,7 +351,7 @@ const experiences = projects.map(project => {
   link.className = "work";
   link.innerHTML = `
     <span class="frame">
-      <img src="assets/preview/model-${project.slug}.webp?v=${modelVersions[project.slug]}&amp;cover=104" alt="" width="1000" height="1562" loading="lazy" decoding="async">
+      <img src="assets/preview/model-${project.slug}-light.webp?v=${modelVersions[project.slug]}&amp;cover=104" alt="" width="1000" height="1562" loading="lazy" decoding="async">
       <svg class="orbit" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
         <path d="m18 2 10 5.5v11L18 24 8 18.5v-11L18 2Zm0 22V13L8 7.5M18 13l10-5.5"/>
         <path d="M5 18c-2 1.1-3 2.5-3 4 0 3.4 7.2 6 16 6s16-2.6 16-6c0-1.5-1-2.9-3-4M14.5 25.5 18 28l-3.5 2.5"/>
@@ -382,7 +383,7 @@ function showExperience(view) {
       img.className = "walk-preview";
       img.alt = "";
       img.decoding = "async";
-      img.src = "assets/preview/walk-" + project.slug + ".webp?v=108";
+      img.src = "assets/preview/walk-" + project.slug + "-light.webp?v=108";
       link.querySelector(".frame img").after(img);
     }
     link.href = projectLink(project, walking ? "from=walkthroughs" : "from=models") + (walking ? "#walkthrough" : "#model");

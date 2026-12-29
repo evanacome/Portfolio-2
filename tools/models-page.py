@@ -24,8 +24,6 @@ MODELS = [
         [(M+"catasta-windows-detail", "Angled window boxes on the upper wing"), (M+"catasta-galleries", "Open walkways and a stair along the back wing"), (M+"catasta-whole", "The whole model on its cardboard base")]]),
     ("water-cherry", "Water Cherry House", "water-cherry.html", "Study of a house by Kengo Kuma, Fall 2025", [
         [(M+"water-cherry-detail", "Paper screens and furniture under the long roof"), (M+"water-cherry", "The whole section model on its green base")]]),
-    ("limen-station", "Limen Station", "limen-station.html", "Study of the roof arches", [
-        [(M+"limen-station-roof-detail", "White arches and thin struts on a gray base")]]),
     ("cardboard-confessional", "Cardboard Confessional", "", "With Jack, Andrew, Lysander and Winni, Fall 2023", [
         [(M+"cardboard-confessional-front-detail", "Folded cardboard meeting over the entrance"), (M+"cardboard-confessional-side", "The booth from the side, with its narrow opening"), (M+"cardboard-confessional-close", "Folded cardboard panels at the edge")]]),
     ("handbox", "Handbox", "", "First-year studio, Fall 2022", [

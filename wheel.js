@@ -22,7 +22,6 @@ const modelList = [
   {slug:"sana-nova", title:"Sana Nova", type:"With Carly Ly-Hang and Alex Montgomery", photo:["sana-nova-plan", 1000, 1000, 2200]},
   {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-stairs-detail", 900, 821, 1642]},
   {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-detail", 900, 900, 1708]},
-  {slug:"limen-station", title:"Limen Station", type:"Study of the roof arches", photo:["limen-station-roof-detail", 900, 900, 1705], open:"See the photo"},
   {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-front-detail", 900, 900, 1232]},
   {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-frame-detail", 900, 900, 1603]}
 ];

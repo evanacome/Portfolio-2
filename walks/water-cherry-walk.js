@@ -111,7 +111,7 @@
     const pen = target.getContext("2d"), W = target.width, H = target.height;
     const px = (me.x-X0)/57, pz = (me.z-Z0)/38;
     pen.setTransform(1, 0, 0, 1, 0, 0);
-    pen.fillStyle = "#eef0e9";
+    pen.fillStyle = "#f4efe6";
     pen.fillRect(0, 0, W, H);
     let scale, ox, oy;
     if (span) { scale = W/span; ox = W/2-px*57*scale; oy = H/2-pz*38*scale; }
@@ -119,13 +119,13 @@
     pen.drawImage(plan, ox, oy, 57*scale, 38*scale);
     if (!span) stops.forEach((s, i) => {
       const x = ox+(s.x-X0)*scale, y = oy+(s.z-Z0)*scale;
-      pen.beginPath(); pen.arc(x, y, 17, 0, 7); pen.fillStyle = i === stop ? "#115452" : "#ddf5a4"; pen.fill();
-      pen.fillStyle = i === stop ? "#fff" : "#093f42"; pen.font = "600 18px Helvetica Neue,Arial"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.fillText(i+1, x, y+1);
+      pen.beginPath(); pen.arc(x, y, 17, 0, 7); pen.fillStyle = i === stop ? "#8a5a2b" : "#f0cf9c"; pen.fill();
+      pen.fillStyle = i === stop ? "#fff" : "#2b2622"; pen.font = "600 18px Helvetica Neue,Arial"; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.fillText(i+1, x, y+1);
     });
     pen.translate(ox+px*57*scale, oy+pz*38*scale);
     pen.rotate(-me.a);
     pen.beginPath(); pen.moveTo(0, -15); pen.lineTo(10, 12); pen.lineTo(0, 7); pen.lineTo(-10, 12); pen.closePath();
-    pen.fillStyle = "#093f42"; pen.strokeStyle = "#fff"; pen.lineWidth = 3; pen.stroke(); pen.fill();
+    pen.fillStyle = "#2b2622"; pen.strokeStyle = "#fff"; pen.lineWidth = 3; pen.stroke(); pen.fill();
   }
 
   function openPanel(sheet) {

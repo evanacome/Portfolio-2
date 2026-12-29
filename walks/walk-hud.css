@@ -1,0 +1,193 @@
+/* The controls of the six walkthroughs, loaded last in each page. They follow ../hud.css, the
+   controls of the 3D models: same light type, same color and shapes per building.
+   <html data-hud="..."> picks the building. */
+@font-face {
+  font-family:"Inter Site"; src:url("../assets/fonts/inter-4.woff2") format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+
+/* Colors: k text, a the one accent, on text over the accent, p panel, w hover, l hairline. */
+html[data-hud=sana-nova] body    {--k:#17474b; --a:#03808a; --on:#fff; --p:#fdfffbf0; --w:#dff1ec; --l:#17474b1f; --r:26px}
+html[data-hud=wave-station] body {--k:#182c49; --a:#2467c9; --on:#fff; --p:#fdfefff5; --w:#e1ebfa; --l:#182c4922; --r:5px}
+html[data-hud=velare] body       {--k:#5b1c31; --a:#8d2746; --on:#fff; --p:#fffdfaf5; --w:#f6e3e6; --l:#5b1c3124; --r:16px}
+html[data-hud=catasta] body      {--k:#6b1733; --a:#c4305c; --on:#fff; --p:#fffbfbf5; --w:#fbdbe2; --l:#c4305c33; --r:0px}
+html[data-hud=paramorphic] body  {--k:#4d3317; --a:#a9691f; --on:#fff; --p:#fffaf0f5; --w:#f6e2be; --l:#4d331726; --r:12px}
+html[data-hud=water-cherry] body {--k:#f3eee6; --a:#f0cf9c; --on:#2b2622; --p:#262423f0; --w:#4b443d; --l:#f3eee62b; --r:3px}
+
+html[data-hud] body {
+  --ink:var(--k); --paper:var(--p); --lime:var(--w); --line:var(--l); --green:var(--a); --teal:var(--a);
+  --soft:0 1px 2px #0000000f,0 8px 26px -10px #00000040;
+  font-family:"Inter Site","Helvetica Neue",Helvetica,Arial,sans-serif; font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+}
+html[data-hud] body svg {stroke-width:1.25}
+html[data-hud] body :is(button,select,canvas):focus-visible {outline:2px solid var(--a); outline-offset:3px}
+
+/* ---------- The five walks that share one page. */
+html[data-hud]:not([data-hud=sana-nova]) body {background:#fff}
+html[data-hud] body :is(.pill,#journey,#toast,#story) {background:var(--p); color:var(--k); border-radius:var(--r); box-shadow:var(--soft)}
+html[data-hud] body #ui button {border-radius:calc(var(--r)*.8)}
+html[data-hud] body #ui button.pill {border-radius:var(--r)}
+html[data-hud] body #tour {padding:11px 18px 12px 16px; font-size:21px; font-weight:300; letter-spacing:-.03em; line-height:1.15; gap:14px}
+html[data-hud] body #tour svg {background:none; color:var(--a); padding:0; width:24px; height:24px; border-radius:0}
+html[data-hud] body #tour small {font-size:12.5px; font-weight:400; color:var(--k); opacity:.75; margin-top:4px}
+html[data-hud] body #tour b {font-weight:300}
+html[data-hud] body :is(.toolbar,#sound) svg {color:var(--a)}
+html[data-hud] body .toolbar #sun {font-size:13px; font-weight:400}
+html[data-hud] body #toast {font-size:13.5px}
+html[data-hud] body #mapBtn {background:var(--p); border:0; padding:4px}
+html[data-hud] body #mapBtn #mini {display:block; border-radius:inherit}
+html[data-hud] body #next {font-size:14px; font-weight:400}
+html[data-hud] body :is(#action,#more,#pace) {background:var(--a); color:var(--on); font-weight:400}
+html[data-hud] body #action {border-radius:var(--r)}
+html[data-hud] body :is(#action,#more,#pace):is(:hover,:focus-visible) {background:var(--k)!important; color:var(--p)}
+/* What people say: a thin line in the building's color, no heavy outline. */
+html[data-hud] body #bubble {border:1px solid var(--a); border-radius:var(--r); padding:15px 18px 11px; box-shadow:var(--soft); background:color-mix(in srgb,var(--p),#fff 60%)}
+html[data-hud] body #bubble:after {width:14px; height:14px; bottom:-8px; background:inherit; border:solid var(--a); border-width:0 1px 1px 0}
+html[data-hud] body .eyebrow {font-size:12.5px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--a)}
+html[data-hud] body .eyebrow strong {font-weight:450}
+html[data-hud] body #speaker:before {background:var(--a); width:7px; height:7px; margin-right:8px; vertical-align:1px}
+html[data-hud] body #words {font-weight:350; letter-spacing:-.01em}
+/* Plan, settings and drawings. */
+html[data-hud] body dialog {background:color-mix(in srgb,var(--p),#fff 60%); color:var(--k); border-radius:var(--r); box-shadow:0 24px 70px -20px #0007}
+html[data-hud] body dialog::backdrop {background:#0d0f1066; backdrop-filter:blur(5px)}
+html[data-hud] body dialog h1 {font-size:34px; font-weight:250; letter-spacing:-.034em; color:var(--k)}
+html[data-hud] body #close {background:var(--w); border-radius:var(--r); font-weight:250}
+html[data-hud] body .plan {background:color-mix(in srgb,var(--w) 45%,transparent); border-radius:calc(var(--r)*.7)}
+html[data-hud] body dialog select {background:var(--p); border-radius:calc(var(--r)*.6)}
+html[data-hud] body dialog p {color:var(--k); opacity:.85}
+html[data-hud] body #places b {font-weight:400; font-size:15px}
+html[data-hud] body #places small {color:var(--k); opacity:.7}
+html[data-hud] body #places i {background:var(--w); color:var(--k); border-radius:calc(var(--r)*4)}
+html[data-hud] body #places .current i {background:var(--a); color:var(--on)}
+html[data-hud] body :is(#places,#settingsList) button {border-radius:calc(var(--r)*.5)}
+html[data-hud] body input {accent-color:var(--a)}
+html[data-hud] body #settingsList :is(b,strong) {font-weight:450}
+/* Lift, fades and the plain loading card behind the drawn one. */
+html[data-hud] body #load {background:#fff; color:#141413}
+html[data-hud] body #load h1 {font-weight:250; letter-spacing:-.034em}
+html[data-hud] body #load .eyebrow {color:inherit}
+html[data-hud] body #load i {background:linear-gradient(90deg,#e2e2de,var(--a),#e2e2de); background-size:200%}
+html[data-hud] body #elevator>div {background:var(--p)}
+html[data-hud] body #height {color:var(--a); font-weight:250; letter-spacing:-.03em}
+html[data-hud] body #fade {background:#171514}
+html[data-hud] body #elevator {--door:color-mix(in srgb,var(--k),#8a8f94 45%); background:linear-gradient(90deg,color-mix(in srgb,var(--door),#000 35%),var(--door) 49.85%,#17171a 50%,var(--door) 50.15%,color-mix(in srgb,var(--door),#000 35%))}
+
+/* ---------- Limen Station: the platform edge, and stops on one line. */
+html[data-hud=wave-station] body :is(#tour,.toolbar) {border-top:4px solid var(--a); padding-top:9px}
+html[data-hud=wave-station] body .toolbar {padding-top:4px}
+html[data-hud=wave-station] body #places button {position:relative; border-top:0!important; justify-content:flex-start; gap:16px; padding:12px}
+html[data-hud=wave-station] body #places button:before {content:""; position:absolute; left:24px; top:0; bottom:0; width:4px; background:var(--a)}
+html[data-hud=wave-station] body #places button:first-child:before {top:50%}
+html[data-hud=wave-station] body #places button:last-child:before {bottom:50%}
+html[data-hud=wave-station] body #places i {position:relative; flex:none; background:#fff; border:3px solid var(--a); border-radius:50%}
+html[data-hud=wave-station] body #places .current i {background:var(--a)}
+html[data-hud=wave-station] body #speaker:before {background:#fff; box-shadow:inset 0 0 0 2.5px var(--a); width:11px; height:11px; vertical-align:-1px}
+
+/* ---------- Velare: pleated drapes hanging from the top edge. */
+html[data-hud=velare] body {--pleat:repeating-linear-gradient(90deg,#0000 0 3px,#5b1c3112 6px,#5b1c3120 7px,#0000 10px)}
+html[data-hud=velare] body #ui :is(#tour,.toolbar,#sound,#mapBtn) {background-image:var(--pleat)}
+html[data-hud=velare] body header {top:0}
+html[data-hud=velare] body #ui header>:is(#tour,.toolbar) {
+  border-radius:0 0 20px 20px; align-items:flex-end; padding-top:max(26px,env(safe-area-inset-top)); transition:padding .5s cubic-bezier(.3,.1,.2,1);
+}
+html[data-hud=velare] body #ui header>:is(#tour,.toolbar):hover {padding-top:max(36px,env(safe-area-inset-top))}
+html[data-hud=velare] body #ui #tour:hover {background:var(--pleat),var(--w)!important}
+html[data-hud=velare] body #tour :is(svg,b) {align-self:center}
+@keyframes part {from {clip-path:inset(0 50% 100% 50%)} 60% {clip-path:inset(0 30% 0 30%)} to {clip-path:inset(0 -20px -40px -20px)}}
+html[data-hud=velare] body dialog[open] {animation:part .6s cubic-bezier(.3,.1,.2,1)}
+
+/* ---------- Catasta: boxes set on top of each other, with the perforated pink rail. */
+html[data-hud=catasta] body {--holes:radial-gradient(circle at 50% 50%,#0000 0 1.6px,var(--a) 2.1px) 0 100%/7px 7px repeat-x}
+html[data-hud=catasta] body #ui :is(#tour,#next,#mapBtn,#journey,#sound), html[data-hud=catasta] body dialog {background:var(--holes),var(--p)}
+html[data-hud=catasta] body dialog {background:var(--holes),#fffbfb}
+html[data-hud=catasta] body #ui :is(#tour,#next,#mapBtn,#sound):hover {background:var(--holes),var(--w)!important}
+html[data-hud=catasta] body #tour {padding-bottom:19px}
+html[data-hud=catasta] body #next {padding-bottom:17px}
+html[data-hud=catasta] body #mapBtn {padding-bottom:11px}
+html[data-hud=catasta] body #sound {height:54px; padding-bottom:17px}
+html[data-hud=catasta] body #ui .toolbar {background:none; box-shadow:none; padding:0; gap:3px}
+html[data-hud=catasta] body #ui .toolbar button {background:var(--p); box-shadow:inset 0 -3px var(--a),0 5px 14px -6px #0006; padding:12px 14px}
+html[data-hud=catasta] body #ui .toolbar button:nth-child(2) {transform:translateY(7px)}
+
+/* ---------- Paramorphic: hexagons, like the exhibit's molecule. */
+html[data-hud=paramorphic] body {--hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+html[data-hud=paramorphic] body #ui .toolbar {background:none; box-shadow:none; padding:0; gap:4px; align-items:center; filter:drop-shadow(0 2px 5px #0003)}
+html[data-hud=paramorphic] body #ui .toolbar button {background:var(--p)}
+html[data-hud=paramorphic] body #ui .toolbar #sun {height:40px; padding:0 15px; border-radius:12px}
+html[data-hud=paramorphic] body #ui :is(#options,#expand,#sound) {clip-path:var(--hex); border-radius:0; width:44px; height:50px; padding:0}
+html[data-hud=paramorphic] body #ui #mapBtn {clip-path:var(--hex); border-radius:0; padding:3px}
+html[data-hud=paramorphic] body #mapBtn #mini {clip-path:var(--hex); width:86px; height:98px; object-fit:cover}
+html[data-hud=paramorphic] body #places i {clip-path:var(--hex); border-radius:0; height:32px}
+html[data-hud=paramorphic] body #speaker:before {clip-path:var(--hex); border-radius:0; width:9px; height:10px}
+
+/* ---------- Water Cherry House: dark tile, timber slats, lantern light. */
+html[data-hud=water-cherry] body {--slats:repeating-linear-gradient(90deg,#b98b5c 0 2px,#0000 2px 4px) 0 0/auto 4px repeat-x}
+html[data-hud=water-cherry] body #ui :is(#tour,.toolbar,#next,#story,#mapBtn) {background:var(--slats),var(--p)}
+html[data-hud=water-cherry] body #ui :is(#tour,#next,#mapBtn):hover {background:var(--slats),var(--w)!important}
+html[data-hud=water-cherry] body #tour {padding-top:14px}
+html[data-hud=water-cherry] body .toolbar {padding-top:8px}
+html[data-hud=water-cherry] body #next {padding-top:14px}
+html[data-hud=water-cherry] body #mapBtn {padding-top:8px}
+html[data-hud=water-cherry] body #story {padding-top:19px}
+html[data-hud=water-cherry] body #story p {font-weight:350}
+html[data-hud=water-cherry] body dialog {background:var(--slats),#262423}
+html[data-hud=water-cherry] body #speaker:before {background:#ffe7bd; box-shadow:0 0 8px 2px #ffd98f99; border-radius:1px; height:9px}
+html[data-hud=water-cherry] body #places .current i {background:#ffe7bd; box-shadow:0 0 12px 2px #ffd98f77}
+
+/* ---------- Sana Nova: its own page. Round glass, leaves for the places. */
+@font-face {font-family:Neue; src:url("../assets/fonts/inter-4.woff2") format("woff2"); font-weight:100 900; font-display:swap}
+html[data-hud=sana-nova] body :is(.glass,#notice) {background:var(--p); color:var(--k); box-shadow:var(--soft); border-color:#0000}
+html[data-hud=sana-nova] body dialog {background:#fdfffb; color:var(--k)}
+html[data-hud=sana-nova] body #identity .icon {background:none; color:var(--a); width:28px; height:28px}
+html[data-hud=sana-nova] body #identity .icon svg {width:24px; height:24px}
+html[data-hud=sana-nova] body #identity b {font-size:21px; font-weight:300; letter-spacing:-.03em; line-height:1.15}
+html[data-hud=sana-nova] body #identity span span {color:var(--k); opacity:.75; font-size:12.5px; margin-top:2px}
+html[data-hud=sana-nova] body #sun {font-weight:400}
+html[data-hud=sana-nova] body #actions svg {color:var(--a)}
+html[data-hud=sana-nova] body .round[aria-pressed=true] {background:var(--w)}
+html[data-hud=sana-nova] body kbd {background:var(--w); color:var(--k); font-weight:400; box-shadow:none}
+html[data-hud=sana-nova] body #mapButton span {text-transform:none; letter-spacing:0; font-weight:400; font-size:12.5px}
+html[data-hud=sana-nova] body #mapButton svg {color:var(--a)}
+html[data-hud=sana-nova] body :is(h2,#bookTitle,#plateTitle) {font-weight:250; letter-spacing:-.034em}
+html[data-hud=sana-nova] body dialog>header h2 {font-size:32px}
+html[data-hud=sana-nova] body :is(.micro,.noteKicker,#notes figcaption,#notePlace) {text-transform:none; letter-spacing:0; font-size:12.5px; font-weight:400; color:var(--k)}
+html[data-hud=sana-nova] body :is(#engage,#advance,.primary,#notes .primary) {background:var(--a); color:var(--on); font-weight:400}
+html[data-hud=sana-nova] body :is(#engage,#advance,.primary,#notes .primary):hover {background:var(--k)}
+html[data-hud=sana-nova] body #advance[aria-pressed=true] {background:var(--w); color:var(--k)}
+html[data-hud=sana-nova] body .stop kbd {border-radius:2px 50% 50% 50%; height:22px; width:22px; min-width:22px; padding:0}
+html[data-hud=sana-nova] body .stop.sel {background:var(--w)}
+html[data-hud=sana-nova] body .stop.sel kbd {background:var(--a); color:#fff}
+html[data-hud=sana-nova] body #notebookMark {background:var(--w); color:var(--a); border-radius:2px 50% 50% 50%}
+html[data-hud=sana-nova] body #notes blockquote {border-left-width:1px; border-color:var(--a); font-weight:350}
+html[data-hud=sana-nova] body :is(.close,#whichGuide,#magnify,#quality,#castColor) {background:var(--w)}
+html[data-hud=sana-nova] body #partList button {font-weight:400}
+html[data-hud=sana-nova] body :is(kbd,#x), html[data-hud=sana-nova] body #notes :is(.noteKicker,figcaption,#notePlace,#whichGuide) {font-family:inherit}
+html[data-hud=sana-nova] body #partList button[aria-pressed=true] {background:var(--a)}
+html[data-hud=sana-nova] body #openBook.added:after {background:var(--a)}
+@media (hover:hover) {html[data-hud=sana-nova] body :is(.round,.stop,#mapButton,#identity):hover {background:var(--w)}}
+
+/* ---------- Computers only. */
+@media (min-width:1000px) and (min-height:640px) {
+  /* Limen: the platform edge runs along the bottom and carries the next stop. */
+  html[data-hud=wave-station] body footer {left:0; right:0; bottom:0; padding:11px 20px 0; height:66px; align-items:center;
+    background:linear-gradient(var(--a) 0 4px,#0000 4px 10px,var(--l) 10px 11px,#0000 11px),var(--p)}
+  html[data-hud=wave-station] body footer :is(#next,#sound) {background:none; box-shadow:none}
+  html[data-hud=wave-station] body #next {font-size:19px; font-weight:300; letter-spacing:-.02em}
+  html[data-hud=wave-station] body #mapBtn {align-self:flex-end; margin-bottom:14px}
+  html[data-hud=wave-station] body #prompts {bottom:7px; gap:20px}
+  /* Paramorphic: strings from the plan to the sound, as in the exhibit. */
+  html[data-hud=paramorphic] body footer:before {
+    content:""; position:absolute; left:46px; right:22px; bottom:0; height:56px; pointer-events:none; opacity:.8;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 64' preserveAspectRatio='none' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 2 1000 62M0 9 1000 55M0 17 1000 47M0 24 1000 40M0 32H1000M0 40 1000 24M0 47 1000 17M0 55 1000 9M0 62 1000 2'/%3E%3C/svg%3E") 0 0/100% 100%;
+  }
+  html[data-hud=paramorphic] body footer>* {position:relative}
+  html[data-hud=paramorphic] body footer>#prompts {position:absolute}
+}
+@media (max-width:720px) {
+  html[data-hud] body #tour {font-size:17px; padding:9px 12px; gap:9px}
+  html[data-hud] body #tour svg {width:20px; height:20px}
+  html[data-hud] body #tour small {font-size:11.5px; margin-top:2px}
+  html[data-hud=paramorphic] body #mapBtn #mini {width:62px; height:70px}
+  html[data-hud=sana-nova] body #identity b {font-size:17px}
+}
+@media (prefers-reduced-motion:reduce) {html[data-hud] body * {animation:none!important; transition:none!important}}

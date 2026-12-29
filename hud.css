@@ -40,7 +40,7 @@ html[data-hud] body header :is(.subtitle,.head>span) {
 html[data-hud] body header .subtitle[hidden] {display:none}
 html[data-hud] body :is(h2,.display,#name) {font-weight:300; letter-spacing:-.03em; color:var(--k)}
 html[data-hud] body :is(b,strong,.pill,#count,#name32) {font-weight:450}
-html[data-hud] body.focused header :is(h1,.subtitle), html[data-hud]:not([data-hud=wave-station]) body.near header :is(h1,.subtitle) {display:none}
+html[data-hud] body.slicing header :is(h1,.subtitle), html[data-hud] body.focused header :is(h1,.subtitle), html[data-hud]:not([data-hud=wave-station]) body.near header :is(h1,.subtitle) {display:none}
 /* Way back: lowercase links like the site's tabs. */
 html[data-hud] body header :is(#project,#sheets-link,#sheets,.nav a) {
   vertical-align:middle; min-height:32px; height:auto; padding:6px 0; margin:0 18px 0 0; gap:8px; background:none; box-shadow:none; backdrop-filter:none; border:0; border-radius:0;
@@ -78,6 +78,7 @@ html[data-hud] body.bluehour .dock button:hover:after, html[data-hud=water-cherr
 html[data-hud] body #night {background:none; color:var(--k); font-weight:400; box-shadow:inset 0 0 0 1px var(--l)}
 html[data-hud] body #night:hover {background:var(--w); color:var(--k)}
 html[data-hud] body :is(#time,#hour) {font-size:13px; font-weight:400; font-variant-numeric:tabular-nums}
+html[data-hud] body :is(#lighting output,#sunbar output,#hour) {width:auto; min-width:68px; text-align:center; white-space:nowrap}
 html[data-hud] body :is(button,a,input,canvas):focus-visible {outline:2px solid var(--a); outline-offset:3px}
 /* One quiet track for the sun, with the accent as its handle. */
 html[data-hud] body :is(#sun,#light #time) {appearance:none; background:none; height:22px}

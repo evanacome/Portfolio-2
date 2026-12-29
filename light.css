@@ -101,3 +101,35 @@ h2, .section-head h1, .computation h1, #cv-title,
   :root {--gutter:clamp(6px,2vw,10px)}
   #catalog {--above:clamp(40px,7svh,64px); --between:clamp(64px,11svh,100px); scroll-margin-top:calc(16px - var(--above))}
 }
+
+/* The CV reads like a printed page: small type, fine rules, three columns. */
+#cv .label {font-size:13px; letter-spacing:0; margin-bottom:6px}
+#cv h3, #cv .honors h3, #cv dt {font-size:14px; line-height:1.35; letter-spacing:-.01em}
+#cv p, #cv li, #cv dd, #cv article span, #cv .role {font-size:13px; line-height:1.42; letter-spacing:0}
+#cv p {margin-top:2px}
+#cv article, #cv dl div, #cv li {padding-block:7px}
+.cv-head .save {font-size:13px; letter-spacing:0}
+@media (min-width:761px) {
+  #cv {
+    grid-template-columns:minmax(0,.5fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"title experience skills" "title education skills" "title research skills" "title work awards";
+    grid-template-rows:auto auto 1fr auto;
+    gap:24px clamp(24px,3vw,56px); padding-block:clamp(40px,5vw,72px);
+  }
+  #cv #cv-title {font-size:clamp(28px,2.4vw,44px)}
+  .cv-head .save {margin-top:4px}
+  #cv dl div {display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1fr); gap:12px; align-items:baseline}
+  #cv dd {margin:0; max-width:none}
+}
+/* Wide enough for the whole CV to fit on one screen. */
+@media (min-width:1100px) {
+  #cv {
+    grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"title experience skills" "work education skills" "work research awards";
+    grid-template-rows:auto auto auto;
+  }
+}
+@media (max-width:760px) {
+  #cv {row-gap:22px}
+  #cv dl div {padding-block:7px; line-height:1.3}
+}

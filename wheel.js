@@ -4,14 +4,6 @@
 const order = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry"];
 const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44]};
 const computed = {"sana-nova":"Filtering daylight", "wave-station":"Weaving the roof", velare:"Parting the veil", paramorphic:"Curves in tension"};
-const lines = {
-  "sana-nova":"How can a research center keep its garden open to the neighborhood?",
-  "wave-station":"What brings people to a station when they have no train to catch?",
-  velare:"What if the theatre curtain opened onto the street?",
-  catasta:"How can a collection of private rooms share a front door?",
-  paramorphic:"How many ways can timber and string support a chemistry exhibition?",
-  "water-cherry":"How does Kengo Kuma’s house frame the garden from one room to the next?"
-};
 const list = order.map(slug => projects.find(p => p.slug === slug));
 const count = list.length;
 const $ = id => document.getElementById(id);
@@ -45,7 +37,6 @@ const labels = list.map((p, i) => {
 // "place" is where the wheel is, "goal" where it is heading. One whole step is one project.
 let place = calm.matches ? 0 : -1, goal = 0, shown = -1, running = 0, last = 0, isOpen = false;
 const angle = 37;
-const across = () => document.body.dataset.way === "across";
 let radius = 0, nameRadius = 0, noteRoom = 0;
 
 function measure() {
@@ -57,30 +48,15 @@ function measure() {
   draw();
 }
 
-// Sideways, the pictures stand on one ground line and the front one is the largest.
-const sizes = [1, .43, .35, .28, .22];
-const between = (stops, far) => { const i = Math.min(stops.length - 2, Math.floor(far)); return stops[i] + (stops[i + 1] - stops[i]) * (far - i); };
-function drawAcross() {
-  const width = cards[0].offsetWidth, gap = phone.matches ? 12 : 22, stops = [0];
-  for (let i = 1; i < sizes.length; i++) stops.push(stops[i - 1] + (sizes[i - 1] + sizes[i]) * width / 2 + gap);
-  for (let i = 0; i < count; i++) {
-    const d = mod(i - place + count / 2) - count / 2, far = Math.abs(d);
-    cards[i].style.visibility = "visible";
-    cards[i].style.transform = `translateX(${Math.sign(d) * between(stops, far)}px) scale(${between(sizes, far)})`;
-    cards[i].style.setProperty("--veil", Math.min(.5, far * .14).toFixed(3));
-    const fade = 1 - far * 2.4;
-    labels[i].style.transform = `translateX(${d * 90}px)`;
-    labels[i].style.opacity = Math.max(0, fade).toFixed(3);
-    labels[i].style.visibility = fade > .02 ? "visible" : "hidden";
-  }
-}
-function drawDown() {
+function draw() {
   for (let i = 0; i < count; i++) {
     const d = mod(i - place + count / 2) - count / 2, far = Math.abs(d);
     const card = cards[i], name = labels[i];
     card.style.visibility = far * angle < 88 ? "visible" : "hidden";
     card.style.transform = `translateZ(${-radius}px) rotateX(${-d * angle}deg) translateZ(${radius}px)`;
-    card.style.setProperty("--veil", Math.min(.62, far * .5).toFixed(3));
+    // Only the front project keeps its color. The others drain to black and white and pale.
+    card.style.setProperty("--grey-out", Math.min(1, far * 1.25).toFixed(3));
+    card.style.setProperty("--veil", Math.min(.5, far * .4).toFixed(3));
     const turn = d * 25, rad = turn * Math.PI / 180;
     // Names below the front one move down to leave room for its note.
     const y = nameRadius * Math.sin(rad) + noteRoom * Math.max(0, Math.min(1, d));
@@ -89,13 +65,9 @@ function drawDown() {
     name.style.opacity = Math.max(0, fade).toFixed(3);
     name.style.visibility = fade > 0.02 ? "visible" : "hidden";
   }
-}
-function draw() {
-  across() ? drawAcross() : drawDown();
   const near = mod(Math.round(place));
   if (near !== shown) {
     shown = near;
-    $("front-line").textContent = lines[list[near].slug];
     $("front-type").textContent = list[near].type;
     $("front-open").setAttribute("aria-label", "Open " + list[near].title);
     labels.forEach((l, i) => i === near ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
@@ -153,13 +125,7 @@ function land() {
   rest = goal;
 }
 
-const along = event => across() ? event.clientX : event.clientY;
-const stride = () => across() ? cards[0].offsetWidth * .8 : cards[0].offsetHeight * 1.05;
-document.querySelectorAll("#ways button").forEach(button => button.onclick = () => {
-  document.body.dataset.way = button.dataset.way;
-  document.querySelectorAll("#ways button").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-  measure();
-});
+const stride = () => cards[0].offsetHeight * 1.05;
 
 // Fingers and mouse drags turn it too.
 let grip = null, dragged = false;
@@ -167,18 +133,18 @@ wheel.addEventListener("pointerdown", event => {
   if (event.button || isOpen) return;
   clearTimeout(settle);
   dragged = false;
-  grip = {id:event.pointerId, y:along(event), from:goal, speed:0, t:event.timeStamp, at:along(event)};
+  grip = {id:event.pointerId, y:event.clientY, from:goal, speed:0, t:event.timeStamp, at:event.clientY};
 });
 window.addEventListener("pointermove", event => {
   if (!grip || event.pointerId !== grip.id) return;
-  const travel = grip.y - along(event);
+  const travel = grip.y - event.clientY;
   if (Math.abs(travel) > 6) dragged = true;
   if (!dragged) return;
   document.body.classList.add("turned");
   const dt = Math.max(1, event.timeStamp - grip.t);
-  grip.speed = .7 * (grip.at - along(event)) / dt + .3 * grip.speed;
+  grip.speed = .7 * (grip.at - event.clientY) / dt + .3 * grip.speed;
   grip.t = event.timeStamp;
-  grip.at = along(event);
+  grip.at = event.clientY;
   if (!calm.matches) go(grip.from + travel / stride());
 });
 function release(event) {
@@ -186,7 +152,7 @@ function release(event) {
   const {from, y, speed} = grip;
   grip = null;
   if (!dragged) return;
-  const moved = (y - along(event)) / stride();
+  const moved = (y - event.clientY) / stride();
   let to = Math.round(from + moved + Math.max(-.8, Math.min(.8, speed * .35)));
   if (to === from && Math.abs(moved) > .1) to += Math.sign(moved);
   go(to);

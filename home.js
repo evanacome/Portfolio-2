@@ -264,7 +264,11 @@ function showProject(project, images) {
 }
 
 // Portraits in Projects can use a different gallery view and crop from the carousel.
+// Named pictures belong to the covers and leave the project galleries unchanged.
 const portraits = {
+  "wave-station": { picture: "park-walk", focus: "42%", alt: "Drawing of the park walk beneath Limen Station’s canopy" },
+  "catasta": { picture: "kingston", focus: "46%", alt: "Catasta’s galleries and market seen from above West Kingston Avenue" },
+  "paramorphic": { picture: "motion", alt: "Children moving around the outdoor chemistry exhibit" },
   "velare": { cover: 1, focus: "49%" },
   "water-cherry": { cover: 1, focus: "44%" }
 };
@@ -273,12 +277,12 @@ const cards = projects.map((project, i) => {
   const card = document.createElement("article");
   card.className = "work";
   card.id = project.slug;
-  const { cover = 0, focus = project.focus } = portraits[project.slug] ?? {};
-  const image = asset(project, cover);
+  const { cover = 0, focus = project.focus, picture, alt = project.views[cover] } = portraits[project.slug] ?? {};
+  const image = picture ? "assets/" + project.slug + "-" + picture + ".webp" : asset(project, cover);
   card.style.setProperty("--focus", focus);
   card.innerHTML = `
     <a class="frame" href="${projectLink(project)}#portfolio" aria-label="Open ${project.title}">
-      <img alt="${project.views[cover]}"
+      <img alt="${alt}"
            sizes="(max-width:760px) min(135vw,74svh), 31vw" loading="lazy" decoding="async" fetchpriority="low">
     </a>
     <button type="button" class="frame technical" aria-haspopup="dialog" hidden>

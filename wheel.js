@@ -128,7 +128,6 @@ window.addEventListener("studymotion", () => { if (!running) move(); });
 function tick(now) {
   const dt = Math.min(50, now - last);
   last = now;
-  window.dispatchEvent(new Event("wheelturn"));
   place += (goal - place) * (1 - Math.exp(-dt / 210));
   if (Math.abs(goal - place) < .0008) place = goal;
   draw();

@@ -132,14 +132,8 @@ const coverPen = (() => {
       clearTimeout(resume);
       resume=setTimeout(()=>{resume=0;sync()},125);
     },{passive:true});
-    // The home page's wheel does not scroll. It says when it turns, and rests the
-    // paper while a project covers it. Its computation side draws in white.
-    window.addEventListener("wheelturn",()=>{
-      if (reduced.matches) return;
-      stop();
-      clearTimeout(resume);
-      resume=setTimeout(()=>{resume=0;sync()},125);
-    });
+    // On the home page the drawing keeps going while the wheel turns. It rests only
+    // while a project covers it. The computation side draws in white.
     new MutationObserver(()=>{render();sync()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
     const dialogs=new MutationObserver(sync);
     document.addEventListener("DOMContentLoaded",()=>{

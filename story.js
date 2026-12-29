@@ -64,6 +64,7 @@ function createStory({project, next, room, links}) {
   function picture(item, size) {
     const figure = make("figure"), button = make("button", "plate"), img = new Image(item.w, item.h);
     const name = item.alt || item.cap;
+    figure.style.setProperty("--shape", item.w / item.h);
     img.alt = name;
     img.decoding = "async";
     if (first) img.fetchPriority = "high"; else img.loading = "lazy";
@@ -106,6 +107,7 @@ function createStory({project, next, room, links}) {
     }
     if (item.pair) {
       const pair = make("div", "pair");
+      pair.style.setProperty("--shape", item.pair[0].w / item.pair[0].h);
       pair.append(...item.pair.map(one => picture(one, "half")));
       return pair;
     }

@@ -259,7 +259,7 @@ function showProject(project, images) {
     award.href = "#" + recognition.id;
     award.querySelector("span").textContent = recognition.querySelector("h3").textContent;
   }
-  field("title").href = projectLink(project) + "#portfolio";
+  field("title").href = projectLink(project);
   warmWhenQuiet();
 }
 
@@ -283,14 +283,14 @@ const cards = projects.map((project, i) => {
   const image = picture ? "assets/" + project.slug + "-" + picture + ".webp" : asset(project, cover);
   card.style.setProperty("--focus", focus);
   card.innerHTML = `
-    <a class="frame" href="${projectLink(project)}#portfolio" aria-label="Open ${project.title}">
+    <a class="frame" href="${projectLink(project)}" aria-label="Open ${project.title}">
       <img alt="${alt}"
            sizes="(max-width:760px) min(135vw,74svh), 31vw" loading="lazy" decoding="async" fetchpriority="low">
     </a>
     <button type="button" class="frame technical" aria-haspopup="dialog" hidden>
       <img alt="" loading="lazy"><span class="enlarge" aria-hidden="true">+</span>
     </button>
-    <h3><a href="${projectLink(project)}#portfolio">${project.title}</a></h3>
+    <h3><a href="${projectLink(project)}">${project.title}</a></h3>
     <p class="study-kind" hidden></p>
     <p class="work-type">${project.type}</p>`;
   gallery.append(card);

@@ -1,0 +1,72 @@
+/* A project as one scrolling page. Loaded after light.css. */
+body.telling {background:#fff; overflow:auto}
+.telling #reader {display:none}
+.telling .project-bar {position:sticky; top:0; z-index:5}
+#story {
+  --page:min(1160px, 100vw - 2 * var(--side)); --side:clamp(20px,5vw,72px); --gap:clamp(88px,12vw,176px);
+  color:#4f4f4b; font-weight:300; font-size:17px; line-height:1.65; letter-spacing:-.006em; padding-bottom:var(--gap);
+}
+#story > * {width:var(--page); margin-inline:auto}
+#story > dialog {width:100vw}
+#story header {
+  display:grid; grid-template-columns:1fr auto; column-gap:40px; align-items:end;
+  padding:clamp(72px,13svh,150px) 0 clamp(48px,8svh,96px);
+}
+#story h1 {margin:0; font-size:clamp(46px,5.4vw,80px); font-weight:250; line-height:1; letter-spacing:-.045em; color:#1a1a18}
+#story header p {grid-column:1; margin-top:14px; font-size:19px}
+#story header ul {grid-area:1/2/3/3; list-style:none; margin:0; padding:0; font-size:15px; line-height:1.75}
+#story .lead {
+  width:min(var(--page),760px); margin-block:var(--gap); font-size:clamp(21px,2vw,27px); line-height:1.5;
+  letter-spacing:-.018em; color:#33332f; text-wrap:pretty;
+}
+#story .words {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,4vw,64px); margin-block:var(--gap) clamp(44px,5.5vw,84px)}
+#story h2 {margin:0; font-size:26px; font-weight:300; line-height:1.25; letter-spacing:-.028em; color:#1a1a18}
+#story .words p {grid-column:span 2; max-width:36em; padding-top:.2em; text-wrap:pretty}
+#story figure {position:relative; margin-block:0}
+#story > figure + figure, #story > figure + .set, #story > .set + figure {margin-top:clamp(64px,8vw,120px)}
+#story > .wide-s {width:min(var(--page),640px)}
+#story > .wide-m {width:min(var(--page),860px)}
+#story .plate {display:block; width:100%; cursor:zoom-in}
+#story .plate:focus-visible {outline:2px solid #6f263f; outline-offset:4px}
+#story img {display:block; width:100%; height:auto}
+#story figcaption {display:block; margin-top:14px; font-size:14px; line-height:1.45; color:#6a6a65}
+#story .set {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(48px,6vw,88px) clamp(24px,4vw,64px)}
+#story .steps .plate {width:min(62%,224px)}
+#story .steps figcaption {margin-top:22px}
+#story .joints {gap:clamp(16px,2vw,28px)}
+/* The two street fronts are one drawing, from edge to edge of the window. */
+#story > .pair {width:100%; display:grid; grid-template-columns:1fr 1fr}
+#story .pair figcaption {padding-inline:var(--side)}
+/* Labels stand on the thin lines at the top of a section. */
+#story .tags {position:relative; height:26px; font-size:14px; line-height:20px; color:#4f4f4b}
+#story .tags span {position:absolute; bottom:4px; white-space:nowrap; margin-left:-2px}
+#story .end {display:flex; flex-wrap:wrap; gap:12px clamp(24px,3.4vw,52px); margin-top:var(--gap)}
+#story .end a {display:flex; align-items:center; min-height:44px; font-size:19px; color:#1a1a18; text-decoration:underline; text-decoration-color:#c9c9c4; text-decoration-thickness:1px; text-underline-offset:.35em}
+#story .end a:hover {text-decoration-color:currentColor}
+#story .end a:last-child {margin-left:auto}
+
+.story-zoom {width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#fff}
+.story-zoom .pane {width:100%; height:100%; overflow:auto; display:flex; overscroll-behavior:contain}
+#story .story-zoom img {margin:auto; flex:none; max-width:none; cursor:zoom-in}
+#story .story-zoom img.near {cursor:zoom-out}
+.story-zoom button {position:fixed; right:16px; top:16px; min-height:44px; padding:0 18px; background:#fffffff0; color:#1a1a18; font-size:15px}
+
+@media (max-width:760px) {
+  #story {font-size:16px; line-height:1.6}
+  #story header {display:block; padding:56px 0 44px}
+  #story header ul {margin-top:26px}
+  #story .words {display:block}
+  #story .words p {margin-top:12px; padding:0}
+  #story > :is(.wide-m,.wide-l) {width:100%}
+  #story > :is(.wide-m,.wide-l) figcaption {padding-inline:var(--side)}
+  #story .set {gap:32px 20px}
+  #story .steps {grid-template-columns:1fr 1fr}
+  #story .steps .plate {width:70%}
+  #story .steps figcaption {margin-top:14px}
+  #story :is(.plans,.joints) {grid-template-columns:1fr; gap:44px}
+  #story .plans .plate {width:78%; margin-inline:auto}
+  #story > .pair {grid-template-columns:1fr; gap:40px}
+  #story .tags {display:none}
+  #story .end {display:grid; gap:4px}
+  #story .end a:last-child {margin-left:0}
+}

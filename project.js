@@ -24,7 +24,16 @@ function renderProject() {
   const column=createColumn({books:[project],next,reader:book});
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
+  // A project with a story opens on it, and keeps its book one tab away.
+  const story=stories[slug]&&createStory({project,next,room:el("story"),links:[["#portfolio","Project book"],["#model","3D model"],...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[])]});
   const tabs=new Map([["portfolio",el("to-book")],["model",el("model")]]);
+  if(story){
+    const link=document.createElement("a");
+    link.href="#project";
+    link.textContent="Project";
+    nav.prepend(link);
+    tabs.set("project",link);
+  }
   const more=document.createElement("button");
   const extras=document.createElement("div");
   extras.id="interactive-views";
@@ -114,20 +123,21 @@ function renderProject() {
   function route(hash,change=true,modelView){
     // Legacy photo and overview links open the same book as the project cover.
     // A drawings link from a model skips the opening render.
-    const nextView=tabs.has(hash.slice(1)) ? hash.slice(1) : "portfolio";
+    const nextView=tabs.has(hash.slice(1)) ? hash.slice(1) : story && hash!=="#sheets" && !params.has("page") ? "project" : "portfolio";
     if(nextView==="walkthrough" && view!==nextView)return teachWalk();
     if(intro.open)intro.close();
     if(hash==="#sheets") start=2;
     activate(nextView,change || !!hash,modelView);
   }
   function activate(nextView,updateHash,modelView){
-    const reading=nextView==="portfolio";
+    const reading=nextView==="portfolio",telling=nextView==="project";
     const routeHash="#"+nextView;
     if (updateHash && routeHash!==location.hash)
       history.replaceState(history.state,"",routeHash);
     document.body.classList.toggle("reading",reading);
-    document.body.classList.toggle("exploring",!reading);
-    room.hidden=reading;
+    document.body.classList.toggle("exploring",!reading&&!telling);
+    document.body.classList.toggle("telling",telling);
+    room.hidden=reading||telling;
     // Only one WebGL scene or interactive drawing may run at a time.
     if(view!==nextView&&frame){frame.remove();frame=null}
     for(const [id,link] of tabs){
@@ -145,7 +155,8 @@ function renderProject() {
     book.setVisible(reading,start);
     column.setVisible(reading);
     if(reading)start=undefined;
-    if(!reading)launchScene(nextView,modelView);
+    story?.setVisible(telling);
+    if(!reading&&!telling)launchScene(nextView,modelView);
     window.scrollTo({top:0,behavior:"instant"});
     view=nextView;
   }

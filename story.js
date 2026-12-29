@@ -11,8 +11,8 @@ function createStory({project, next, room, links}) {
     return node;
   };
   const sizes = {
-    s: "(max-width:760px) 88vw, 640px", m: "(max-width:760px) 100vw, 860px", l: "(max-width:1240px) 100vw, 1160px", full: "100vw",
-    third: "(max-width:760px) 44vw, 340px", two: "(max-width:760px) 100vw, 560px", half: "(max-width:760px) 100vw, 50vw"
+    s: "(max-width:760px) 90vw, 600px", m: "(max-width:760px) 90vw, 860px", l: "(max-width:760px) 90vw, 860px", full: "(max-width:760px) 90vw, 1000px",
+    third: "(max-width:760px) 44vw, 320px", two: "(max-width:760px) 90vw, 480px", half: "(max-width:760px) 90vw, 500px"
   };
 
   // Words that stand beside parts of a drawing, placed by percent. A fourth value of 1 sets them right.

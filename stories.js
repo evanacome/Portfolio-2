@@ -167,7 +167,7 @@ const stories = {
         {src: "step-6", w: 676, h: 647, cap: "Bench, display and canopy"}]},
       {heading: "Testing at full scale", text: "We built each study around a person to test seat height, reach and clearance. The last one holds all four actions in a single frame."},
       {src: "full-scale", w: 2200, h: 1700, wide: "l", cap: "Full scale studies"},
-      {src: "studies", w: 2134, h: 637, wide: "l", alt: "Four studies, each beside a person", labels: [[1.6, 93.2, "Sit"], [21.3, 93.2, "Demonstrate"], [38.5, 93.2, "Display"], [69.5, 93.2, "Shade"]]},
+      {src: "studies", w: 2134, h: 637, wide: "l", alt: "Four studies, each beside a person", labels: [[1.6, 93.2, "Sit"], [19.6, 93.2, "Demonstrate"], [38.5, 93.2, "Display"], [69.5, 93.2, "Shade"]]},
       {heading: "A set of studs", text: "The pieces are cut and notched ahead, then packed flat. On site, it sets up in about four hours."},
       {src: "studs", w: 1229, h: 868, wide: "m", cap: "Every stud in the frame"},
       {set: 2, name: "two", items: [

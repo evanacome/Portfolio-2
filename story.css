@@ -26,7 +26,9 @@ body.telling {background:#fff; overflow:auto}
 #story > figure + figure, #story > figure + .set, #story > .set + figure {margin-top:clamp(64px,8vw,120px)}
 #story > .wide-s {width:min(var(--page),640px)}
 #story > .wide-m {width:min(var(--page),860px)}
-#story .plate {display:block; width:100%; cursor:zoom-in}
+#story > .wide-full {width:100%}
+#story > .wide-full figcaption {padding-inline:max(var(--side),(100vw - var(--page)) / 2)}
+#story .plate {display:block; position:relative; width:100%; cursor:zoom-in}
 #story .plate:focus-visible {outline:2px solid #6f263f; outline-offset:4px}
 #story img {display:block; width:100%; height:auto}
 #story figcaption {display:block; margin-top:14px; font-size:14px; line-height:1.45; color:#6a6a65}
@@ -34,6 +36,14 @@ body.telling {background:#fff; overflow:auto}
 #story .steps .plate {width:min(62%,224px)}
 #story .steps figcaption {margin-top:22px}
 #story .joints {gap:clamp(16px,2vw,28px)}
+#story .set.two {grid-template-columns:1fr 1fr; align-items:start}
+#story .set:is(.strip,.four) {grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Four levels of one plan, side by side without gaps. */
+#story .set.strip {gap:0; width:min(1480px,100vw - 2 * var(--side))}
+#story .set + .set {margin-top:clamp(64px,8vw,120px)}
+.labels {position:absolute; inset:0; pointer-events:none}
+.labels span {position:absolute; transform:translateY(-50%); white-space:nowrap; font-size:14px; line-height:1.2; color:#4f4f4b}
+.labels .right {transform:translate(-100%,-50%)}
 /* The two street fronts are one drawing, from edge to edge of the window. */
 #story > .pair {width:100%; display:grid; grid-template-columns:1fr 1fr}
 #story .pair figcaption {padding-inline:var(--side)}
@@ -47,7 +57,8 @@ body.telling {background:#fff; overflow:auto}
 
 .story-zoom {width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#fff}
 .story-zoom .pane {width:100%; height:100%; overflow:auto; display:flex; overscroll-behavior:contain}
-#story .story-zoom img {margin:auto; flex:none; max-width:none; cursor:zoom-in}
+.story-zoom .sheet {position:relative; margin:auto; flex:none}
+#story .story-zoom img {max-width:none; cursor:zoom-in}
 #story .story-zoom img.near {cursor:zoom-out}
 .story-zoom button {position:fixed; right:16px; top:16px; min-height:44px; padding:0 18px; background:#fffffff0; color:#1a1a18; font-size:15px}
 
@@ -58,12 +69,17 @@ body.telling {background:#fff; overflow:auto}
   #story .words {display:block}
   #story .words p {margin-top:12px; padding:0}
   #story > :is(.wide-m,.wide-l) {width:100%}
+  .labels span {font-size:11px}
   #story > :is(.wide-m,.wide-l) figcaption {padding-inline:var(--side)}
   #story .set {gap:32px 20px}
-  #story .steps {grid-template-columns:1fr 1fr}
+  #story .set:is(.steps,.moves,.strip,.four) {grid-template-columns:1fr 1fr}
+  #story .set.strip {gap:32px 0; width:100%}
+  #story .strip figcaption {padding-inline:var(--side) 8px}
+  #story .set.two {grid-template-columns:1fr; gap:44px}
+  #story .set.four {gap:32px 14px}
   #story .steps .plate {width:70%}
   #story .steps figcaption {margin-top:14px}
-  #story :is(.plans,.joints) {grid-template-columns:1fr; gap:44px}
+  #story :is(.plans,.joints:not(.four)) {grid-template-columns:1fr; gap:44px}
   #story .plans .plate {width:78%; margin-inline:auto}
   #story > .pair {grid-template-columns:1fr; gap:40px}
   #story .tags {display:none}

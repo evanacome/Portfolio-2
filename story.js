@@ -11,20 +11,32 @@ function createStory({project, next, room, links}) {
     return node;
   };
   const sizes = {
-    s: "(max-width:760px) 88vw, 640px", m: "(max-width:760px) 100vw, 860px", l: "(max-width:1240px) 100vw, 1160px",
-    third: "(max-width:760px) 44vw, 340px", half: "(max-width:760px) 100vw, 50vw"
+    s: "(max-width:760px) 88vw, 640px", m: "(max-width:760px) 100vw, 860px", l: "(max-width:1240px) 100vw, 1160px", full: "100vw",
+    third: "(max-width:760px) 44vw, 340px", two: "(max-width:760px) 100vw, 560px", half: "(max-width:760px) 100vw, 50vw"
   };
+
+  // Words that stand beside parts of a drawing, placed by percent. A fourth value of 1 sets them right.
+  function labels(item) {
+    const layer = make("div", "labels");
+    item.labels.forEach(([left, top, text, right]) => {
+      const label = make("span", right ? "right" : "", text);
+      label.style.left = left + "%";
+      label.style.top = top + "%";
+      layer.append(label);
+    });
+    return layer;
+  }
 
   // Any picture opens at full size. A second tap moves closer to that spot.
   const viewer = make("dialog", "story-zoom");
   viewer.addEventListener("keydown", event => event.stopPropagation());
   function enlarge(item, name) {
-    const pane = make("div", "pane"), img = new Image(), close = make("button", "", "Close");
+    const pane = make("div", "pane"), sheet = make("div", "sheet"), img = new Image(), close = make("button", "", "Close");
     img.src = folder + item.src + ".webp";
     img.alt = name;
     const fit = () => Math.min(innerWidth * .96, innerHeight * .94 * item.w / item.h);
     let near = false;
-    const size = () => { img.style.width = fit() * (near ? 2.5 : 1) + "px"; };
+    const size = () => { sheet.style.width = fit() * (near ? 2.5 : 1) + "px"; };
     img.onclick = event => {
       const box = img.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
@@ -39,7 +51,9 @@ function createStory({project, next, room, links}) {
     close.onclick = () => viewer.close();
     pane.onclick = event => { if (event.target === pane) viewer.close(); };
     size();
-    pane.append(img);
+    sheet.append(img);
+    if (item.labels) sheet.append(labels(item));
+    pane.append(sheet);
     viewer.replaceChildren(pane, close);
     viewer.setAttribute("aria-label", name);
     viewer.showModal();
@@ -63,6 +77,7 @@ function createStory({project, next, room, links}) {
     button.setAttribute("aria-label", "Enlarge: " + name);
     button.onclick = () => enlarge(item, name);
     button.append(img);
+    if (item.labels) button.append(labels(item));
     if (item.tags) {
       const tags = make("div", "tags");
       item.tags.forEach(([left, text]) => {
@@ -86,7 +101,7 @@ function createStory({project, next, room, links}) {
     }
     if (item.set) {
       const set = make("div", "set " + item.name);
-      set.append(...item.items.map(one => picture(one, "third")));
+      set.append(...item.items.map(one => picture(one, item.set === 2 ? "two" : "third")));
       return set;
     }
     if (item.pair) {

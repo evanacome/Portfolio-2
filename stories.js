@@ -42,5 +42,175 @@ const stories = {
         {src: "joint-3", w: 610, h: 550, cap: "Column. Girders bolt to plates welded to a round column"}]},
       {src: "above", w: 2200, h: 1579, wide: "l", cap: "From above North Tryon"}
     ]
+  },
+  "sana-nova": {
+    facts: ["Charlotte, NC", "Fall 2026", "With Carly Ly-Hang and Alex Montgomery", "Master’s Studio Design Award"],
+    rows: [
+      {src: "garden-axon", w: 1916, h: 1769, wide: "m", alt: "Sana Nova’s garden beneath the two lab wings, drawn from above"},
+      {lead: "We raised two lab wings above a public garden. A path through medicinal plants leads to the greenhouse."},
+      {src: "path", w: 1900, h: 1424, wide: "l", alt: "The garden path beneath the lab wings"},
+      {heading: "Two edges of the site", text: "The bend in I-277 gave us the first line of the plan. Each side of the divide became one half of the building."},
+      {set: 3, name: "moves", items: [
+        {src: "step-1", w: 676, h: 473, cap: "One block fills the site"},
+        {src: "step-2", w: 676, h: 473, cap: "I-277 divides two neighborhoods"},
+        {src: "step-3", w: 676, h: 473, cap: "Its bend cuts into both sides"},
+        {src: "step-4", w: 676, h: 474, cap: "The lab wings lift off the ground"},
+        {src: "step-5", w: 676, h: 474, cap: "A skylit atrium joins them"},
+        {src: "step-6", w: 676, h: 474, cap: "The garden passes beneath"}]},
+      {src: "site", w: 2054, h: 799, wide: "l", cap: "Site plan"},
+      {heading: "At garden level", text: "The public path meets the atrium stair beneath the labs."},
+      {src: "ground", w: 2047, h: 915, wide: "l", cap: "Ground floor"},
+      {set: 2, name: "two", items: [
+        {src: "second", w: 1495, h: 708, cap: "Second floor"},
+        {src: "third", w: 1489, h: 706, cap: "Third floor"}]},
+      {heading: "Through the atrium", text: "Inside, the stair widens into seats. Outside, curved steps meet the path between the beds. Planting beds step up the edge of the greenhouse."},
+      {set: 2, name: "two", items: [
+        {src: "greenhouse", w: 1207, h: 1835, cap: "Inside the greenhouse"},
+        {src: "vertical-garden", w: 914, h: 924, cap: "A vertical garden"}]},
+      {heading: "One ground", text: "The street climbs toward the highway, and the garden climbs with it."},
+      {src: "elevation", w: 2200, h: 709, wide: "l", cap: "Long elevation"},
+      {src: "section", w: 2200, h: 719, wide: "l", cap: "Longitudinal section"},
+      {heading: "Above the garden", text: "The frame carries the research wings over the public path. At the greenhouse, clear glass replaces the perforated screen."},
+      {src: "frame", w: 1370, h: 904, wide: "l", cap: "The frame over the garden"},
+      {src: "wall", w: 1214, h: 1371, wide: "s", cap: "Greenhouse wall"},
+      {src: "street", w: 2200, h: 1700, wide: "l", cap: "The street edge"},
+      {src: "above", w: 2200, h: 1342, wide: "l", cap: "Summer solstice and equinox"}
+    ]
+  },
+  "wave-station": {
+    facts: ["Charlotte, NC", "2025 to 2026"],
+    rows: [
+      {src: "above", w: 2200, h: 1700, wide: "l", alt: "Limen Station and the public lawn from above"},
+      {lead: "A crossing between Third Ward and Uptown widens into a station hall. Beyond the tracks, the roof dips toward a stage and a public lawn."},
+      {src: "station", w: 2600, h: 1394, wide: "full", alt: "Limen Station beside the park"},
+      {heading: "West Trade Street", text: "Buildings cover 21 percent of the sampled land in Third Ward and 63 percent in Uptown. At the railway between them, the crossing widens into a public hall."},
+      {src: "map", w: 1736, h: 1289, wide: "l", cap: "Third Ward and Uptown"},
+      {set: 3, name: "moves", items: [
+        {src: "step-1", w: 957, h: 425, cap: "Two parts of Charlotte"},
+        {src: "step-2", w: 956, h: 425, cap: "One line over the tracks"},
+        {src: "step-3", w: 957, h: 434, cap: "The line widens into a hall"},
+        {src: "step-4", w: 956, h: 434, cap: "The hall bends around a park"},
+        {src: "step-5", w: 957, h: 435, cap: "The roof dips where they meet"},
+        {src: "step-6", w: 956, h: 435, cap: "The threshold between them"}]},
+      {heading: "A station and a public hall", text: "One entrance serves two kinds of visitor. Passengers climb past the dining gallery to a concourse above the trains. Anyone else can turn off at the foot of the stairs and stay for the piano."},
+      {src: "routes", w: 1864, h: 1671, wide: "m", cap: "1 Entrance, 2 Music steps, 3 Dining gallery, 4 Concourse, 5 Platforms. The solid line leads to the trains, the dotted one to the piano.", alt: "Two routes through the hall", labels: [[99.5, 38.7, "Roof", 1], [99.5, 50.9, "Concourse", 1], [99.5, 67.3, "Dining gallery", 1], [99.5, 87.3, "Ticketing hall", 1]]},
+      {heading: "Four levels", text: "Tickets, a café and the music steps sit level with the trains. The dining gallery looks down into the hall, the concourse crosses the tracks, and a garden grows on the roof of the offices."},
+      {set: 4, name: "strip", items: [
+        {src: "plan-1", w: 1188, h: 1492, cap: "Ticketing hall"},
+        {src: "plan-2", w: 1188, h: 1492, cap: "Dining gallery"},
+        {src: "plan-3", w: 1188, h: 1492, cap: "Concourse"},
+        {src: "plan-4", w: 1188, h: 1492, cap: "Planted terrace"}]},
+      {heading: "Cut and closed", text: "The same view twice, on one ground line. Cut open, the hall steps down from the street and the garden sits above the offices."},
+      {src: "cut", w: 2053, h: 945, wide: "l", cap: "Cut open"},
+      {src: "closed", w: 2200, h: 1700, wide: "l", cap: "Closed"},
+      {heading: "Street to tracks", text: "One roof rises over the hall, dips at the offices and lifts again over the trains."},
+      {src: "section", w: 3200, h: 1067, wide: "full", cap: "Longitudinal section"},
+      {heading: "The shell arrives by train", text: "The columns and roof frame stand first. Shell strips come in by rail, bolt into one bay, then hang from the ring. The joints, strips and delivery by rail are proposed."},
+      {src: "shell", w: 2200, h: 1700, wide: "l", cap: "One bay, cut on grid A"},
+      {set: 4, name: "joints four", items: [
+        {src: "joint-1", w: 561, h: 760, cap: "Foot. A casting welds to four tubes and bolts to the slab"},
+        {src: "joint-2", w: 561, h: 760, cap: "Ring. One casting takes five tubes and pins to the shell"},
+        {src: "joint-3", w: 561, h: 760, cap: "Concourse edge. The truss bolts up to anchors in the deck"},
+        {src: "joint-4", w: 561, h: 760, cap: "Roof joint. Beams weld to stubs, the chord bolts in a sleeve"}]},
+      {src: "park-walk", w: 2200, h: 1700, wide: "l", cap: "The park walk"}
+    ]
+  },
+  "catasta": {
+    facts: ["Wilmore, Charlotte, NC", "Spring 2024", "Team of four"],
+    rows: [
+      {src: "galleries", w: 2046, h: 863, wide: "l", alt: "Catasta’s stairs, landings and galleries drawn without the rooms"},
+      {lead: "In Wilmore, the walk home passes a market, a courtyard and a series of planted galleries. Each landing gives neighbors a place to stop."},
+      {src: "wilmore", w: 2600, h: 1394, wide: "full", alt: "Catasta’s courtyard in Wilmore"},
+      {heading: "Where two scales meet", text: "Kingston runs past porches and pitched roofs. Across South Tryon, a single building can fill most of a block. The site sits between them."},
+      {src: "site", w: 2054, h: 1347, wide: "l", cap: "Wilmore and South End"},
+      {set: 3, name: "moves", items: [
+        {src: "step-1", w: 676, h: 473, cap: "Four lots on West Kingston Avenue"},
+        {src: "step-2", w: 676, h: 473, cap: "Low wings frame a market and court"},
+        {src: "step-3", w: 676, h: 473, cap: "Two floors of rooms cross the wings"},
+        {src: "step-4", w: 676, h: 474, cap: "The next pair turns away from them"},
+        {src: "step-5", w: 676, h: 474, cap: "The last pair turns back again"},
+        {src: "step-6", w: 676, h: 474, cap: "Galleries join every landing"}]},
+      {heading: "The walk home", text: "Take away the rooms and the stairs, landings and open galleries still hold together. Every front door opens onto them."},
+      {src: "courtyard", w: 2200, h: 1700, wide: "l", cap: "The galleries over the court"},
+      {heading: "Above the market", text: "Each pair of floors turns, so its roof becomes the next terrace."},
+      {src: "section", w: 3200, h: 1236, wide: "full", cap: "Section through the court"},
+      {heading: "Floors that turn", text: "The market opens to the court. Above it, the wings shift with each pair of floors."},
+      {src: "market", w: 2200, h: 1593, wide: "l", cap: "Market and court"},
+      {set: 2, name: "two", items: [
+        {src: "plan-1", w: 821, h: 743, cap: "Second floor, shared rooms and terraces"},
+        {src: "plan-2", w: 821, h: 743, cap: "Third and fourth floors"},
+        {src: "plan-3", w: 821, h: 744, cap: "Fifth and sixth floors"},
+        {src: "plan-4", w: 821, h: 744, cap: "Seventh and eighth floors"}]},
+      {heading: "Four pairs of floors", text: "Lifted apart, each pair shows its own turn."},
+      {src: "pairs", w: 1642, h: 1613, wide: "m", alt: "The four pairs of floors lifted apart", labels: [[99.4, 10.8, "Rooms and roof garden", 1], [99.4, 32.3, "Rooms and terraces", 1], [99.4, 53.9, "Rooms", 1], [99.4, 75.4, "Market, studios, gym", 1]]},
+      {src: "rooms", w: 2200, h: 1700, wide: "l", cap: "A room, the gym and the studios"},
+      {heading: "Two front doors", text: "The kitchen sits by the door, the bath in the middle and the bed at the window. Each window angles out from the wall to catch a longer view."},
+      {src: "two-rooms", w: 1622, h: 1356, wide: "m", cap: "Two rooms"},
+      {src: "front-door", w: 2200, h: 1700, wide: "l", cap: "Outside the front door"},
+      {src: "landing", w: 2200, h: 1700, wide: "l", cap: "Looking down from the landing"}
+    ]
+  },
+  "paramorphic": {
+    facts: ["Design-build studio", "Fall 2025", "With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui", "Design Excellence Award for Aesthetic & Craft Merit"],
+    rows: [
+      {src: "frame", w: 1101, h: 763, wide: "m", alt: "Paramorphic’s bench, display and canopy in one timber frame"},
+      {lead: "We built a chemistry exhibit at the scale of a child. Timber frames and taut strings form a bench, a display and a canopy."},
+      {src: "exhibit", w: 2600, h: 1394, wide: "full", alt: "Children around the chemistry exhibit in a schoolyard"},
+      {heading: "Straight lines, curved surfaces", text: "We tested each action on its own before joining them. Rotating one frame changes the angle of every string, and the straight threads trace a curve."},
+      {src: "actions", w: 2134, h: 1227, wide: "l", alt: "Studies for sitting, demonstrating, displaying and shading", labels: [[1.6, 55.5, "Sit"], [52.9, 55.5, "Demonstrate"], [1.6, 96.5, "Display"], [35.1, 96.5, "Shade"], [68.1, 96.5, "All together"]]},
+      {set: 3, name: "moves", items: [
+        {src: "step-1", w: 676, h: 657, cap: "One unit"},
+        {src: "step-2", w: 676, h: 657, cap: "Copy and mirror"},
+        {src: "step-3", w: 676, h: 657, cap: "Grow and expand"},
+        {src: "step-4", w: 676, h: 647, cap: "Rotate"},
+        {src: "step-5", w: 676, h: 647, cap: "Thread the strings"},
+        {src: "step-6", w: 676, h: 647, cap: "Bench, display and canopy"}]},
+      {heading: "Testing at full scale", text: "We built each study around a person to test seat height, reach and clearance. The last one holds all four actions in a single frame."},
+      {src: "full-scale", w: 2200, h: 1700, wide: "l", cap: "Full scale studies"},
+      {src: "studies", w: 2134, h: 637, wide: "l", alt: "Four studies, each beside a person", labels: [[1.6, 93.2, "Sit"], [21.3, 93.2, "Demonstrate"], [38.5, 93.2, "Display"], [69.5, 93.2, "Shade"]]},
+      {heading: "A set of studs", text: "The pieces are cut and notched ahead, then packed flat. On site, it sets up in about four hours."},
+      {src: "studs", w: 1229, h: 868, wide: "m", cap: "Every stud in the frame"},
+      {set: 2, name: "two", items: [
+        {src: "build-1", w: 552, h: 341, cap: "Notch. Studs lock into each other"},
+        {src: "build-2", w: 551, h: 341, cap: "Bolt. One hour"},
+        {src: "build-3", w: 551, h: 341, cap: "Paint. Color marks where to sit and stand"},
+        {src: "build-4", w: 551, h: 341, cap: "Thread. Over 500 pins, three hours"}]},
+      {src: "finished", w: 2200, h: 1700, wide: "l", cap: "The finished exhibit"},
+      {heading: "In the schoolyard", text: "Children can gather around a demonstration or watch from the low edge of the structure."},
+      {src: "elevation", w: 2039, h: 928, wide: "l", cap: "Elevation"},
+      {src: "schoolyard", w: 2200, h: 1700, wide: "l", alt: "Paramorphic in the schoolyard"}
+    ]
+  },
+  "water-cherry": {
+    facts: ["Original architecture by Kengo Kuma", "Fall 2025", "Japanese Spaces and Concepts"],
+    rows: [
+      {src: "site", w: 2043, h: 1133, wide: "l", alt: "Water Cherry House and its pond, drawn from above"},
+      {lead: "How much of a house can a photograph reveal? I used the rhythm of timber bays to reconstruct Kengo Kuma’s house around a pond."},
+      {src: "garden", w: 2200, h: 1700, wide: "l", cap: "Across the garden"},
+      {heading: "A house around a pond", text: "The house is broken into small pavilions, and the water runs between them. Cherry trees stand along the edge of the garden."},
+      {set: 3, name: "moves", items: [
+        {src: "step-1", w: 676, h: 458, cap: "Separate pavilions"},
+        {src: "step-2", w: 676, h: 458, cap: "A pond between them"},
+        {src: "step-3", w: 676, h: 458, cap: "Covered crossings"},
+        {src: "step-4", w: 676, h: 459, cap: "Low roofs and deep eaves"},
+        {src: "step-5", w: 676, h: 459, cap: "Glass toward the garden"},
+        {src: "step-6", w: 676, h: 459, cap: "A walk around the water"}]},
+      {heading: "Measuring the courtyard", text: "I aligned photographs along the pond’s edges to estimate the depth of each terrace. The living room opens to a terrace over the lower roofs."},
+      {src: "lower", w: 2031, h: 1236, wide: "l", cap: "Lower level"},
+      {src: "upper", w: 1878, h: 1289, wide: "l", cap: "Upper level"},
+      {heading: "Covered crossings", text: "Separate pavilions connect along the water’s edge. The main pavilion lifts the living room above the baths. Across the pond, the bedroom stays close to the water."},
+      {src: "crossings", w: 2047, h: 1229, wide: "l", cap: "Along the pond"},
+      {src: "elevations", w: 2052, h: 1275, wide: "l", cap: "Across the pond, and the main pavilion"},
+      {src: "pond", w: 2200, h: 1700, wide: "l", cap: "Beside the pond"},
+      {heading: "Layer by layer", text: "I took the main pavilion apart to see how the screens, frame and roof meet. The railings and roof fins are pulled out to the sides."},
+      {src: "layers", w: 2200, h: 1480, wide: "l", alt: "The main pavilion taken apart, from steel roof to ground floor", labels: [[79.7, 9.1, "Steel roof"], [79.7, 19.2, "Roof fins"], [79.7, 28.9, "Eaves"], [79.7, 45.1, "Upper floor"], [79.7, 59.7, "Support beams"], [79.7, 70.1, "Lower walls"], [79.7, 84.4, "Ground floor"]]},
+      {heading: "Inside a timber bay", text: "The room opens to the veranda through a line of posts and shoji. A wall of timber slats screens the bath from the garden, and storage sits between the two rooms."},
+      {src: "bedroom", w: 1915, h: 1302, wide: "l", cap: "The bedroom"},
+      {src: "bath-axon", w: 1914, h: 1399, wide: "l", cap: "The bath behind it"},
+      {heading: "Looking through timber", text: "The bath frames a single view of the garden. Along the front, the spacing of the timber bays gave me the measure of the house."},
+      {src: "timber", w: 2200, h: 1700, wide: "l", alt: "Looking through the timber screen"},
+      {src: "bath", w: 2055, h: 900, wide: "l", cap: "The garden from the bath"},
+      {src: "front", w: 2045, h: 363, wide: "full", cap: "Garden front"}
+    ]
   }
 };

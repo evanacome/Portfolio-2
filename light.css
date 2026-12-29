@@ -1,0 +1,50 @@
+/* The lighter look, loaded last on every page.
+   Windows has no Helvetica Neue and showed Arial, which has no light weight,
+   so the site brings its own font. */
+@font-face {
+  font-family:"Inter Site"; src:url("assets/fonts/inter-4.woff2") format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+:root, body {font-family:"Inter Site","Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif; font-optical-sizing:auto}
+
+/* Large headings are light. */
+h2, .section-head h1, .computation h1, #cv-title,
+#catalog > section > h3, #catalog #models-heading,
+.live-text h3, .plate-name, #study-name, #axon-title, #plate-reader h2, .signature-head h2, #project-info h2,
+.book-head h1, .toc-head h2, #column h1, #column h2, #walk-name, .detail .description h1 {
+  font-weight:300; letter-spacing:-.038em;
+}
+.opening .feature h1 {font-weight:300; letter-spacing:-.022em; padding-right:0}
+#cv-title {color:var(--black)}
+/* Small text stays regular, so it is easy to read. */
+.brand, footer .brand, #feature-title, #feature-walk, .work h3, #trail-name, #story-name,
+.specimen-name, #study-source, .book-head .signature, #column h3, #column li strong {font-weight:400}
+#cv .label, #chapters button[aria-current] {font-weight:500}
+
+/* On a computer the headings are also smaller. */
+@media (min-width:761px) and (min-height:501px) {
+  .opening .feature h1 {font-size:min(3.5vw,6.2svh,80px); margin-bottom:.4em}
+  #catalog {--heading:clamp(32px,min(2.9vw,6.4svh),58px)}
+  :is(#computations,#about) h2, #cv-title, .section-head h1, .computation h1 {font-size:min(4.6vw,9svh,92px)}
+}
+
+/* The project book sits on white, held by a fine edge and a soft shadow. */
+.reading {background:#fff}
+.magnified ~ .turn {background:#ffffffeb}
+#paper {box-shadow:0 0 0 1px #0000000f, 0 14px 34px -18px #0003}
+@media (max-width:760px) {#reader .turn {background:#ffffffcc}}
+
+/* The tabs at the top right: lowercase, light and widely spaced.
+   Grey until you are there, then black. No underlines. */
+@media (min-width:761px) {
+  .masthead nav, .project-bar nav {
+    --tab:#70706b; --tab-on:#11110f; text-transform:lowercase; letter-spacing:0;
+    font-size:clamp(14px,1vw,18px); gap:clamp(18px,2.5vw,52px);
+  }
+  :is(.masthead.on-black,.project-bar.inverse) nav {--tab:#a6a6a1; --tab-on:#fff}
+  .masthead nav a, .project-bar nav a, .project-bar.inverse nav a {color:var(--tab); font-weight:350; transition:color .2s ease}
+  :is(.masthead,.project-bar) nav a:is(:hover,:focus-visible,[aria-current]) {color:var(--tab-on); text-decoration:none}
+  .masthead nav a:last-child {text-decoration:none}
+  /* Thickened in place, so the other tabs never move. */
+  :is(.masthead,.project-bar) nav a[aria-current] {-webkit-text-stroke:.4px currentColor}
+}

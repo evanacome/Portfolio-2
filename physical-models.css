@@ -1,0 +1,55 @@
+/* Photographs of the physical models: the page, and the row on the home page.
+   Every picture in a row has the same height, and none is taller than 62% of the window. */
+.model-row, .physical-models .row {--gap:8px; display:flex; gap:var(--gap)}
+.physical-models .row {max-width:calc(var(--sum) * 62svh); margin:0 auto var(--gap)}
+.model-row > a, .physical-models .row > a {flex:var(--r) 1 0; min-width:0; display:block}
+.model-row img, .physical-models .row img {display:block; width:100%; height:auto; aspect-ratio:var(--r); object-fit:cover; background:#e4e3e0}
+
+.physical-models main {width:min(72vw,1240px); margin:clamp(36px,7svh,84px) auto clamp(80px,14svh,160px)}
+.physical-models h1 {margin:0 0 clamp(48px,9svh,104px); text-align:center; font-weight:300; font-size:clamp(34px,3.4vw,64px); line-height:1.05; letter-spacing:-.038em}
+.physical-models section {scroll-margin-top:72px}
+.physical-models section + section {margin-top:clamp(80px,14svh,150px)}
+.physical-models h2 {margin:0; text-align:center; font-weight:300; font-size:clamp(22px,1.75vw,34px); line-height:1.2; letter-spacing:-.025em}
+.physical-models h2 a {display:inline-block; padding-block:6px; margin-block:-6px}
+.physical-models h2 a:is(:hover,:focus-visible) {text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.24em}
+.physical-models section > p {margin:8px 0 clamp(18px,3svh,30px); text-align:center; font-size:clamp(13px,.95vw,17px); font-weight:300; color:#5f5f5a}
+.physical-models .row a {cursor:zoom-in}
+
+#model-photo {position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#fff}
+#model-photo[open] {display:grid; place-items:center}
+#model-photo img {max-width:calc(100vw - 160px); max-height:calc(100dvh - 96px); width:auto; height:auto}
+#model-photo button {position:absolute; min-width:44px; min-height:44px; padding:0; border:0; background:none; color:#11110f; cursor:pointer; font:inherit; font-size:15px}
+#model-photo svg {stroke:currentColor}
+#model-photo [data-step] {top:50%; transform:translateY(-50%)}
+#model-photo [data-step="-1"] {left:18px}
+#model-photo [data-step="1"] {right:18px}
+#model-photo .shut {top:10px; right:18px}
+
+/* Home page: one row under the Portfolio covers. */
+#catalog > #physical {padding-bottom:var(--between)}
+#catalog > #physical > h3 a:is(:hover,:focus-visible) {text-decoration:none}
+#physical .all-models {justify-self:end; align-self:end; min-height:44px; margin-bottom:-8px; display:inline-flex; align-items:center; gap:.7em; font-size:clamp(16px,1.24vw,22px); font-weight:300; letter-spacing:-.035em}
+#physical .all-models svg {stroke:currentColor}
+#physical .model-row {grid-column:1/-1; --gap:clamp(8px,.8vw,14px)}
+#physical .model-row span {display:block; margin-top:.7em; font-size:clamp(14px,1.05vw,19px); font-weight:300; letter-spacing:-.02em}
+
+@media (max-width:760px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .physical-models main {width:auto; margin-inline:var(--edge)}
+  #catalog > #physical {display:flex; flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 10px}
+  #catalog > #physical > h3 {flex:1 1 auto; text-align:left; white-space:nowrap}
+  #physical .all-models {margin:0 0 0 auto; font-size:14px}
+  #physical .model-row {width:100%}
+}
+/* Upright phones: the first of three pictures takes the full width. */
+@media (max-width:760px) and (orientation:portrait) {
+  .physical-models .row {max-width:none}
+  .model-row {flex-wrap:wrap; row-gap:14px}
+  .model-row > a {flex:0 0 calc(50% - var(--gap) / 2)}
+  .physical-models .row[data-count="3"] {flex-wrap:wrap}
+  .physical-models .row[data-count="4"] {flex-wrap:wrap}
+  .physical-models .row[data-count="4"] > a {flex:0 0 calc(50% - var(--gap) / 2)}
+  .physical-models .row[data-count="4"] img {aspect-ratio:.8}
+  .physical-models .row[data-count="3"] > a:first-child {flex:0 0 100%}
+  #model-photo img {max-width:100vw; max-height:calc(100dvh - 150px)}
+  #model-photo [data-step] {top:auto; bottom:14px; transform:none}
+}

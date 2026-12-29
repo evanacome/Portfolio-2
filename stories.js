@@ -6,7 +6,7 @@ const stories = {
   "velare": {
     facts: ["Charlotte, NC", "Spring 2025", "With Danielle Heckler", "Design Excellence Award"],
     rows: [
-      {src: "curtain", w: 1238, h: 1285, wide: "s", alt: "Cutaway of Velare’s lower floors, with the fins parting around the balconies"},
+      {src: "exploded", w: 2600, h: 3142, wide: "tall", alt: "Exploded axonometric of Velare: the floors, roof, fins, glass and red drapes drawn apart above rows of theater seats"},
       {lead: "We turned the theater curtain toward the street. White fins part at the lobby and balconies, putting the audience in view of passersby."},
       {src: "street", w: 1900, h: 1452, wide: "l", alt: "Velare’s entrance on North Tryon Street"},
       {heading: "From fabric to fins", text: "Two views meet at the Carolina Theatre, in to the stage and out to the street. The addition turns the curtain between them into a facade."},
@@ -26,6 +26,7 @@ const stories = {
       {src: "section-axon", w: 2070, h: 2200, wide: "l", cap: "Section axonometric", alt: "Velare cut open beside the Carolina Theatre, showing the lobby, stepped hall and upper floors next to the auditorium and stage"},
       {src: "section", w: 1833, h: 1462, wide: "l", cap: "Longitudinal section"},
       {heading: "Lobby to balcony", text: "A free plan of columns, benches and one round platform, open to the old auditorium. The black wall marks where the addition meets the theatre."},
+      {src: "curtain", w: 1238, h: 1285, wide: "s", cap: "The lower floors, cut open", alt: "Cutaway of Velare’s lower floors, with the fins parting around the balconies"},
       {src: "lobby", w: 2001, h: 1126, wide: "l", cap: "Lobby"},
       {set: 3, name: "plans", items: [
         {src: "plan-1", w: 660, h: 945, cap: "Upper lobby"},

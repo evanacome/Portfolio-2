@@ -33,6 +33,8 @@ body.telling {background:#fff; overflow:auto}
 #story :is(figure,.pair) {--fit:calc(max(var(--tall),240px) * var(--shape))}
 #story > figure {--wide:min(var(--page),var(--pic),var(--fit)); width:var(--wide)}
 #story > .wide-s {--wide:min(var(--page),var(--pic) * .7,var(--fit))}
+/* A detailed drawing that opens a page may fill most of the window. */
+#story > .wide-tall {--fit:calc(max(88svh,240px) * var(--shape))}
 #story > .wide-full {--wide:min(var(--page),var(--broad),var(--fit))}
 #story .set figure {width:100%; max-width:var(--fit)}
 #story .plate {display:block; position:relative; width:100%; cursor:zoom-in}

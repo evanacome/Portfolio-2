@@ -23,6 +23,7 @@ const stories = {
       {src: "site", w: 1938, h: 1361, wide: "l", cap: "North Tryon and East Sixth"},
       {src: "model-lit", w: 1650, h: 2200, wide: "l", cap: "Model with the lower floors lit", alt: "The whole model on its base, with warm light behind the fins and small trees along the streets"},
       {heading: "The tower and the theatre", text: "The tower rises beside the historic auditorium. The lobby connects the two at street level."},
+      {src: "section-axon", w: 2070, h: 2200, wide: "l", cap: "Section axonometric", alt: "Velare cut open beside the Carolina Theatre, showing the lobby, stepped hall and upper floors next to the auditorium and stage"},
       {src: "section", w: 1833, h: 1462, wide: "l", cap: "Longitudinal section"},
       {heading: "Lobby to balcony", text: "A free plan of columns, benches and one round platform, open to the old auditorium. The black wall marks where the addition meets the theatre."},
       {src: "lobby", w: 2001, h: 1126, wide: "l", cap: "Lobby"},

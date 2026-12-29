@@ -45,36 +45,57 @@ const stories = {
   },
   "sana-nova": {
     facts: ["Charlotte, NC", "Fall 2026", "With Carly Ly-Hang and Alex Montgomery", "Master’s Studio Design Award"],
+    even: true,
     rows: [
-      {src: "garden-axon", w: 1916, h: 1769, wide: "m", alt: "Sana Nova’s garden beneath the two lab wings, drawn from above"},
-      {lead: "We raised two lab wings above a public garden. A path through medicinal plants leads to the greenhouse."},
-      {src: "path", w: 1900, h: 1424, wide: "l", alt: "The garden path beneath the lab wings"},
-      {heading: "Two edges of the site", text: "The bend in I-277 gave us the first line of the plan. Each side of the divide became one half of the building."},
-      {set: 3, name: "moves", items: [
-        {src: "step-1", w: 676, h: 473, cap: "One block fills the site"},
-        {src: "step-2", w: 676, h: 473, cap: "I-277 divides two neighborhoods"},
-        {src: "step-3", w: 676, h: 473, cap: "Its bend cuts into both sides"},
-        {src: "step-4", w: 676, h: 474, cap: "The lab wings lift off the ground"},
-        {src: "step-5", w: 676, h: 474, cap: "A skylit atrium joins them"},
-        {src: "step-6", w: 676, h: 474, cap: "The garden passes beneath"}]},
+      {src: "opening", w: 2200, h: 1883, wide: "m", alt: "Sana Nova from above: the lab wings lifted off to show the public garden beneath, with people walking, picnicking and gardening"},
+      {lead: "Sana Nova is a health research center rooted in the green prescription, the idea that nature is part of health, healing and everyday life. Research, growing and rehabilitation come together here, and the landscape takes an active part in the healing."},
+      {src: "path-new", w: 1900, h: 1188, wide: "l", alt: "People walking the garden path beneath the lab wings"},
+      {heading: "Giving the ground back", text: "This land was once part of Brooklyn, a historically Black neighborhood displaced by urban development and the construction of I-\u2060277. We cut the city along the highway’s bend, laid each side over half of the building, and lifted the wings to return the ground to public life."},
+      {set: 3, name: "forms", items: [
+        {src: "form-1", w: 1100, h: 767, cap: "I-277 divides the city, with the site in red", alt: "Aerial map of Charlotte cut in two along the bend of I-277, with the site marked beside it"},
+        {src: "form-2", w: 1100, h: 767, cap: "Each side covers half of the site", alt: "Aerial photos of Brooklyn and Center City laid over two blocks, with I-277 between them and the coming cuts dashed"},
+        {src: "form-3", w: 1100, h: 767, cap: "The bend cuts into both sides", alt: "Three curves carved out of the two blocks, with the removed corners dashed and arrows following each cut"},
+        {src: "form-4", w: 1100, h: 767, cap: "The lab wings lift off the ground", alt: "Two white wings raised on columns above a green site"},
+        {src: "form-5", w: 1100, h: 767, cap: "The highway’s gap becomes the atrium", alt: "A glass atrium between the two raised wings"},
+        {src: "form-6", w: 1100, h: 767, cap: "The garden passes beneath", alt: "The finished form with the garden running below the wings"}]},
+      {src: "model-plan", w: 2200, h: 1375, wide: "l", cap: "Model from above", alt: "Physical model from above, with the curved cuts in the wood roof and the garden inside the bend"},
       {src: "site", w: 2054, h: 799, wide: "l", cap: "Site plan"},
-      {heading: "At garden level", text: "The public path meets the atrium stair beneath the labs."},
+      {heading: "Two kinds of public space", text: "The carved curves shape two kinds of public space. One opens to the city and the landscape for casual gathering. The other is framed by the building, for pausing and meeting. The public path runs beneath the labs to the atrium stair."},
       {src: "ground", w: 2047, h: 915, wide: "l", cap: "Ground floor"},
       {set: 2, name: "two", items: [
         {src: "second", w: 1495, h: 708, cap: "Second floor"},
         {src: "third", w: 1489, h: 706, cap: "Third floor"}]},
-      {heading: "Through the atrium", text: "Inside, the stair widens into seats. Outside, curved steps meet the path between the beds. Planting beds step up the edge of the greenhouse."},
-      {set: 2, name: "two", items: [
-        {src: "greenhouse", w: 1207, h: 1835, cap: "Inside the greenhouse"},
+      {src: "garden-core", w: 2200, h: 1134, wide: "l", cap: "Garden stair and elevators", alt: "People waiting at the elevators among the planting, with the garden stair rising behind them"},
+      {heading: "What the floors hold", text: "Public rooms fill the lower floors. Research labs, clinical care and work space sit above them, with places to grow on several levels."},
+      {set: 3, name: "forms", items: [
+        {src: "floor-1", w: 1100, h: 767, alt: "Lowest floor, mostly public and community space"},
+        {src: "floor-2", w: 1100, h: 767, alt: "Second diagram, with public space and work space in one wing and two separate cores"},
+        {src: "floor-3", w: 1100, h: 767, alt: "Middle floor, with research labs, work space and the greenhouse"},
+        {src: "floor-4", w: 1100, h: 767, alt: "Upper floor, mostly clinical care with work space and research labs"},
+        {src: "floor-5", w: 1100, h: 767, alt: "Top floor, with public space beside a planted roof"},
+        {src: "floor-key", w: 1100, h: 767, alt: "Color key: public and community, work and innovation, research labs, clinical care, growing and gardens, shared support"}]},
+      {heading: "Through the atrium", text: "The gardens continue into the building and shape how people arrive, move and gather. Inside, the stair widens into seats, and planting beds step up the edge of the greenhouse."},
+      {src: "atrium", w: 2200, h: 1375, wide: "l", cap: "Atrium from above", alt: "People meeting under the glass roof of the atrium"},
+      {src: "garden-axon", w: 1916, h: 1769, wide: "m", cap: "Section axon from the pool side", alt: "The lab wings cut open above the garden, showing the atrium stair and the greenhouse"},
+      {src: "stair", w: 2200, h: 1375, wide: "l", cap: "Atrium stair", alt: "Someone reading on the wide seats beside the atrium stair"},
+      {set: 2, name: "two match", items: [
+        {src: "greenhouse-new", w: 1400, h: 2130, cap: "Inside the greenhouse"},
         {src: "vertical-garden", w: 914, h: 924, cap: "A vertical garden"}]},
-      {heading: "One ground", text: "The street climbs toward the highway, and the garden climbs with it."},
+      {heading: "One ground", text: "The street climbs toward the highway, and the garden climbs with it. The landscape is planned to slow and filter rainwater on its way down, and to keep some for watering the plants."},
       {src: "elevation", w: 2200, h: 709, wide: "l", cap: "Long elevation"},
       {src: "section", w: 2200, h: 719, wide: "l", cap: "Longitudinal section"},
-      {heading: "Above the garden", text: "The frame carries the research wings over the public path. At the greenhouse, clear glass replaces the perforated screen."},
-      {src: "frame", w: 1370, h: 904, wide: "l", cap: "The frame over the garden"},
-      {src: "wall", w: 1214, h: 1371, wide: "s", cap: "Greenhouse wall"},
-      {src: "street", w: 2200, h: 1700, wide: "l", cap: "The street edge"},
-      {src: "above", w: 2200, h: 1342, wide: "l", cap: "Summer solstice and equinox"}
+      {src: "corner", w: 2200, h: 1375, wide: "l", cap: "The street edge"},
+      {heading: "Above the garden", text: "A concrete base carries the steel frame, and concrete cores anchor the wings above the landscape. At the greenhouse, clear glass replaces the perforated screen."},
+      {src: "frame-pale", w: 2192, h: 1446, wide: "l", cap: "The frame over the garden"},
+      {set: 2, name: "two match", items: [
+        {src: "wall-pale", w: 2008, h: 1947, cap: "Greenhouse wall"},
+        {src: "wall-section", w: 1243, h: 2597, cap: "Greenhouse section", alt: "Section through the greenhouse, with a tree rising through the floors and the garden below"}]},
+      {src: "sun-pale", w: 2200, h: 1342, wide: "l", cap: "Summer solstice and equinox"},
+      {heading: "The model", text: "The model shows how far the wings lift, and where the screen gives way to glass at the greenhouse."},
+      {src: "model-front", w: 2200, h: 1128, wide: "l", cap: "Model from the street", alt: "Physical model seen from the street, with the wings on columns above the garden"},
+      {set: 2, name: "two match", items: [
+        {src: "model-greenhouse", w: 2200, h: 1467, cap: "Greenhouse roof", alt: "Close view of the glass greenhouse roof in the model"},
+        {src: "model-dropoff", w: 2200, h: 1686, cap: "Drop-off", alt: "Close view of the curved glass wall over the drop-off in the model"}]}
     ]
   },
   "wave-station": {

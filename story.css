@@ -8,6 +8,9 @@ body.telling {background:#fff; overflow:auto}
   --page:min(var(--column), 100vw - 2 * var(--side)); --side:clamp(20px,5vw,72px); --gap:clamp(88px,12vw,176px);
   color:#4f4f4b; font-weight:300; font-size:17px; line-height:1.65; letter-spacing:-.006em; padding-bottom:var(--gap);
 }
+/* An even page: text, drawings and renders share one pair of edges, whatever the window. */
+#story.even {--column:min(860px, max(560px, var(--tall) * 1.6)); --pic:var(--column); --broad:var(--column)}
+#story.even .lead {width:min(var(--page),760px); margin-left:calc((100% - var(--page)) / 2)}
 #story > * {width:var(--page); margin-inline:auto}
 #story > dialog {width:100vw}
 #story header {
@@ -41,9 +44,14 @@ body.telling {background:#fff; overflow:auto}
 #story .steps figcaption {margin-top:22px}
 #story .joints {gap:clamp(16px,2vw,28px)}
 #story .set.two {grid-template-columns:1fr 1fr; align-items:start}
+/* Two pictures of different shape at one height. */
+#story .set.match {grid-template-columns:var(--cols); gap:clamp(24px,3vw,44px)}
 #story .set:is(.strip,.four) {grid-template-columns:repeat(4,minmax(0,1fr))}
 /* Four levels of one plan, side by side without gaps. */
 #story .set.strip {gap:0; width:var(--page)}
+/* Six steps read as one drawing, no larger than the others on the page. */
+#story .set.forms {--fit:calc(max(var(--tall),240px) * 1.7); width:min(var(--page),var(--pic),var(--fit)); gap:32px clamp(20px,2.4vw,36px)}
+#story .forms figcaption {margin-top:8px}
 #story .set + .set {margin-top:clamp(64px,8vw,120px)}
 .labels {position:absolute; inset:0; pointer-events:none}
 .labels span {position:absolute; transform:translateY(-50%); white-space:nowrap; font-size:14px; line-height:1.2; color:#4f4f4b}
@@ -77,6 +85,7 @@ body.telling {background:#fff; overflow:auto}
   #story .set.strip {gap:32px 0}
   #story .strip figcaption {padding-right:8px}
   #story .set.two {grid-template-columns:1fr; gap:44px}
+  #story .set.forms {width:var(--page); grid-template-columns:1fr 1fr; gap:32px 20px}
   #story .set.four {gap:32px 14px}
   #story .steps .plate {width:70%}
   #story .steps figcaption {margin-top:14px}

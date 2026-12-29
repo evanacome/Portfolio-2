@@ -102,6 +102,7 @@ function createStory({project, next, room, links}) {
     }
     if (item.set) {
       const set = make("div", "set " + item.name);
+      set.style.setProperty("--cols", item.items.map(one => (one.w / one.h).toFixed(3) + "fr").join(" "));
       set.append(...item.items.map(one => picture(one, item.set === 2 ? "two" : "third")));
       return set;
     }
@@ -130,6 +131,7 @@ function createStory({project, next, room, links}) {
       link.href = href;
       end.append(link);
     });
+    if (story.even) room.classList.add("even");
     room.append(head, ...story.rows.map(row), end, viewer);
   }
   return {setVisible(on) {

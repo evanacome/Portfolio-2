@@ -103,7 +103,7 @@ h2, .section-head h1, .computation h1, #cv-title,
 }
 
 /* The CV reads like a printed page: small type, fine rules, three columns. */
-#cv .label {font-size:13px; letter-spacing:0; margin-bottom:6px}
+#cv .label {font-size:14px; font-weight:700; color:var(--black); letter-spacing:-.005em; margin-bottom:6px}
 #cv h3, #cv .honors h3, #cv dt {font-size:14px; line-height:1.35; letter-spacing:-.01em}
 #cv p, #cv li, #cv dd, #cv article span, #cv .role {font-size:13px; line-height:1.42; letter-spacing:0}
 #cv p {margin-top:2px}
@@ -132,6 +132,7 @@ h2, .section-head h1, .computation h1, #cv-title,
 @media (max-width:760px) {
   #cv {row-gap:22px}
   #cv dl div {padding-block:7px; line-height:1.3}
+  #cv dt {font-weight:450}
 }
 
 /* Portfolio and Immersive on a computer: six covers in one row, both rows the same size,

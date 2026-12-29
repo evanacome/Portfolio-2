@@ -71,7 +71,7 @@
   <link rel="stylesheet" href="live-study.css?v=1">
   <script defer src="catalog.js?v=93"></script>
   <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="light.css?v=11">
+  <link rel="stylesheet" href="light.css?v=12">
   <link rel="stylesheet" href="physical-models.css?v=2">
 </head>
 <body id="top">
@@ -233,6 +233,23 @@
       <div class="bio">
         <div class="bio-intro">
           <h2 id="about-label">About</h2>
+          <p class="based">Based in <span>Charlotte, NC <time id="charlotte-time"></time></span></p>
+          <script>
+          {
+            /* Charlotte's own time, wherever the visitor is. */
+            const clock = document.getElementById("charlotte-time");
+            const time = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", hour:"numeric", minute:"2-digit"});
+            let next;
+            const tick = () => {
+              clearTimeout(next);
+              const now = new Date();
+              clock.textContent = time.format(now);
+              next = setTimeout(tick, 60020 - now % 60000);
+            };
+            tick();
+            document.addEventListener("visibilitychange", () => document.hidden || tick());
+          }
+          </script>
           <address class="bio-links" id="contact" aria-label="Contact Evan Acome">
             <a href="mailto:evan.acome@gmail.com">evan.acome@gmail.com</a>
             <a href="tel:+19106224374">(910) 622 4374</a>

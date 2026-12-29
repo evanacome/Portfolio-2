@@ -4,7 +4,7 @@
   font-weight:100 900; font-display:swap;
 }
 :root {
-  color-scheme:light; --ink:#11110f; --grey:#6b6b66; --line:#dadbd7;
+  color-scheme:light; --paper:#fff; --ink:#11110f; --grey:#6b6b66; --line:#dadbd7;
   --edge:clamp(18px,3.1vw,60px); --bar:76px;
   --card-h:min(56svh,36vw); --name:min(3.7vw,7.6svh,76px);
 }
@@ -12,7 +12,7 @@
 [hidden] {display:none!important}
 html,body {height:100%}
 body {
-  background:#fff; color:var(--ink); overflow:hidden; font:400 15px/1.45 "Inter Site","Helvetica Neue",Arial,sans-serif;
+  background:var(--paper); color:var(--ink); transition:background-color .6s; overflow:hidden; font:400 15px/1.45 "Inter Site","Helvetica Neue",Arial,sans-serif;
   letter-spacing:-.01em; overscroll-behavior:none;
 }
 a {color:inherit; text-decoration:none}
@@ -22,14 +22,14 @@ h2:focus-visible {outline:0}
 
 header {
   position:fixed; z-index:6; inset:0 0 auto; height:var(--bar); padding-inline:var(--edge);
-  display:flex; align-items:center; justify-content:space-between; background:#fff;
+  display:flex; align-items:center; justify-content:space-between; background:var(--paper); transition:background-color .6s;
 }
 .brand {display:block; line-height:1.25}
 .brand h1 {font-size:17px; font-weight:450; letter-spacing:-.02em}
 .brand span {color:var(--grey); font-size:13px}
 nav {display:flex; gap:clamp(16px,2.2vw,44px)}
 nav a {color:var(--grey); font-size:13px; text-transform:lowercase; min-height:44px; display:flex; align-items:center; transition:color .2s}
-nav a:hover {color:var(--ink)}
+nav a:is(:hover,[aria-current]) {color:var(--ink)}
 #menu {display:none; min-height:44px; min-width:44px; text-align:right}
 
 /* The wheel */
@@ -46,7 +46,7 @@ nav a:hover {color:var(--ink)}
 }
 .card img, #pane img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; user-select:none}
 .card img {filter:grayscale(var(--grey-out,0))}
-.card::after {content:""; position:absolute; inset:0; background:#fff; opacity:var(--veil,0)}
+.card::after {content:""; position:absolute; inset:0; background:var(--paper); opacity:var(--veil,0)}
 .names {position:absolute; inset:0 auto 0 var(--edge); width:44vw; pointer-events:none}
 .names button {
   position:absolute; left:0; top:50%; height:1.2em; margin-top:-.6em; white-space:nowrap; pointer-events:auto;
@@ -55,7 +55,18 @@ nav a:hover {color:var(--ink)}
 #front {position:absolute; left:calc(var(--edge) + .15em); top:calc(50% + var(--name) * .66); transition:opacity .22s}
 #front.turning {opacity:0; pointer-events:none}
 #front p {color:var(--grey)}
-#front-open {min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+#front-line:empty {display:none}
+#front #front-line {color:var(--ink); max-width:38ch; margin-top:4px}
+#front-study {display:inline-flex; align-items:center}
+#front-open, #front-study {min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+.swapping {opacity:0}
+
+/* Computation: the same wheel on black, with the whole drawing in view. */
+.dark {--paper:#0c0b0e; --ink:#f4f4f1; --grey:#a6a6a1; --line:#35353a}
+.tall {--card-h:min(59svh,56vw)}
+.tall .drum {width:calc(var(--card-h) * .6); right:calc(var(--edge) + 9vw)}
+.tall .card {background:#0c0b0e}
+.tall .credits {visibility:hidden}
 .credits {position:absolute; left:var(--edge); bottom:22px; color:var(--grey); font-size:13px}
 
 /* One project, opened */
@@ -63,7 +74,7 @@ nav a:hover {color:var(--ink)}
 #pane {position:fixed; z-index:4; overflow:hidden; background:#f1f1ee; left:46vw; right:0; top:var(--bar); bottom:0}
 #pane img {transition:opacity .55s}
 #pane img.off {opacity:0}
-#opened {position:fixed; z-index:3; inset:var(--bar) 54vw 0 0; overflow-y:auto; background:#fff}
+#opened {position:fixed; z-index:3; inset:var(--bar) 54vw 0 0; overflow-y:auto; background:var(--paper)}
 .opened-text {min-height:100%; padding:10px clamp(24px,3.4vw,64px) 28px var(--edge); display:flex; flex-direction:column}
 #back {display:flex; align-items:center; gap:10px; min-height:44px; align-self:flex-start}
 #back svg {width:22px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; transition:transform .2s}
@@ -89,10 +100,13 @@ nav a:hover {color:var(--ink)}
 @media (max-width:760px) {
   :root {--bar:62px; --card-h:min(44svh,68vw); --name:min(9vw,5.4svh)}
   #menu {display:block}
-  nav {display:none; position:absolute; top:100%; right:0; background:#fff; border:1px solid var(--line); border-right:0; padding:8px 24px; flex-direction:column; gap:0}
+  nav {display:none; position:absolute; top:100%; right:0; background:var(--paper); border:1px solid var(--line); border-right:0; padding:8px 24px; flex-direction:column; gap:0}
   nav.shown {display:flex}
   nav a {font-size:15px; min-height:48px}
   .drum {inset:0 var(--edge) auto; width:auto; height:66%}
+  .tall {--card-h:min(41svh,120vw)}
+  .tall .drum {width:auto; right:var(--edge)}
+  .tall .card {left:calc(50% - var(--card-h) * .3); right:auto; width:calc(var(--card-h) * .6)}
   .names {top:66%; bottom:auto; height:0; width:auto; right:var(--edge)}
   .names button {top:20px; margin:0}
   #front {top:calc(66% + 24px + var(--name) * 1.2)}

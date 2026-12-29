@@ -16,7 +16,8 @@
     <a class="brand" href="#"><h1>Evan Acome</h1><span>Architecture &amp; Computation</span></a>
     <button id="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
     <nav id="tabs" aria-label="Main">
-      <a href="index.html#computations">Computation</a>
+      <a href="#projects" data-wheel="projects" aria-current="page">Projects</a>
+      <a href="#computation" data-wheel="computation">Computation</a>
       <a href="physical-models.html">Models</a>
       <a href="studies.html">Studies</a>
       <a href="index.html#about">About &amp; Contact</a>
@@ -29,7 +30,9 @@
     <div class="names" id="names"></div>
     <div id="front">
       <p id="front-type"></p>
+      <p id="front-line"></p>
       <button type="button" id="front-open">Open project</button>
+      <a id="front-study" hidden>Open study</a>
     </div>
     <p class="credits">M.Arch candidate at UNC Charlotte<br>Architectural intern at Cline Design Associates</p>
   </main>

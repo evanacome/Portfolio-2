@@ -203,6 +203,18 @@ const stories = {
       {src: "frame", w: 1101, h: 763, wide: "m", alt: "Paramorphic’s bench, display and canopy in one timber frame"},
       {lead: "We built a chemistry exhibit at the scale of a child. Timber frames and taut strings form a bench, a display and a canopy."},
       {src: "exhibit", w: 2600, h: 1394, wide: "full", alt: "Children around the chemistry exhibit in a schoolyard"},
+      {heading: "Starting from a molecule", text: "The exhibit teaches children about metal-organic frameworks, or MOFs. These crystals repeat one small unit of metal and organic links until it forms a network full of pores. The pores work like a sieve, letting some molecules through and holding others back."},
+      {set: 4, name: "four", items: [
+        {src: "mof-1", w: 900, h: 900, cap: "A framework, seen as a network"},
+        {src: "mof-2", w: 900, h: 900, cap: "One unit"},
+        {src: "mof-3", w: 900, h: 900, cap: "Rotated into a ring"},
+        {src: "mof-4", w: 900, h: 900, cap: "Pores that sort molecules"}]},
+      {src: "mof-to-form", w: 2600, h: 555, wide: "full", alt: "One unit of the framework unfolds and stretches into a joint of studs and string", labels: [[7.4, 108, "Network"], [25.4, 108, "Unit"], [42.6, 108, "Open"], [58.6, 108, "Unfold"], [70.6, 108, "Stretch"], [89.6, 108, "Joint"]]},
+      {heading: "From a bend to a string", text: "Our first studies kerfed the wood, cutting slots so that it could bend. We then took the angle of that bend, 110 degrees, and set two straight studs to it. String laced between them draws the curve that the wood used to make."},
+      {set: 2, name: "match", items: [
+        {src: "kerf", w: 1100, h: 1527, cap: "Kerfed wood, bent", labels: [[47, 41, "110°"], [47, 67, "2 ft"], [4, 77, "1 ft"], [89, 77, "1 ft"]]},
+        {src: "paracurva", w: 1100, h: 1074, cap: "Two studs and string", labels: [[43, 41, "110°"], [18, 71, "4 ft"], [76, 71, "4 ft"]]}]},
+      {src: "joints", w: 2600, h: 617, wide: "full", phone: {src: "joints-phone", w: 1000, h: 1019}, cap: "Eight ways to join the studs, each beside the curve it makes. The dashed box marks the one we developed."},
       {heading: "Straight lines, curved surfaces", text: "We tested each action on its own before joining them. Rotating one frame changes the angle of every string, and the straight threads trace a curve."},
       {src: "actions", w: 2134, h: 1227, wide: "l", alt: "Studies for sitting, demonstrating, displaying and shading", labels: [[1.6, 55.5, "Sit"], [52.9, 55.5, "Demonstrate"], [1.6, 96.5, "Display"], [35.1, 96.5, "Shade"], [68.1, 96.5, "All together"]]},
       {set: 3, name: "moves", items: [
@@ -212,6 +224,8 @@ const stories = {
         {src: "step-4", w: 676, h: 647, cap: "Rotate"},
         {src: "step-5", w: 676, h: 647, cap: "Thread the strings"},
         {src: "step-6", w: 676, h: 647, cap: "Bench, display and canopy"}]},
+      {heading: "Where the chemistry lives", text: "Each part of the frame holds one lesson. Signs clip onto the strings, beads show what a filter catches, and pieces on the posts turn like the units of a MOF."},
+      {src: "chemistry", w: 2600, h: 1899, wide: "full", alt: "The exhibit on its base, with close-ups of the signs, the beads, the table and the turning pieces", labels: [[13.3, 6, "Build a MOF"], [76.5, 6, "Catch molecules"], [7.7, 94.8, "Demonstrate"], [73, 94.8, "Rotate the units"]]},
       {heading: "Testing at full scale", text: "We built each study around a person to test seat height, reach and clearance. The last one holds all four actions in a single frame."},
       {src: "full-scale", w: 2200, h: 1700, wide: "l", cap: "Full scale studies"},
       {src: "studies", w: 2134, h: 637, wide: "l", alt: "Four studies, each beside a person", labels: [[1.6, 93.2, "Sit"], [19.6, 93.2, "Demonstrate"], [38.5, 93.2, "Display"], [69.5, 93.2, "Shade"]]},

@@ -151,12 +151,13 @@ const stories = {
   },
   "catasta": {
     facts: ["Wilmore, Charlotte, NC", "Spring 2024", "Team of four"],
+    even: true,
     rows: [
-      {src: "galleries", w: 2046, h: 863, wide: "l", alt: "Catasta’s stairs, landings and galleries drawn without the rooms"},
+      {src: "wilmore", w: 2600, h: 1394, wide: "l", alt: "Catasta’s courtyard in Wilmore"},
       {lead: "In Wilmore, the walk home passes a market, a courtyard and a series of planted galleries. Each landing gives neighbors a place to stop."},
-      {src: "wilmore", w: 2600, h: 1394, wide: "full", alt: "Catasta’s courtyard in Wilmore"},
       {heading: "Where two scales meet", text: "Kingston runs past porches and pitched roofs. Across South Tryon, a single building can fill most of a block. The site sits between them."},
       {src: "site", w: 2054, h: 1347, wide: "l", cap: "Wilmore and South End"},
+      {heading: "Two street directions", text: "The wings take their directions from Kingston and South Tryon, and leave an opening for the market. Each pair of floors turns from the one below."},
       {set: 3, name: "moves", items: [
         {src: "step-1", w: 676, h: 473, cap: "Four lots on West Kingston Avenue"},
         {src: "step-2", w: 676, h: 473, cap: "Low wings frame a market and court"},
@@ -164,10 +165,10 @@ const stories = {
         {src: "step-4", w: 676, h: 474, cap: "The next pair turns away from them"},
         {src: "step-5", w: 676, h: 474, cap: "The last pair turns back again"},
         {src: "step-6", w: 676, h: 474, cap: "Galleries join every landing"}]},
-      {heading: "The walk home", text: "Take away the rooms and the stairs, landings and open galleries still hold together. Every front door opens onto them."},
       {src: "courtyard", w: 2200, h: 1700, wide: "l", cap: "The galleries over the court"},
-      {heading: "Above the market", text: "Each pair of floors turns, so its roof becomes the next terrace."},
-      {src: "section", w: 3200, h: 1236, wide: "full", cap: "Section through the court"},
+      {src: "landing", w: 2200, h: 1700, wide: "l", cap: "Looking down from the landing"},
+      {heading: "The walk home", text: "Take away the rooms and the stairs, landings and open galleries still hold together. Every front door opens onto them."},
+      {src: "galleries", w: 2046, h: 863, wide: "l", cap: "Stairs, landings and galleries", alt: "Catasta’s stairs, landings and galleries drawn without the rooms"},
       {heading: "Floors that turn", text: "The market opens to the court. Above it, the wings shift with each pair of floors."},
       {src: "market", w: 2200, h: 1593, wide: "l", cap: "Market and court"},
       {set: 2, name: "two", items: [
@@ -177,11 +178,23 @@ const stories = {
         {src: "plan-4", w: 821, h: 744, cap: "Seventh and eighth floors"}]},
       {heading: "Four pairs of floors", text: "Lifted apart, each pair shows its own turn."},
       {src: "pairs", w: 1642, h: 1613, wide: "m", alt: "The four pairs of floors lifted apart", labels: [[99.4, 10.8, "Rooms and roof garden", 1], [99.4, 32.3, "Rooms and terraces", 1], [99.4, 53.9, "Rooms", 1], [99.4, 75.4, "Market, studios, gym", 1]]},
-      {src: "rooms", w: 2200, h: 1700, wide: "l", cap: "A room, the gym and the studios"},
+      {heading: "Above the market", text: "Each pair of floors turns, so its roof becomes the next terrace."},
+      {src: "section-front", w: 2600, h: 1040, wide: "l", cap: "Front section", alt: "Front section through the rooms, galleries and stairs, with the studios at street level"},
+      {src: "section-right", w: 2600, h: 1040, wide: "l", cap: "Right section", alt: "Right section, with the stair rising from the market court and the upper floors reaching over it"},
+      {heading: "Private and shared", text: "The rooms begin on the third floor. The gym is on the second, and the business studios look toward the court at street level."},
+      {src: "detail-room", w: 2200, h: 560, wide: "l", cap: "A room", alt: "Section through a room, with the kitchen, bath and bed in a line"},
+      {src: "detail-gym", w: 2200, h: 524, wide: "l", cap: "The gym", alt: "Section through the gym and its lockers"},
+      {src: "detail-studios", w: 2200, h: 590, wide: "l", cap: "The business studios", alt: "The business studios, with a shared counter and windows to the court"},
       {heading: "Two front doors", text: "The kitchen sits by the door, the bath in the middle and the bed at the window. Each window angles out from the wall to catch a longer view."},
       {src: "two-rooms", w: 1622, h: 1356, wide: "m", cap: "Two rooms"},
       {src: "front-door", w: 2200, h: 1700, wide: "l", cap: "Outside the front door"},
-      {src: "landing", w: 2200, h: 1700, wide: "l", cap: "Looking down from the landing"}
+      {src: "bedroom", w: 2100, h: 1322, wide: "l", cap: "The bed at the window", alt: "Someone walking past the bed toward the door, with plants outside the window"},
+      {heading: "The model", text: "In the model, the galleries wrap the turning floors and the stairs join them one landing at a time."},
+      {src: "model-whole", w: 1800, h: 1235, wide: "l", alt: "Physical model of Catasta, white floors turning above a wood base"},
+      {set: 2, name: "two match", items: [
+        {src: "model-galleries", w: 1409, h: 1800, cap: "The galleries", alt: "Close view of the model’s galleries crossing between the wings"},
+        {src: "model-stairs", w: 1642, h: 1800, cap: "The stairs", alt: "Close view of the model’s stairs and landings"}]},
+      {src: "model-windows", w: 1800, h: 1207, wide: "l", cap: "The angled windows", alt: "Close view of the angled windows above a terrace in the model"}
     ]
   },
   "paramorphic": {

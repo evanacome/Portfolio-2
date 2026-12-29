@@ -9,6 +9,7 @@ const stories = {
       {src: "exploded", w: 2600, h: 3142, wide: "tall", alt: "Exploded axonometric of Velare: the floors, roof, fins, glass and red drapes drawn apart above rows of theater seats"},
       {lead: "We turned the theater curtain toward the street. White fins part at the lobby and balconies, putting the audience in view of passersby."},
       {src: "street", w: 1900, h: 1452, wide: "l", alt: "Velare’s entrance on North Tryon Street"},
+      {src: "site", w: 1938, h: 1361, wide: "l", cap: "North Tryon and East Sixth"},
       {heading: "From fabric to fins", text: "Two views meet at the Carolina Theatre, in to the stage and out to the street. The addition turns the curtain between them into a facade."},
       {set: 3, name: "steps", items: [
         {src: "step-1", w: 357, h: 648, cap: "The stage curtain hangs from a rail"},
@@ -20,8 +21,6 @@ const stories = {
       {set: 2, name: "models", items: [
         {src: "model-front", w: 1650, h: 2200, cap: "Model", alt: "Physical model of the tower, white fins crossing its curved floors"},
         {src: "model-middle", w: 1650, h: 2200, cap: "The fins open around the balconies", alt: "Close view of the model’s middle floors, with the fins pinching together and opening again"}]},
-      {src: "site", w: 1938, h: 1361, wide: "l", cap: "North Tryon and East Sixth"},
-      {src: "model-lit", w: 1650, h: 2200, wide: "l", cap: "Model with the lower floors lit", alt: "The whole model on its base, with warm light behind the fins and small trees along the streets"},
       {heading: "The tower and the theatre", text: "The tower rises beside the historic auditorium. The lobby connects the two at street level."},
       {src: "section-axon", w: 2070, h: 2200, wide: "l", cap: "Section axonometric", alt: "Velare cut open beside the Carolina Theatre, showing the lobby, stepped hall and upper floors next to the auditorium and stage"},
       {src: "section", w: 1833, h: 1462, wide: "l", cap: "Longitudinal section"},

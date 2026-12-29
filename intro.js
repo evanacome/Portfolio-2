@@ -1,6 +1,6 @@
 "use strict";
 // Opening film: the projects in motion, then the mark, then an arrow to the work.
-// Plays once per visit. Open index.html?intro=reel to see it again.
+// Plays once per visit. Open overview.html?intro=reel to see it again.
 (() => {
   const root = document.documentElement, opening = document.querySelector(".opening");
   const strip = document.getElementById("triptych"), cue = document.querySelector(".scroll-cue");

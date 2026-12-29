@@ -1,0 +1,398 @@
+"use strict";
+{
+// Same six covers and order as the live home page.
+const order = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry"];
+const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44]};
+const computed = {"sana-nova":"Filtering daylight", "wave-station":"Weaving the roof", velare:"Parting the veil", paramorphic:"Curves in tension"};
+// The computation wheel: name, project, what the study does, and where the working drawing lives.
+const studyList = [
+  {slug:"sana-nova", title:"Filtering daylight", type:"Sana Nova", line:"The screen shades the labs without closing them in. The size of each hole sets how much light gets through."},
+  {slug:"wave-station", title:"Weaving the roof", type:"Limen Station", line:"One curve sets the height of every roof section."},
+  {slug:"velare", title:"Parting the veil", type:"Velare", line:"We turned the theater curtain toward the street. Six points pull its folds open at the balconies."},
+  {slug:"the-rise", title:"Tracing a ridge", type:"The Rise", line:"Tubes trace the mountain profile. One curve spaces them around a place to sit."},
+  {slug:"paramorphic", title:"Curves in tension", type:"Paramorphic", line:"Straight threads between tilted timbers read as a curve. Each timber turns 10° from the last."},
+  {slug:"designed-friction", title:"Framing a view", type:"Designed Friction", line:"The frames line up from one eye position. Step aside and the view slips apart."},
+  {slug:"schwarz-diamond", title:"Unrolling a surface", type:"Schwarz Diamond", line:"A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.", link:""}
+];
+const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
+  (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
+const list = order.map(slug => projects.find(p => p.slug === slug));
+const $ = id => document.getElementById(id);
+const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");
+const framed = Boolean(document.documentElement.dataset.site); // The draft link shows this page inside another one.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const phone = matchMedia("(max-width:760px)");
+const mod = n => ((n % count) + count) % count;
+const cover = (p, width = 1280) => "assets/preview/" + p.slug + "-" + covers[p.slug][0] + "-" + width + ".webp";
+
+// Two wheels share one mechanism. "deck" is the one on screen.
+function build(items, kind) {
+  const pictureGroup = document.createElement("div"), nameGroup = document.createElement("div");
+  const cards = items.map(p => {
+  const card = document.createElement("div"), img = new Image();
+  card.className = "card";
+  img.sizes = "(max-width:760px) 92vw, 52vw";
+  if (kind === "computation") {
+    img.loading = "lazy";
+    img.src = "axons/" + p.slug + "-plate.webp";
+  } else {
+    img.srcset = cover(p, 768) + " 768w, " + cover(p) + " 1280w";
+    img.src = cover(p);
+    img.style.objectPosition = covers[p.slug][1] + "% 50%";
+  }
+  img.alt = "";
+  img.draggable = false;
+  card.append(img);
+  pictureGroup.append(card);
+  return card;
+});
+const labels = items.map(p => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = p.title;
+  nameGroup.append(button);
+  return button;
+  });
+  $("pictures").append(pictureGroup);
+  names.append(nameGroup);
+  const made = {kind, items, cards, labels, groups:[pictureGroup, nameGroup], place:0};
+  cards.forEach((card, i) => card.onclick = () => { if (!dragged) i === shown ? enter(i) : rollTo(i); });
+  labels.forEach((label, i) => {
+    label.onclick = () => { if (!dragged) i === shown && Math.abs(goal - place) < .3 ? enter(i) : rollTo(i); };
+  });
+  return made;
+}
+let grip = null, dragged = false;
+const decks = {projects:build(list, "projects"), computation:build(studyList, "computation")};
+let deck = decks.projects, {cards, labels} = deck, count = list.length;
+decks.computation.groups.forEach(g => g.hidden = true);
+
+// "place" is where the wheel is, "goal" where it is heading. One whole step is one project.
+let place = calm.matches ? 0 : -1, goal = 0, shown = -1, running = 0, last = 0, isOpen = false;
+const angle = 37;
+let radius = 0, nameRadius = 0, noteRoom = 0;
+
+function measure() {
+  const height = cards[0].offsetHeight;
+  radius = height * (deck.kind === "computation" ? .97 : 1.09) / (2 * Math.tan(angle * Math.PI / 360));
+  const size = parseFloat(getComputedStyle(labels[0]).fontSize);
+  nameRadius = size * 3.5;
+  noteRoom = phone.matches ? 0 : size * .35 + (deck.kind === "computation" ? 122 : 58);
+  draw();
+}
+
+function draw() {
+  for (let i = 0; i < count; i++) {
+    const d = mod(i - place + count / 2) - count / 2, far = Math.abs(d);
+    const card = cards[i], name = labels[i];
+    card.style.visibility = far * angle < 88 ? "visible" : "hidden";
+    card.style.transform = `translateZ(${-radius}px) rotateX(${-d * angle}deg) translateZ(${radius}px)`;
+    // Only the front project keeps its color. The others drain to black and white and pale.
+    card.style.setProperty("--grey-out", Math.min(1, far * 1.25).toFixed(3));
+    card.style.setProperty("--veil", Math.min(.5, far * (deck.kind === "computation" ? .22 : .4)).toFixed(3));
+    const turn = d * 25, rad = turn * Math.PI / 180;
+    // Names below the front one move down to leave room for its note.
+    const y = nameRadius * Math.sin(rad) + noteRoom * Math.max(0, Math.min(1, d));
+    name.style.transform = `translateY(${y}px) scale(${(1 - far * .09).toFixed(3)})`;
+    const fade = phone.matches ? 1 - far * 1.7 : far < 1 ? 1 - far * .68 : .32 * (2.6 - far) / 1.6;
+    name.style.opacity = Math.max(0, fade).toFixed(3);
+    name.style.visibility = fade > 0.02 ? "visible" : "hidden";
+  }
+  const near = mod(Math.round(place));
+  if (near !== shown) {
+    shown = near;
+    const item = deck.items[near];
+    $("front-type").textContent = item.type;
+    $("front-line").textContent = item.line || "";
+    $("front-open").setAttribute("aria-label", "Open " + item.title);
+    if (item.line) {
+      // A study without its own page yet shows its drawing and has no button.
+      $("front-study").hidden = item.link === "";
+      $("front-study").href = studyLink(item);
+      $("front-study").setAttribute("aria-label", "Open the study " + item.title);
+    }
+    labels.forEach((l, i) => i === near ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
+  }
+  front.classList.toggle("turning", Math.abs(place - Math.round(place)) > .12);
+  move();
+}
+
+// The computation drawing in the middle moves. The others hold still in black and white.
+function move() {
+  const settled = Math.abs(place - Math.round(place)) < .015 && Math.abs(goal - place) < .03;
+  if (deck.kind === "computation" && settled && !calm.matches && !wheel.classList.contains("swapping")) wheelMotion.play(cards[shown], deck.items[shown].slug);
+  else wheelMotion.stop();
+}
+window.addEventListener("studymotion", () => { if (!running) move(); });
+
+function tick(now) {
+  const dt = Math.min(50, now - last);
+  last = now;
+  place += (goal - place) * (1 - Math.exp(-dt / 210));
+  if (Math.abs(goal - place) < .0008) place = goal;
+  draw();
+  running = place === goal ? 0 : requestAnimationFrame(tick);
+}
+function go(to) {
+  goal = to;
+  if (calm.matches) { place = goal = Math.round(goal); draw(); return; }
+  if (!running) { last = performance.now(); running = requestAnimationFrame(tick); }
+}
+function step(by) { document.body.classList.add("turned"); go(Math.round(goal) + by); }
+function rollTo(i) {
+  document.body.classList.add("turned");
+  const base = Math.round(goal);
+  go(base + mod(i - base + count / 2) - count / 2);
+}
+
+// A mouse wheel moves one project per click. A trackpad turns the wheel freely, then it settles.
+let rest = 0, lastWheel = 0, settle;
+window.addEventListener("wheel", event => {
+  if (isOpen || event.ctrlKey) return;
+  event.preventDefault();
+  const delta = (Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * (event.deltaMode ? 33 : 1);
+  const gap = event.timeStamp - lastWheel;
+  lastWheel = event.timeStamp;
+  if (!delta) return;
+  if (gap > 45 && Math.abs(delta) >= 60 || calm.matches) {
+    if (calm.matches && gap < 260) return;
+    clearTimeout(settle);
+    step(Math.sign(delta));
+    rest = goal;
+    return;
+  }
+  drift(Math.max(-90, Math.min(90, delta)) / 560);
+}, {passive:false});
+function drift(by) {
+  document.body.classList.add("turned");
+  go(goal + by);
+  clearTimeout(settle);
+  settle = setTimeout(land, 140);
+}
+function land() {
+  const moved = goal - rest;
+  go(Math.abs(moved) < .05 ? rest : moved > 0 ? Math.ceil(goal - .35 + (moved < .4 ? .35 : 0)) : Math.floor(goal + .35 - (moved > -.4 ? .35 : 0)));
+  rest = goal;
+}
+
+const stride = () => cards[0].offsetHeight * 1.05;
+
+// Fingers and mouse drags turn it too.
+wheel.addEventListener("pointerdown", event => {
+  if (event.button || isOpen) return;
+  clearTimeout(settle);
+  dragged = false;
+  grip = {id:event.pointerId, y:event.clientY, from:goal, speed:0, t:event.timeStamp, at:event.clientY};
+});
+window.addEventListener("pointermove", event => {
+  if (!grip || event.pointerId !== grip.id) return;
+  const travel = grip.y - event.clientY;
+  if (Math.abs(travel) > 6) dragged = true;
+  if (!dragged) return;
+  document.body.classList.add("turned");
+  const dt = Math.max(1, event.timeStamp - grip.t);
+  grip.speed = .7 * (grip.at - event.clientY) / dt + .3 * grip.speed;
+  grip.t = event.timeStamp;
+  grip.at = event.clientY;
+  if (!calm.matches) go(grip.from + travel / stride());
+});
+function release(event) {
+  if (!grip || event.pointerId !== grip.id) return;
+  const {from, y, speed} = grip;
+  grip = null;
+  if (!dragged) return;
+  const moved = (y - event.clientY) / stride();
+  let to = Math.round(from + moved + Math.max(-.8, Math.min(.8, speed * .35)));
+  if (to === from && Math.abs(moved) > .1) to += Math.sign(moved);
+  go(to);
+  rest = goal;
+}
+window.addEventListener("pointerup", release);
+window.addEventListener("pointercancel", release);
+
+// The front picture opens its project, or its working drawing on the computation wheel.
+function enter(i) { if (deck.kind === "projects") open(i); else if (deck.items[i].link !== "") $("front-study").click(); }
+
+// The tabs swap one wheel for the other. The page turns black for computation, as it does on the site.
+let swapping = 0;
+function swap(kind, write = true) {
+  if (isOpen) close(true);
+  if (deck.kind === kind) return;
+  clearTimeout(settle);
+  cancelAnimationFrame(running);
+  running = 0;
+  deck.place = Math.round(goal);
+  deck = decks[kind];
+  document.body.classList.toggle("dark", kind === "computation");
+  document.querySelectorAll("[data-wheel]").forEach(a => a.dataset.wheel === kind ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (write && !framed) try { history.pushState({deck:kind}, "", kind === "projects" ? location.pathname + location.search : "#computation"); } catch {}
+  const change = () => {
+    document.body.classList.toggle("tall", kind === "computation");
+    for (const one of Object.values(decks)) one.groups.forEach(g => g.hidden = one !== deck);
+    ({cards, labels} = deck);
+    count = cards.length;
+    shown = -1;
+    goal = rest = deck.place;
+    place = calm.matches ? goal : goal - .8;
+    $("front-open").hidden = kind !== "projects";
+    $("front-study").hidden = kind === "projects";
+    measure();
+    go(goal);
+    wheel.classList.remove("swapping");
+    if (kind === "computation" && !calm.matches) wheelMotion.prepare();
+  };
+  wheelMotion.stop();
+  clearTimeout(swapping);
+  if (calm.matches) return change();
+  wheel.classList.add("swapping");
+  swapping = setTimeout(change, 380);
+}
+document.querySelectorAll("[data-wheel]").forEach(a => a.onclick = event => {
+  event.preventDefault();
+  unfold(false);
+  swap(a.dataset.wheel);
+});
+$("front-open").onclick = () => open(shown);
+window.addEventListener("keydown", event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (isOpen) { if (event.key === "Escape") leave(); return; }
+  const by = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1}[event.key];
+  if (!by) return;
+  event.preventDefault();
+  step(by);
+  rest = goal;
+});
+
+// Opening a project: its picture grows into place and the three ways in appear beside it.
+function choices(p) {
+  const page = (document.documentElement.dataset.site || "") + projectPage(p.slug);
+  const rows = [
+    {name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"], ["Project book", page + "#portfolio"]]},
+    {name:"Immersive", href:page + "#model", picture:"assets/preview/model-" + p.slug + "-light.webp",
+      links:[["3D model", page + "#model"], ["Walkthrough", page + "#walkthrough", "assets/preview/walk-" + p.slug + "-light.webp"]]}
+  ];
+  if (computed[p.slug]) rows.push({name:"Computation", href:page + "#computation", picture:"axons/" + p.slug + "-plate.webp", links:[[computed[p.slug], page + "#computation"]]});
+  return rows;
+}
+const pictures = new Map();
+function show(src, position = "50% 50%") {
+  if (!pictures.has(src)) {
+    const img = new Image();
+    img.className = "off";
+    img.alt = "";
+    img.src = src;
+    img.style.objectPosition = position;
+    pictures.set(src, img);
+    pane.append(img);
+    img.offsetWidth;
+  }
+  const img = pictures.get(src);
+  show.wanted = src;
+  img.decode().catch(() => {}).then(() => {
+    if (show.wanted === src) for (const [key, one] of pictures) one.classList.toggle("off", key !== src);
+  });
+}
+const box = el => { const r = el.getBoundingClientRect(); return {left:r.left + "px", top:r.top + "px", width:r.width + "px", height:r.height + "px", right:"auto", bottom:"auto"}; };
+const slow = {duration:900, easing:"cubic-bezier(.6,.02,.16,1)"};
+let growing;
+
+function open(i, write = true) {
+  const p = list[i], turning = isOpen;
+  if (turning && i === shown) return;
+  isOpen = true;
+  clearTimeout(settle);
+  goal = place = rest = Math.round(goal) + mod(i - Math.round(goal));
+  draw();
+  $("opened-name").textContent = p.title;
+  $("opened-facts").textContent = (p.type + ", " + p.context).replaceAll(" · ", ", ");
+  $("opened-about").textContent = p.text;
+  const following = list[mod(i + 1)];
+  $("next").textContent = "Next: " + following.title;
+  $("next").onclick = () => open(mod(i + 1));
+  if (!turning) { pictures.clear(); pane.replaceChildren(); }
+  const first = cover(p), focus = covers[p.slug][1] + "% 50%";
+  $("choices").replaceChildren(...choices(p).map(row => {
+    const li = document.createElement("li"), main = document.createElement("a"), more = document.createElement("p");
+    main.className = "main-choice";
+    main.href = row.href;
+    main.textContent = row.name;
+    const see = src => () => show(src, src === first ? focus : undefined);
+    main.onpointerenter = main.onfocus = see(row.picture);
+    li.onpointerenter = see(row.picture);
+    row.links.forEach(([text, href, picture]) => {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = text;
+      a.onpointerenter = a.onfocus = see(picture || row.picture);
+      more.append(a);
+    });
+    li.append(main, more);
+    return li;
+  }));
+  if (framed) $("choices").querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  $("choices").onpointerleave = () => show(first, focus);
+  const from = box(cards[i]);
+  pane.hidden = opened.hidden = false;
+  opened.scrollTop = 0;
+  show(first, focus);
+  if (!turning) pictures.get(first).classList.remove("off");
+  opened.classList.remove("enter");
+  opened.offsetWidth;
+  opened.classList.add("enter");
+  document.body.classList.add("open");
+  if (!turning) growing?.cancel();
+  if (!calm.matches && !turning) growing = pane.animate([from, box(pane)], slow);
+  $("opened-name").focus({preventScroll:true});
+  // Fetch the other pictures now, so moving along the list answers at once.
+  setTimeout(() => choices(p).forEach(row => { new Image().src = row.picture; }), 900);
+  if (write && !framed && location.hash !== "#" + p.slug) try { turning ? history.replaceState(history.state, "", "#" + p.slug) : history.pushState({wheel:1}, "", "#" + p.slug); } catch { location.hash = p.slug; }
+}
+
+async function close(quick) {
+  if (!isOpen) return;
+  if (opened.hidden) return;
+  const i = shown, p = list[i];
+  show(cover(p), covers[p.slug][1] + "% 50%");
+  document.body.classList.remove("open");
+  opened.hidden = true;
+  if (!calm.matches && !quick) {
+    growing?.cancel();
+    growing = pane.animate([box(pane), box(cards[i])], slow);
+    await Promise.race([growing.finished.catch(() => {}), new Promise(done => setTimeout(done, slow.duration + 200))]);
+    if (!opened.hidden) return;
+  }
+  pane.hidden = true;
+  isOpen = false;
+  if (!quick) labels[i].focus({preventScroll:true});
+}
+// "All projects" closes the project itself and never waits for the browser's history,
+// which some frames ignore.
+function leave() {
+  if (!framed) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  close();
+}
+$("back").onclick = leave;
+function follow() {
+  if (location.hash === "#computation") return swap("computation", false);
+  const i = order.indexOf(location.hash.slice(1));
+  swap("projects", false);
+  if (i < 0) close(); else open(i, false);
+}
+if (!framed) window.addEventListener("popstate", follow);
+document.querySelector(".brand").onclick = event => { event.preventDefault(); if (isOpen) leave(); else swap("projects"); };
+
+const menu = $("menu"), tabs = $("tabs");
+const unfold = on => { tabs.classList.toggle("shown", on); menu.setAttribute("aria-expanded", String(on)); };
+menu.onclick = () => unfold(!tabs.classList.contains("shown"));
+document.addEventListener("click", event => { if (!event.target.closest("header")) unfold(false); });
+
+// Fetch the drawings once the page is quiet, so the tab answers at once.
+window.addEventListener("load", () => setTimeout(() => { decks.computation.cards.forEach(c => { c.firstElementChild.loading = "eager"; }); if (!calm.matches) wheelMotion.prepare(); }, 600));
+window.addEventListener("resize", () => { measure(); wheelMotion.resize(); });
+measure();
+document.fonts?.ready.then(measure);
+if (framed) document.querySelectorAll("nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
+else if (location.hash === "#computation") swap("computation", false);
+else cards[0].firstElementChild.decode().catch(() => {}).then(() => go(goal));
+}

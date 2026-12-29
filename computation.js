@@ -106,6 +106,12 @@ if(selectedStudy && window.parent!==window) {
   const item=entries.find(entry=>entry.project.slug==="paramorphic");
   item?.art.click();
 }
+// From the wheel on the home page: open the one study, and return there on closing.
+const wheelStudy=!inlineStudies&&window.parent===window&&entries.find(({project})=>"#"+project.slug===location.hash&&project.book);
+if(wheelStudy){
+  document.getElementById("axon").addEventListener("close",()=>location.replace("index.html#computation"));
+  if(!journey.previous?.computation?.assembly)wheelStudy.art.click();
+}
 journey.remember("computation",()=>({
   layout:studyGallery.dataset.layout,left:studyGallery.scrollLeft,
   assembly:typeof openAssembly==="function"?openAssembly.snapshot():null,sheet:reader.open&&document.getElementById("axon").open?position:null

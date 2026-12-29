@@ -306,6 +306,32 @@ const stories = {
         {src: "built-3", w: 1638, h: 2048, cap: "The panel names the team", alt: "Close view of the information panel on a stand of metal tubes, with the wall behind it"}]}
     ]
   },
+  "garden-veils": {
+    facts: ["Spirit Square, Charlotte, NC", "Summer and fall 2026", "With Professor Thomas Schmidt and Ali Chaaraoui", "Installation planned for 2027"],
+    even: true,
+    rows: [
+      {src: "four-1", w: 2200, h: 1237, wide: "l", alt: "Tall clusters of curving steel pipes with colored panels in front of the brick theater at Spirit Square, with two people nearby, one with a bicycle"},
+      {lead: "Metal pipes lean and part like a veil. One script sets how high each pipe rises, how far it leans and how it bends."},
+      {src: "axon", w: 2367, h: 1834, wide: "l", cap: "Along the garden walk", alt: "Axonometric drawing of the pipe clusters, with people walking between them"},
+      {heading: "One script, every cluster", text: "A cluster starts as points on a curve. The script grows a pipe from each point, then shifts the tops and bends the middle."},
+      {set: 5, name: "five", items: [
+        {src: "step-1", w: 400, h: 740, cap: "Points along a curve"},
+        {src: "step-2", w: 400, h: 740, cap: "Each rises to its own height"},
+        {src: "step-3", w: 400, h: 740, cap: "The tops shift, so the pipes lean"},
+        {src: "step-4", w: 400, h: 740, cap: "The pipes bend as they rise"},
+        {src: "step-5", w: 400, h: 740, cap: "Colored panels fit between them"}]},
+      {heading: "Room to pass between", text: "The walk runs between the McGlohon Theater and the plain side wall of Duckworth’s. Clusters stand apart along it, so people can walk among the pipes."},
+      {src: "opening", w: 2200, h: 1237, wide: "l", cap: "In front of the theater", alt: "The clusters in a row in front of the brick theater, with people walking past"},
+      {src: "above", w: 2200, h: 1237, wide: "l", cap: "From above", alt: "The clusters seen from above, casting striped shadows across the brick paving"},
+      {src: "side", w: 2200, h: 1237, wide: "l", cap: "Against the plain wall", alt: "Four groups of curving pipes with colored panels in front of a pale wall"},
+      {src: "front", w: 2200, h: 1237, wide: "l", cap: "From the street", alt: "The clusters at the center of the walk, framed by two street trees"},
+      {heading: "How it changed", text: "The pipes began as two long screens. They drew together into a tall pair, then opened into clusters. The latest version has four."},
+      {set: 2, name: "two match", items: [
+        {src: "walls", w: 2200, h: 1464, cap: "Two screens", alt: "Two long curved screens of pipes on either side of the walk"},
+        {src: "duo", w: 2200, h: 1237, cap: "A tall pair", alt: "Two tall rounded shapes made of pipes, with people around them"}]},
+      {src: "four-2", w: 2200, h: 1237, wide: "l", cap: "Four clusters, October 2026", alt: "Four slender clusters of pipes spaced along the pale wall"}
+    ]
+  },
   "schwarz-diamond": {
     facts: ["Computational Practice", "Spring 2025", "With Kim Truong, Ali Chaaraoui and Danielle Heckler"],
     even: true,

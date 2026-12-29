@@ -12,6 +12,7 @@ PAGES = {
     "paramorphic": ("paramorphic", "Paramorphic", "A chemistry exhibit built at the scale of a child. Timber frames and taut strings form a bench, a display and a canopy."),
     "water-cherry": ("water-cherry", "Water Cherry House", "A case study of Kengo Kuma’s house around a pond, reconstructed from photographs."),
     "the-rise": ("the-rise", "The Rise", "A Hurricane Helene memorial for Chimney Rock, North Carolina. Vertical ribs trace the ridgeline and curve around a place to sit."),
+    "garden-veils": ("garden-veils", "Garden Veils", "A sculpture for the garden walk at Spirit Square in Charlotte. Metal pipes lean and part like a veil."),
     "schwarz-diamond": ("schwarz-diamond", "Schwarz Diamond", "A curved surface scripted in Grasshopper, repeated into walls, then cut into flat strips and built."),
 }
 root = pathlib.Path(__file__).resolve().parent.parent

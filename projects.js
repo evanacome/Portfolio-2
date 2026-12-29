@@ -89,6 +89,11 @@ const pageProjects = [
     text: "Vertical ribs trace the mountain ridgeline above Chimney Rock. They curve around a place to sit together and look out toward the Broad River. The design led to the memorial built for the village.",
     links: [["computation.html#the-rise", "Computation study"]]
   },
+  {
+    slug: "garden-veils", title: "Garden Veils", type: "Garden walk sculpture",
+    context: "Spirit Square, Charlotte, NC · 2026",
+    text: "Metal pipes lean and part like a veil along the garden walk at Spirit Square. Clusters stand apart, with room for people to pass between them."
+  },
   {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication"}
 ];
 
@@ -100,7 +105,7 @@ function asset(project, index = 0, variant = "") {
 }
 
 // The order of the Projects wheel. The project pages follow it too.
-const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "the-rise", "water-cherry"];
+const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "the-rise", "garden-veils", "water-cherry"];
 
 // Each project has its own page, so a shared link shows that project's picture.
 // The pages are copies of project.html made by tools/project-pages.py.

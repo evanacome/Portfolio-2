@@ -53,6 +53,8 @@ body.telling {background:#fff; overflow:auto}
 /* Two pictures of different shape at one height. */
 #story .set.match {grid-template-columns:var(--cols); gap:clamp(24px,3vw,44px)}
 #story .set:is(.strip,.four) {grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Five steps in one row. */
+#story .set.five {grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(12px,1.6vw,28px)}
 /* Four levels of one plan, side by side without gaps. */
 #story .set.strip {gap:0; width:var(--page)}
 /* Six steps read as one drawing, no larger than the others on the page. */
@@ -90,6 +92,7 @@ body.telling {background:#fff; overflow:auto}
   .labels span {font-size:10px}
   #story .set {gap:32px 20px}
   #story .set:is(.steps,.moves,.strip,.four) {grid-template-columns:1fr 1fr}
+  #story .set.five {grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 14px}
   #story .set.strip {gap:32px 0}
   #story .strip figcaption {padding-right:8px}
   #story .set.two {grid-template-columns:1fr; gap:44px}

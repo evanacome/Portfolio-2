@@ -48,3 +48,14 @@ h2, .section-head h1, .computation h1, #cv-title,
   /* Thickened in place, so the other tabs never move. */
   :is(.masthead,.project-bar) nav a[aria-current] {-webkit-text-stroke:.4px currentColor}
 }
+
+/* The line under the pictures: the name leads, and everything after it is thin. */
+#feature-type, #feature-award, .opening .caption nav a, .opening #feature-walk, .opening #view-names button, .opening .study-copy {
+  font-weight:250; letter-spacing:0;
+}
+#feature-award, .opening .caption nav a {color:#3d3d3a}
+.opening .caption :is(a:hover,a:focus-visible) {color:var(--black)}
+#feature-award svg, .opening #feature-walk svg {stroke-width:1}
+
+/* The top row keeps its height without the small curtain that sat at its right end. */
+@media (min-width:761px) and (min-height:501px) {.masthead:not(.floating) {min-height:clamp(56px,4.9vw,80px)}}

@@ -11,10 +11,11 @@ const studyList = [
   {slug:"velare", title:"Parting the veil", type:"Velare", line:"We turned the theater curtain toward the street. Six points pull its folds open at the balconies."},
   {slug:"the-rise", title:"Tracing a ridge", type:"The Rise", line:"Tubes trace the mountain profile. One curve spaces them around a place to sit."},
   {slug:"paramorphic", title:"Curves in tension", type:"Paramorphic", line:"Straight threads between tilted timbers read as a curve. Each timber turns 10° from the last."},
-  {slug:"designed-friction", title:"Framing a view", type:"Designed Friction", line:"The frames line up from one eye position. Step aside and the view slips apart."}
+  {slug:"designed-friction", title:"Framing a view", type:"Designed Friction", line:"The frames line up from one eye position. Step aside and the view slips apart."},
+  {slug:"schwarz-diamond", title:"Unrolling a surface", type:"Schwarz Diamond", line:"A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.", link:"schwarz-diamond.html"}
 ];
-const studyLink = s => (document.documentElement.dataset.site || "") +
-  (computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
+const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
+  (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
 const list = order.map(slug => projects.find(p => p.slug === slug));
 const $ = id => document.getElementById(id);
 const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");

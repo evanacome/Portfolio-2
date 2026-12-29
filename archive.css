@@ -115,3 +115,5 @@ h1 { margin:0; font-size:var(--head); font-weight:600; line-height:.95; letter-s
 }
 @media (prefers-reduced-motion:reduce) {.archive-page .specimen-art img {transition:none}}
 .archive-page .cover-drawing {visibility:hidden}
+.archive-page .section-head {margin-bottom:clamp(12px,2svh,22px)}
+.archive-note {max-width:58ch; margin:0 0 clamp(28px,5svh,56px); font-size:clamp(16px,1.24vw,23px); font-weight:300; line-height:1.45; letter-spacing:-.015em; text-wrap:pretty}

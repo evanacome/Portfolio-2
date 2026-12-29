@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project wheel, home page draft</title>
+  <meta name="claude:search" content="Draft of a portfolio home page. Six architecture projects sit on a wheel that turns as you scroll. Opening one offers its portfolio, immersive views and computation study. White page, light type, large renders.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="wheel.css">
+  <script defer src="projects.js"></script>
+  <script defer src="wheel.js"></script>
+</head>
+<body data-way="across">
+  <header>
+    <a class="brand" href="#"><h1>Evan Acome</h1><span>Architecture &amp; Computation</span></a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+    <nav id="tabs" aria-label="Main">
+      <a href="index.html#computations">Computation</a>
+      <a href="physical-models.html">Models</a>
+      <a href="studies.html">Studies</a>
+      <a href="index.html#about">About &amp; Contact</a>
+      <a href="project.html?work=all">Full Portfolio</a>
+    </nav>
+  </header>
+
+  <main id="wheel" aria-label="Projects">
+    <div class="drum" id="pictures" aria-hidden="true"></div>
+    <div class="names" id="names"></div>
+    <div id="front">
+      <p id="front-line"></p>
+      <p id="front-type"></p>
+      <button type="button" id="front-open">Open project</button>
+    </div>
+    <div id="ways" role="group" aria-label="Direction of the wheel, draft only">
+      <button type="button" data-way="across" aria-pressed="true">Across</button>
+      <button type="button" data-way="down" aria-pressed="false">Down</button>
+    </div>
+    <p class="credits">M.Arch candidate at UNC Charlotte<br>Architectural intern at Cline Design Associates</p>
+  </main>
+
+  <section id="opened" aria-labelledby="opened-name" hidden>
+    <div class="opened-text">
+      <div class="ends">
+      <button type="button" id="back"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M33 12H2m10-10L2 12l10 10"/></svg>All projects</button>
+      <button type="button" id="next"></button>
+      </div>
+      <h2 id="opened-name" tabindex="-1"></h2>
+      <p id="opened-facts"></p>
+      <p id="opened-about"></p>
+      <ul id="choices"></ul>
+    </div>
+  </section>
+  <div id="pane" aria-hidden="true" hidden></div>
+</body>
+</html>

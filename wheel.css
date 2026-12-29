@@ -1,0 +1,134 @@
+/* Draft home page: the projects on one wheel. */
+@font-face {
+  font-family:"Inter Site"; src:url("assets/fonts/inter-4.woff2") format("woff2");
+  font-weight:100 900; font-display:swap;
+}
+:root {
+  color-scheme:light; --ink:#11110f; --grey:#6b6b66; --line:#dadbd7;
+  --edge:clamp(18px,3.1vw,60px); --bar:76px;
+  --card-h:min(56svh,36vw); --name:min(3.7vw,7.6svh,76px);
+}
+* {box-sizing:border-box; margin:0; min-width:0}
+[hidden] {display:none!important}
+html,body {height:100%}
+body {
+  background:#fff; color:var(--ink); overflow:hidden; font:400 15px/1.45 "Inter Site","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.01em; overscroll-behavior:none;
+}
+a {color:inherit; text-decoration:none}
+button {font:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:left}
+:focus-visible {outline:1.5px solid var(--ink); outline-offset:5px}
+h2:focus-visible {outline:0}
+
+header {
+  position:fixed; z-index:6; inset:0 0 auto; height:var(--bar); padding-inline:var(--edge);
+  display:flex; align-items:center; justify-content:space-between; background:#fff;
+}
+.brand {display:block; line-height:1.25}
+.brand h1 {font-size:17px; font-weight:450; letter-spacing:-.02em}
+.brand span {color:var(--grey); font-size:13px}
+nav {display:flex; gap:clamp(16px,2.2vw,44px)}
+nav a {color:var(--grey); font-size:13px; text-transform:lowercase; min-height:44px; display:flex; align-items:center; transition:color .2s}
+nav a:hover {color:var(--ink)}
+#menu {display:none; min-height:44px; min-width:44px; text-align:right}
+
+/* The wheel */
+#wheel {
+  position:fixed; inset:var(--bar) 0 0; overflow:hidden; touch-action:none; cursor:default; transition:opacity .45s;
+}
+.drum {
+  position:absolute; inset:0 var(--edge) 0 auto; width:calc(var(--card-h) * 1.44); perspective:1900px; perspective-origin:50% 50%;
+  -webkit-mask:linear-gradient(#0000,#000 11%,#000 89%,#0000); mask:linear-gradient(#0000,#000 11%,#000 89%,#0000);
+}
+.card {
+  position:absolute; left:0; right:0; top:50%; height:var(--card-h); margin-top:calc(var(--card-h) / -2);
+  backface-visibility:hidden; will-change:transform; background:#f1f1ee; cursor:pointer;
+}
+.card img, #pane img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; user-select:none}
+.card::after {content:""; position:absolute; inset:0; background:#fff; opacity:var(--veil,0)}
+.names {position:absolute; inset:0 auto 0 var(--edge); width:44vw; pointer-events:none}
+.names button {
+  position:absolute; left:0; top:50%; height:1.2em; margin-top:-.6em; white-space:nowrap; pointer-events:auto;
+  font-size:var(--name); line-height:1.2; font-weight:300; letter-spacing:-.045em; transform-origin:0 50%; will-change:transform;
+}
+#front {position:absolute; left:calc(var(--edge) + .15em); top:calc(50% + var(--name) * .66); transition:opacity .22s}
+#front.turning {opacity:0; pointer-events:none}
+#front p {color:var(--grey)}
+#front-open {min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+#front-line {color:var(--ink)!important}
+[data-way=down] #front-line {display:none}
+#ways {position:absolute; right:var(--edge); bottom:10px; display:flex; gap:18px; font-size:13px; color:var(--grey); z-index:2}
+[data-way=down] #ways {right:calc(var(--edge) + var(--card-h) * 1.44 + 28px)}
+#ways button {min-height:44px}
+#ways [aria-pressed=true] {color:var(--ink); text-decoration:underline; text-underline-offset:.35em}
+.credits {position:absolute; left:var(--edge); bottom:22px; color:var(--grey); font-size:13px}
+
+/* Sideways: every picture stands on the same line, the front one largest, its name underneath. */
+[data-way=across] {--foot:206px; --shape:1.34; --card-h:min(calc(100svh - var(--bar) - var(--foot) - 22px),38vw); --name:min(3.1vw,6.4svh,60px)}
+[data-way=across] .drum {inset:0; width:auto; height:auto; perspective:none; -webkit-mask:none; mask:none}
+[data-way=across] .card {
+  top:auto; bottom:var(--foot); right:auto; width:calc(var(--card-h) * var(--shape)); left:calc(50% - var(--card-h) * var(--shape) / 2);
+  margin:0; transform-origin:50% 100%;
+}
+[data-way=across] :is(.names,#front) {left:calc(50% - var(--card-h) * var(--shape) / 2); right:auto; bottom:auto}
+[data-way=across] .names {top:calc(100% - var(--foot) + 12px); height:0; width:0}
+[data-way=across] .names button {top:0; margin:0}
+[data-way=across] #front {top:calc(100% - var(--foot) + 16px + var(--name) * 1.2); padding-left:2px}
+
+/* One project, opened */
+.open #wheel {opacity:0; pointer-events:none; visibility:hidden; transition:opacity .45s, visibility 0s .45s}
+#pane {position:fixed; z-index:4; overflow:hidden; background:#f1f1ee; left:46vw; right:0; top:var(--bar); bottom:0}
+#pane img {transition:opacity .55s}
+#pane img.off {opacity:0}
+#opened {position:fixed; z-index:3; inset:var(--bar) 54vw 0 0; overflow-y:auto; background:#fff}
+.opened-text {min-height:100%; padding:10px clamp(24px,3.4vw,64px) 28px var(--edge); display:flex; flex-direction:column}
+#back {display:flex; align-items:center; gap:10px; min-height:44px; align-self:flex-start}
+#back svg {width:22px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; transition:transform .2s}
+#back:hover svg {transform:translateX(-4px)}
+#opened h2 {font-size:min(4.3vw,9svh,84px); font-weight:300; letter-spacing:-.045em; line-height:1.05; margin-top:auto; padding-top:16px}
+#opened-facts {color:var(--grey); margin-top:10px}
+#opened-about {max-width:54ch; margin-top:14px}
+#choices {list-style:none; padding:0; margin:clamp(18px,4svh,44px) 0 auto}
+#choices li {border-top:1px solid var(--line); padding:clamp(8px,1.5svh,16px) 0; display:flex; align-items:baseline; justify-content:space-between; gap:6px 20px; flex-wrap:wrap}
+#choices li:last-child {border-bottom:1px solid var(--line)}
+.main-choice {font-size:min(2.3vw,4.6svh,42px); font-weight:300; letter-spacing:-.035em; line-height:1.3; transition:transform .3s ease}
+#choices li:is(:hover,:focus-within) .main-choice {transform:translateX(8px)}
+#choices p {display:flex; gap:18px; color:var(--grey)}
+#choices p a {min-height:44px; display:flex; align-items:center}
+#choices p a:hover {color:var(--ink); text-decoration:underline; text-underline-offset:.35em}
+.ends {display:flex; justify-content:space-between; gap:16px}
+#next {min-height:44px; color:var(--grey); transition:color .2s}
+#next:hover {color:var(--ink)}
+.enter .opened-text {animation:arrive .6s .25s both}
+@keyframes arrive {from {opacity:0}}
+
+/* Phones and narrow windows: the picture above, its name below. */
+@media (max-width:760px) {
+  :root {--bar:62px; --card-h:min(44svh,68vw); --name:min(9vw,5.4svh)}
+  #menu {display:block}
+  nav {display:none; position:absolute; top:100%; right:0; background:#fff; border:1px solid var(--line); border-right:0; padding:8px 24px; flex-direction:column; gap:0}
+  nav.shown {display:flex}
+  nav a {font-size:15px; min-height:48px}
+  .drum {inset:0 var(--edge) auto; width:auto; height:66%}
+  .names {top:66%; bottom:auto; height:0; width:auto; right:var(--edge)}
+  .names button {top:20px; margin:0}
+  #front {top:calc(66% + 24px + var(--name) * 1.2)}
+  .credits {bottom:16px}
+  [data-way=across] {--foot:252px; --shape:.84; --card-h:min(calc(100svh - var(--bar) - var(--foot) - 14px),100vw); --name:min(9vw,5.4svh)}
+  [data-way=across] .names {right:auto}
+  [data-way=across] #front {right:var(--edge)}
+  [data-way] #ways {right:var(--edge); bottom:52px}
+  #pane {left:0; bottom:auto; height:36svh}
+  #opened {inset:calc(var(--bar) + 36svh) 0 0}
+  .opened-text {padding:6px var(--edge) 24px}
+  #opened h2 {font-size:clamp(30px,9vw,44px); margin-top:0; padding-top:4px}
+  /* The three ways in come before the description. */
+  #opened-about {order:1; margin-top:20px}
+  #choices {margin:14px 0 0}
+  #choices li {flex-wrap:nowrap; padding-block:4px}
+  #choices p {gap:14px; font-size:14px; white-space:nowrap}
+  .main-choice {font-size:25px; min-height:44px; display:flex; align-items:center}
+}
+@media (max-width:760px) and (max-height:620px) {.credits {display:none}}
+@media (max-height:560px) and (min-width:761px) {:root {--bar:58px} .credits {display:none}}
+@media (prefers-reduced-motion:reduce) {*, ::after {transition:none!important; animation:none!important}}

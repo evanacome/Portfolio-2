@@ -26,12 +26,12 @@ const stories = {
       {src: "section-axon", w: 2070, h: 2200, wide: "l", cap: "Section axonometric", alt: "Velare cut open beside the Carolina Theatre, showing the lobby, stepped hall and upper floors next to the auditorium and stage"},
       {src: "section", w: 1833, h: 1462, wide: "l", cap: "Longitudinal section"},
       {heading: "Lobby to balcony", text: "A free plan of columns, benches and one round platform, open to the old auditorium. The black wall marks where the addition meets the theatre."},
-      {src: "curtain", w: 1238, h: 1285, wide: "s", cap: "The lower floors, cut open", alt: "Cutaway of Velare’s lower floors, with the fins parting around the balconies"},
       {src: "lobby", w: 2001, h: 1126, wide: "l", cap: "Lobby"},
       {set: 3, name: "plans", items: [
         {src: "plan-1", w: 660, h: 945, cap: "Upper lobby"},
         {src: "plan-2", w: 660, h: 945, cap: "Gallery"},
         {src: "plan-3", w: 660, h: 945, cap: "Gallery balcony"}]},
+      {src: "curtain", w: 2000, h: 2075, wide: "l", cap: "The lower floors, cut open", alt: "Cutaway of Velare’s lower floors: the lecture hall, bar and restrooms on the top level, stairs and balconies below, with the fins parting around them"},
       {heading: "Under the stair", text: "One long textile hangs under the stair, above the round platform. On the gallery floors, small rooms for art sit along the solid wall and the middle stays open to the lobby."},
       {src: "section-lobby", w: 2055, h: 1061, wide: "l", cap: "Section through the lobby", tags: [[14.7, "Cafe"], [46.9, "Hanging textile"], [86.5, "Upper lobby"]]},
       {src: "section-gallery", w: 2055, h: 865, wide: "l", cap: "Section through the gallery", tags: [[10.2, "Overlook"], [27.5, "Textile and glass tubes"], [62, "Upper stair"], [78.2, "Gallery"]]},

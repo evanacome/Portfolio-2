@@ -112,10 +112,11 @@ const stories = {
   },
   "wave-station": {
     facts: ["Charlotte, NC", "2025 to 2026"],
+    edges: true,
     rows: [
-      {src: "above", w: 2200, h: 1700, wide: "l", alt: "Limen Station and the public lawn from above"},
+      {src: "above-wide", w: 2200, h: 1375, wide: "edge", alt: "Limen Station and the public lawn from above"},
       {lead: "A crossing between Third Ward and Uptown widens into a station hall. Beyond the tracks, the roof dips toward a stage and a public lawn."},
-      {src: "station", w: 2600, h: 1394, wide: "full", alt: "Limen Station beside the park"},
+      {src: "station", w: 2600, h: 1394, wide: "edge", alt: "Limen Station beside the park"},
       {heading: "West Trade Street", text: "Buildings cover 21 percent of the sampled land in Third Ward and 63 percent in Uptown. At the railway between them, the crossing widens into a public hall."},
       {src: "map", w: 1736, h: 1289, wide: "l", cap: "Third Ward and Uptown"},
       {set: 3, name: "moves", items: [
@@ -134,10 +135,10 @@ const stories = {
         {src: "plan-3", w: 1188, h: 1492, cap: "Concourse"},
         {src: "plan-4", w: 1188, h: 1492, cap: "Planted terrace"}]},
       {heading: "Cut and closed", text: "The same view twice, on one ground line. Cut open, the hall steps down from the street and the garden sits above the offices."},
-      {src: "cut", w: 2053, h: 945, wide: "l", cap: "Cut open"},
-      {src: "closed", w: 2200, h: 1700, wide: "l", cap: "Closed"},
+      {src: "cut-level", w: 2053, h: 1052, wide: "edge", cap: "Cut open"},
+      {src: "closed-level", w: 1889, h: 968, wide: "edge", cap: "Closed"},
       {heading: "Street to tracks", text: "One roof rises over the hall, dips at the offices and lifts again over the trains."},
-      {src: "section", w: 3200, h: 1067, wide: "full", cap: "Longitudinal section"},
+      {src: "section-wide", w: 2982, h: 1067, wide: "edge", cap: "Longitudinal section"},
       {heading: "The shell arrives by train", text: "The columns and roof frame stand first. Shell strips come in by rail, bolt into one bay, then hang from the ring. The joints, strips and delivery by rail are proposed."},
       {src: "shell", w: 2200, h: 1700, wide: "l", cap: "One bay, cut on grid A"},
       {set: 4, name: "joints four", items: [

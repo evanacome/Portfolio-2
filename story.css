@@ -11,6 +11,9 @@ body.telling {background:#fff; overflow:auto}
 /* An even page: text, drawings and renders share one pair of edges, whatever the window. */
 #story.even {--column:min(860px, max(560px, var(--tall) * 1.6)); --pic:var(--column); --broad:var(--column)}
 #story.even .lead {width:min(var(--page),760px); margin-left:calc((100% - var(--page)) / 2)}
+/* A page whose main drawings run from the left edge of the text to the right one. */
+#story.edges {--column:min(1000px, max(560px, 70svh * 1.865))}
+#story.edges .lead {width:min(var(--page),760px); margin-left:calc((100% - var(--page)) / 2)}
 #story > * {width:var(--page); margin-inline:auto}
 #story > dialog {width:100vw}
 #story header {
@@ -33,6 +36,7 @@ body.telling {background:#fff; overflow:auto}
 #story :is(figure,.pair) {--fit:calc(max(var(--tall),240px) * var(--shape))}
 #story > figure {--wide:min(var(--page),var(--pic),var(--fit)); width:var(--wide)}
 #story > .wide-s {--wide:min(var(--page),var(--pic) * .7,var(--fit))}
+#story > .wide-edge {--wide:var(--page)}
 /* A detailed drawing that opens a page may fill most of the window. */
 #story > .wide-tall {--fit:calc(max(88svh,240px) * var(--shape))}
 #story > .wide-full {--wide:min(var(--page),var(--broad),var(--fit))}

@@ -11,7 +11,7 @@ function createStory({project, next, room, links}) {
     return node;
   };
   const sizes = {
-    s: "(max-width:760px) 90vw, 600px", m: "(max-width:760px) 90vw, 860px", l: "(max-width:760px) 90vw, 860px", full: "(max-width:760px) 90vw, 1000px",
+    s: "(max-width:760px) 90vw, 600px", m: "(max-width:760px) 90vw, 860px", l: "(max-width:760px) 90vw, 860px", full: "(max-width:760px) 90vw, 1000px", edge: "(max-width:760px) 90vw, 1000px",
     tall: "(max-width:760px) 90vw, 860px", third: "(max-width:760px) 44vw, 320px", two: "(max-width:760px) 90vw, 480px", half: "(max-width:760px) 90vw, 500px"
   };
 
@@ -144,6 +144,7 @@ function createStory({project, next, room, links}) {
       end.append(link);
     });
     if (story.even) room.classList.add("even");
+    if (story.edges) room.classList.add("edges");
     room.append(head, ...story.rows.map(row), end, viewer);
   }
   return {setVisible(on) {

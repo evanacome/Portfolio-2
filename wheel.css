@@ -61,7 +61,7 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 }
 #front {position:absolute; left:calc(var(--edge) + .15em); top:calc(50% + var(--name) * .66); transition:opacity .22s}
 #front.turning {opacity:0; pointer-events:none}
-#front p {color:var(--grey)}
+#front p {color:var(--grey); max-width:min(66ch,44vw)}
 #front-line:empty {display:none}
 #front #front-line {color:var(--ink); max-width:38ch; margin-top:4px}
 #front-study {display:inline-flex; align-items:center}
@@ -117,6 +117,8 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
   .names {top:66%; bottom:auto; height:0; width:auto; right:var(--edge)}
   .names button {top:20px; margin:0}
   #front {top:calc(66% + 24px + var(--name) * 1.2)}
+  #front {right:var(--edge)}
+  #front p {max-width:42ch}
   .credits {bottom:16px}
   #pane {left:0; bottom:auto; height:36svh}
   #opened {inset:calc(var(--bar) + 36svh) 0 0}

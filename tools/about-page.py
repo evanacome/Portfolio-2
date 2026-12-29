@@ -29,7 +29,7 @@ page = f'''<!doctype html>
     <nav id="tabs" aria-label="Main">
       <a href="index.html">Projects</a>
       <a href="index.html#computation">Computation</a>
-      <a href="physical-models.html">Models</a>
+      <a href="index.html#physical-models">Models</a>
       <a href="studies.html">Studies</a>
       <a href="about.html" aria-current="page">About &amp; CV</a>
       <a href="project.html?work=all">Full Portfolio</a>

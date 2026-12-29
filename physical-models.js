@@ -4,6 +4,9 @@
   const links = [...document.querySelectorAll(".row a")];
   const dialog = document.getElementById("model-photo");
   const image = dialog.querySelector("img");
+  // "All models" goes back to the wheel, at the model this page was opened on.
+  const back = document.querySelector(".to-wheel"), from = location.hash.slice(1);
+  if (from && document.querySelector("main > section#" + CSS.escape(from))) back.href = "index.html#model-" + from;
   let at = 0, startX = null;
   function show(i) {
     at = (i + links.length) % links.length;

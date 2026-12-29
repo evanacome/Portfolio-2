@@ -14,6 +14,20 @@ const studyList = [
   {slug:"designed-friction", title:"Framing a view", type:"Designed Friction", line:"The frames line up from one eye position. Step aside and the view slips apart."},
   {slug:"schwarz-diamond", title:"Unrolling a surface", type:"Schwarz Diamond", line:"A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.", link:"schwarz-diamond.html"}
 ];
+// The models wheel: name, credit, main photograph (small and large widths) and the part of it to keep in view.
+// All of a model's photographs are on physical-models.html, made by tools/models-page.py.
+const modelList = [
+  {slug:"velare", title:"Velare", type:"With Danielle Heckler, Spring 2025", photo:["velare-corner-detail", 900, 900, 1800]},
+  {slug:"paramorphic", title:"Paramorphic", type:"With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui, Fall 2025", photo:["paramorphic-net-detail", 900, 900, 1154]},
+  {slug:"sana-nova", title:"Sana Nova", type:"With Carly Ly-Hang and Alex Montgomery", photo:["sana-nova-plan", 1000, 1000, 2200]},
+  {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-stairs-detail", 900, 821, 1642]},
+  {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-detail", 900, 900, 1708]},
+  {slug:"limen-station", title:"Limen Station", type:"Study of the roof arches", photo:["limen-station-roof-detail", 900, 900, 1705], open:"See the photo"},
+  {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-front-detail", 900, 900, 1232]},
+  {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-frame-detail", 900, 900, 1603]}
+];
+const hashes = {projects:"", computation:"#computation", models:"#physical-models"};
+const modelLink = m => (document.documentElement.dataset.site || "") + "physical-models.html#" + m.slug;
 const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
   (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
 const list = order.map(slug => projects.find(p => p.slug === slug));
@@ -25,7 +39,7 @@ const phone = matchMedia("(max-width:760px)");
 const mod = n => ((n % count) + count) % count;
 const cover = (p, width = 1280) => "assets/preview/" + p.slug + "-" + covers[p.slug][0] + "-" + width + ".webp";
 
-// Two wheels share one mechanism. "deck" is the one on screen.
+// The three wheels share one mechanism. "deck" is the one on screen.
 function build(items, kind) {
   const pictureGroup = document.createElement("div"), nameGroup = document.createElement("div");
   const cards = items.map(p => {
@@ -35,6 +49,11 @@ function build(items, kind) {
   if (kind === "computation") {
     img.loading = "lazy";
     img.src = "axons/" + p.slug + "-plate.webp";
+  } else if (kind === "models") {
+    const [name, small, width, full] = p.photo, base = "pages/models/" + name;
+    img.loading = "lazy";
+    img.srcset = `${base}-${small}.webp ${width}w, ${base}.webp ${full}w`;
+    img.src = `${base}-${small}.webp`;
   } else {
     img.srcset = cover(p, 768) + " 768w, " + cover(p) + " 1280w";
     img.src = cover(p);
@@ -63,9 +82,9 @@ const labels = items.map(p => {
   return made;
 }
 let grip = null, dragged = false;
-const decks = {projects:build(list, "projects"), computation:build(studyList, "computation")};
+const decks = {projects:build(list, "projects"), computation:build(studyList, "computation"), models:build(modelList, "models")};
 let deck = decks.projects, {cards, labels} = deck, count = list.length;
-decks.computation.groups.forEach(g => g.hidden = true);
+[decks.computation, decks.models].forEach(d => d.groups.forEach(g => g.hidden = true));
 
 // "place" is where the wheel is, "goal" where it is heading. One whole step is one project.
 let place = calm.matches ? 0 : -1, goal = 0, shown = -1, running = 0, last = 0, isOpen = false;
@@ -105,7 +124,14 @@ function draw() {
     $("front-type").textContent = item.type;
     $("front-line").textContent = item.line || "";
     $("front-open").setAttribute("aria-label", "Open " + item.title);
-    if (item.line) {
+    if (deck.kind === "models") {
+      const study = $("front-study");
+      study.hidden = false;
+      study.textContent = item.open || "See the photos";
+      study.href = modelLink(item);
+      study.setAttribute("aria-label", study.textContent + " of the " + item.title + " model");
+    } else if (item.line) {
+      $("front-study").textContent = "Open study";
       // A study without its own page yet shows its drawing and has no button.
       $("front-study").hidden = item.link === "";
       $("front-study").href = studyLink(item);
@@ -210,10 +236,15 @@ function release(event) {
 window.addEventListener("pointerup", release);
 window.addEventListener("pointercancel", release);
 
-// The front picture opens its project, or its working drawing on the computation wheel.
+// Coming back from a model's photographs returns to that model on the wheel.
+$("front-study").addEventListener("click", () => {
+  if (deck.kind === "models" && !framed) try { history.replaceState(history.state, "", "#model-" + deck.items[shown].slug); } catch {}
+});
+
+// The front picture opens its project, its working drawing, or its model's photographs.
 function enter(i) { if (deck.kind === "projects") open(i); else if (deck.items[i].link !== "") $("front-study").click(); }
 
-// The tabs swap one wheel for the other. The page turns black for computation, as it does on the site.
+// The tabs swap one wheel for another. The page turns black for computation, as it does on the site.
 let swapping = 0;
 function swap(kind, write = true) {
   if (isOpen) close(true);
@@ -225,7 +256,8 @@ function swap(kind, write = true) {
   deck = decks[kind];
   document.body.classList.toggle("dark", kind === "computation");
   document.querySelectorAll("[data-wheel]").forEach(a => a.dataset.wheel === kind ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  if (write && !framed) try { history.pushState({deck:kind}, "", kind === "projects" ? location.pathname + location.search : "#computation"); } catch {}
+  if (write && !framed) try { history.pushState({deck:kind}, "", hashes[kind] || location.pathname + location.search); } catch {}
+  wheel.setAttribute("aria-label", {projects:"Projects", computation:"Computation", models:"Physical models"}[kind]);
   const change = () => {
     document.body.classList.toggle("tall", kind === "computation");
     for (const one of Object.values(decks)) one.groups.forEach(g => g.hidden = one !== deck);
@@ -373,7 +405,14 @@ function leave() {
 }
 $("back").onclick = leave;
 function follow() {
-  if (location.hash === "#computation") return swap("computation", false);
+  if (location.hash === hashes.computation) return swap("computation", false);
+  if (location.hash === hashes.models) return swap("models", false);
+  const model = modelList.findIndex(m => "#model-" + m.slug === location.hash);
+  if (model >= 0) {
+    if (deck.kind === "models") return rollTo(model);
+    decks.models.place = model;
+    return swap("models", false);
+  }
   const i = order.indexOf(location.hash.slice(1));
   swap("projects", false);
   if (i < 0) close(); else open(i, false);
@@ -387,12 +426,12 @@ menu.onclick = () => unfold(!tabs.classList.contains("shown"));
 document.addEventListener("click", event => { if (!event.target.closest("header")) unfold(false); });
 
 // Fetch the drawings once the page is quiet, so the tab answers at once.
-window.addEventListener("load", () => setTimeout(() => { decks.computation.cards.forEach(c => { c.firstElementChild.loading = "eager"; }); if (!calm.matches) wheelMotion.prepare(); }, 600));
+window.addEventListener("load", () => setTimeout(() => { [decks.computation, decks.models].forEach(d => d.cards.forEach(c => { c.firstElementChild.loading = "eager"; })); if (!calm.matches) wheelMotion.prepare(); }, 600));
 window.addEventListener("resize", () => { measure(); wheelMotion.resize(); });
 measure();
 document.fonts?.ready.then(measure);
 if (framed) document.querySelectorAll("nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
-else if (location.hash === "#computation") swap("computation", false);
+else if (/^#(computation|physical-models|model-.+)$/.test(location.hash)) { goal = 0; follow(); if (deck.kind === "projects") go(0); }
 else cards[0].firstElementChild.decode().catch(() => {}).then(() => go(goal));
 }

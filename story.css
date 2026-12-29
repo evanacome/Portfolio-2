@@ -97,6 +97,7 @@ body.telling {background:#fff; overflow:auto}
   #story :is(.plans,.joints:not(.four)) {grid-template-columns:1fr; gap:44px}
   #story .plans .plate {width:78%; margin-inline:auto}
   #story > .pair {width:min(var(--page),var(--fit)); grid-template-columns:1fr; gap:40px}
+  #story > .two-ways {--fit:calc(88svh * var(--shape-phone))}
   #story .tags {display:none}
   #story .end {display:grid; gap:4px}
   #story .end a:last-child {margin-left:0}

@@ -62,7 +62,7 @@ function openCollection() {
     }
   });
   const column = createColumn({
-    front: true, reader, start: Number(location.hash.slice(1)) || 0,
+    front: true, reader,
     books: ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry"]
       .map(slug => projects.find(project => project.slug === slug))
   });

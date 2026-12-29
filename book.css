@@ -165,3 +165,11 @@ body:not(.reading) #reader,
 }
 .plan-pair figcaption span {color:#345848; font-variant-numeric:tabular-nums}
 .plan-pair[data-plan-project="velare"] figcaption span {color:#9c2941}
+
+/* Phones: a closed book rests in the middle and slides over as it opens. */
+@media (max-width:760px) and (orientation:portrait) {
+  #paper {transition:transform .55s ease}
+  #book-viewport:not(.magnified) #paper.closed-front {transform:translateX(-25%)}
+  #book-viewport:not(.magnified) #paper.closed-back {transform:translateX(25%)}
+}
+@media (prefers-reduced-motion:reduce) {#paper {transition:none}}

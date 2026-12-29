@@ -2,7 +2,7 @@
 body.in-column {overflow:auto; background:#fff}
 .in-column #book-stage, .in-column .book-foot {display:none !important}
 .in-column #reader, .in-column.has-project #reader {display:block; height:auto}
-.in-column .project-bar, .in-column .book-head {position:sticky; top:0; z-index:5; background:#fff}
+.in-column .project-bar, .in-column .book-head {position:relative; z-index:6; background:#fff}
 .in-column #book-name {display:none}
 #column {--side:clamp(20px,6vw,40px); padding-bottom:48px; letter-spacing:-.015em; color:#171816}
 #column h1, #column h2 {font-size:clamp(34px,10.4vw,52px); font-weight:600; letter-spacing:-.06em; line-height:1}
@@ -11,10 +11,10 @@ body.in-column {overflow:auto; background:#fff}
 #column .opener .lead {margin-top:22px; color:#171816; font-size:20px; line-height:1.34; letter-spacing:-.03em}
 #column h3 {padding:0 var(--side); font-size:23px; font-weight:550; letter-spacing:-.045em; line-height:1.12}
 #column .part > p {padding:10px var(--side) 0; font-size:16px; line-height:1.5; color:#454642}
-#column .part {scroll-margin-top:100px}
+#column .part {scroll-margin-top:76px}
 #column .part + .part {margin-top:64px}
 #column .chapter + .chapter {margin-top:88px; border-top:1px solid #dadbd7}
-#column .chapter {scroll-margin-top:60px}
+#column .chapter {scroll-margin-top:46px}
 #column figure {margin:22px 0 0}
 #column .plate {display:block; width:100%; min-width:0; min-height:0; padding:0; border:0; background:none}
 #column img {display:block; width:100%; height:auto}
@@ -35,19 +35,24 @@ body.in-column {overflow:auto; background:#fff}
 #column li strong {font-weight:500; font-size:18px; letter-spacing:-.04em; white-space:nowrap}
 #column li span {font-size:14px; color:#62625e; text-align:right; line-height:1.2}
 #column .front {padding-bottom:40px}
-#reader #column .as-book {display:inline-flex; align-items:center; min-height:44px; margin-top:14px; padding:0; border:0; background:none; color:#171816; font-size:16px; letter-spacing:-.02em; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.28em}
-#reader #column .front .as-book {margin-left:var(--side)}
 .plate-zoom {width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#fff}
 .plate-zoom .pane {width:100%; height:100%; overflow:auto; display:flex; overscroll-behavior:contain}
 .plate-zoom img {margin:auto; flex:none; max-width:none; height:auto}
 .plate-zoom .close {position:fixed; right:12px; top:12px; width:46px; height:46px; min-height:0; padding:0; border-radius:50%; background:#171816; color:#fff}
 .plate-zoom .tip {position:fixed; left:0; right:0; bottom:22px; margin:0; text-align:center; font-size:14px; color:#62625e; pointer-events:none; animation:tip-out .5s 2.4s forwards}
 @keyframes tip-out {to {opacity:0}}
-/* Book on a phone held upright: full width pages and a way back. */
-.book-strip, #book-contents .phone-only {display:none}
-.phone-book .book-strip {display:flex; justify-content:space-between; align-items:center; min-height:48px; padding:0 clamp(14px,4.8vw,28px); font-size:15px; letter-spacing:-.02em; background:#fff; border-bottom:1px solid #dadbd7}
-#reader .book-strip button {min-height:44px; padding:0; border:0; background:none; font-size:15px; letter-spacing:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.28em}
-.book-strip span {color:#62625e; font-size:14px}
+/* A phone held upright: a row of three views above the book. */
+.book-strip, .book-hint, #book-contents .phone-only {display:none}
+:is(.phone-book,.in-column) .book-strip {
+  display:flex; justify-content:space-between; align-items:center; min-height:46px;
+  padding:0 clamp(14px,4.8vw,28px); background:#fff; border-bottom:1px solid #dadbd7;
+}
+#reader .book-strip button {min-height:46px; padding:0; border:0; background:none; font-size:15px; letter-spacing:-.02em; color:#6a6a65}
+#reader .book-strip button[aria-pressed=true] {color:#171816; box-shadow:inset 0 -1px #171816}
+.phone-spreads .book-hint {display:block; position:absolute; inset:14px 20px auto; margin:0; text-align:center; font-size:13px; color:#6a6a65; pointer-events:none}
+#book-viewport.magnified ~ .book-hint {display:none}
+/* While scrolling, only the row of views stays at the top. */
+.in-column .book-strip {position:sticky; top:0; z-index:5}
 body.phone-book #reader {grid-template-rows:auto minmax(0,1fr) auto}
 body.phone-book:not(.has-project) #reader {grid-template-rows:auto auto minmax(0,1fr) auto}
 .phone-book #format, .phone-book #expand {display:none !important}

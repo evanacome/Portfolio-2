@@ -1,10 +1,14 @@
 "use strict";
-// Phones read the portfolio as one column. The drawings are cropped from the
-// printed sheets, and the captions are real text at a comfortable size.
-function createColumn({books, next, front = false, start = 0, reader}) {
+// A phone held upright opens the book to full spreads. Two other views sit beside it:
+// one page at a time, and a scrolling column of the drawings with larger text.
+function createColumn({books, next, front = false, reader}) {
   const phone = matchMedia("(max-width:760px) and (orientation:portrait)");
   const room = document.getElementById("column");
-  let visible = false, built = false, printed = false, on = false, place = 0;
+  let visible = false, built = false, on = false, place = 0;
+  const views = {spreads: "Spreads", pages: "Single pages", scroll: "Scroll"};
+  let mode = "spreads";
+  // Keep the chosen view from one project to the next during a visit.
+  try { if (Object.hasOwn(views, sessionStorage.bookView)) mode = sessionStorage.bookView; } catch {}
   const make = (tag, name, text) => {
     const node = document.createElement(tag);
     if (name) node.className = name;
@@ -76,13 +80,6 @@ function createColumn({books, next, front = false, start = 0, reader}) {
 
   window.addEventListener("resize", () => { if (viewer.open) viewer.resized?.(); });
 
-  function bookButton(text) {
-    const button = make("button", "as-book", text);
-    button.type = "button";
-    button.onclick = () => { printed = true; update(); };
-    return button;
-  }
-
   function chapter(work) {
     const section = make("section", "chapter");
     section.id = "read-" + work.slug;
@@ -101,7 +98,6 @@ function createColumn({books, next, front = false, start = 0, reader}) {
         const title = make("header", "opener");
         title.append(make(front ? "h2" : "h1", "", work.title), make("p", "", work.type),
           make("p", "lead", note));
-        if (!front) title.append(bookButton("View as a book"));
         part.append(title, ...pictures);
       } else {
         part.append(make("h3", "", heading), make("p", "", note), ...pictures);
@@ -137,7 +133,7 @@ function createColumn({books, next, front = false, start = 0, reader}) {
         item.append(link);
         list.append(item);
       });
-      cover.append(img, list, bookButton("View as a book"));
+      cover.append(img, list);
       room.append(cover);
     }
     room.append(...books.map(chapter));
@@ -148,10 +144,6 @@ function createColumn({books, next, front = false, start = 0, reader}) {
     save.download = "";
     end.append(save);
     room.append(end);
-    if (start > 1 && !front) {
-      const part = [...room.querySelectorAll(".part")].filter(item => Number(item.dataset.page) <= start).at(-1);
-      if (part && part.previousElementSibling) requestAnimationFrame(() => part.scrollIntoView({behavior: "instant"}));
-    }
   }
 
   // The book and the column follow each other, so turning the phone sideways
@@ -170,22 +162,36 @@ function createColumn({books, next, front = false, start = 0, reader}) {
     else window.scrollTo({top: 0, behavior: "instant"});
   }
 
-  // A way back from the book on a phone held upright.
+  // The three views, in one row above the book.
   const strip = make("div", "book-strip");
-  const back = make("button", "", "Scrolling view");
-  back.type = "button";
-  back.onclick = () => { printed = false; update(); };
-  strip.append(back, make("span", "", "Turn sideways for two pages"));
-  document.getElementById("book-stage").before(strip);
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "How to view the book");
+  const choices = Object.entries(views).map(([name, label]) => {
+    const button = make("button", "", label);
+    button.type = "button";
+    button.onclick = () => {
+      mode = name;
+      try { sessionStorage.bookView = name; } catch {}
+      update();
+    };
+    strip.append(button);
+    return [name, button];
+  });
+  const stage = document.getElementById("book-stage");
+  stage.before(strip);
+  stage.append(make("p", "book-hint", "Turn your phone sideways for a bigger book"));
 
   function update() {
-    const was = on;
-    on = visible && phone.matches && !printed;
+    const was = on, book = mode !== "scroll";
+    on = visible && phone.matches && !book;
     document.body.classList.toggle("in-column", on);
-    document.body.classList.toggle("phone-book", visible && phone.matches && printed);
+    document.body.classList.toggle("phone-book", visible && phone.matches && book);
+    document.body.classList.toggle("phone-spreads", visible && phone.matches && mode === "spreads");
+    choices.forEach(([name, button]) => button.setAttribute("aria-pressed", String(name === mode)));
     room.hidden = !on;
+    if (phone.matches && book) reader?.setFormat(mode === "pages" ? 1 : 2);
     if (on && !built) build();
-    else if (on && !was && reader) {
+    if (on && !was && reader) {
       const number = reader.number;
       requestAnimationFrame(() => scrollToPlace(number));
     } else if (was && !on && visible) {

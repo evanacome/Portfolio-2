@@ -40,9 +40,13 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
   const compact = matchMedia("(max-aspect-ratio: 11/10)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const pad = n => String(n).padStart(2, "0");
-  let visible = false, count = compact.matches ? 1 : 2, page = 0;
+  // A phone held upright opens to whole spreads too, however small.
+  const phone = matchMedia("(max-width:760px) and (orientation:portrait)");
+  let phoneCount = 2, manualFormat = false;
+  let visible = false, count = 2, page = 0;
+  const wanted = () => phone.matches ? phoneCount : manualFormat || (compact.matches ? 1 : 2);
+  count = wanted();
   let width, height, turn = null, gesture = null, animation = 0, zoom = 1;
-  let manualFormat = false;
   const levels = [1, 1.6, 2.5, 4, 6];
   const title = (button, label) => {
     button.title = label;
@@ -120,7 +124,7 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
     const w = viewport.clientWidth, h = viewport.clientHeight;
     // Phones give the page all of the width they have.
     const gap = h < 420 ? 10 : w < 620 ? 16 : 32;
-    const margin = count === 1 && w < 520 ? 0 : w < 720 ? 14 : Math.min(110, w * .059);
+    const margin = phone.matches ? (count === 1 ? 0 : 5) : w < 720 ? 14 : Math.min(110, w * .059);
     const ratio = count === 1 && compact.matches ? (pages[page].portraitRatio || 22/17) : 22/17;
     width = Math.max(1, Math.floor(Math.min((w-2*margin)/count, (h-gap)*ratio)));
     height = Math.round(width/ratio);
@@ -160,6 +164,7 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
     $("folio").textContent = shown.join(" & ") + " / " + pad(numbered || pages.length);
     paper.classList.toggle("half-left", count === 2 && !!pages[page+1].blank);
     paper.classList.toggle("half-right", count === 2 && !!pages[page].blank);
+    center(page);
     $("folio").setAttribute("aria-live", "polite");
     $("chapters").querySelectorAll("button").forEach((btn, n) => {
       if (sections[n].start <= page && page < (sections[n+1]?.start ?? pages.length)) btn.setAttribute("aria-current","page");
@@ -181,6 +186,13 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
         }
       }
     }
+  }
+
+  // On a phone the closed cover and back page rest in the middle of the screen
+  // and slide over as the book opens.
+  function center(n) {
+    paper.classList.toggle("closed-front", count === 2 && !!pages[n].blank);
+    paper.classList.toggle("closed-back", count === 2 && !!pages[n+1].blank);
   }
 
   function reset() {
@@ -222,6 +234,7 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
     lift.append(back);
     paper.append(lift);
     turn = {dir, target, front, back, progress: 0};
+    center(target);
     fold(0);
     return true;
   }
@@ -267,10 +280,15 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
   $("format").onclick = () => {
-    manualFormat = true;
-    count = count === 1 ? 2 : 1;
-    go(page);
+    setFormat(count === 1 ? 2 : 1);
   };
+  function setFormat(n) {
+    if (phone.matches) phoneCount = n;
+    else manualFormat = n;
+    if (count === n) return;
+    count = n;
+    if (visible) go(page);
+  }
 
   function magnify(level, point) {
     if (turn || gesture) return;
@@ -361,15 +379,15 @@ function createReader({name, pages, sections, onPage, numbered = 0}) {
   });
   const resize = new ResizeObserver(() => {
     if (!visible) return;
-    const format = compact.matches ? 1 : 2;
-    if (!manualFormat && count !== format) {
+    const format = wanted();
+    if (count !== format) {
       count = format;
       go(page);
     } else if (turn) go(page);
     else size();
   });
   resize.observe(viewport);
-  return { go,
+  return { go, setFormat,
     get number() { return pages[page].number ?? pages[page+1]?.number ?? 0; },
     turnTo(number) { go(Math.max(0, pages.findIndex(leaf => leaf.number === number))); },
     setVisible(value, start = page) {

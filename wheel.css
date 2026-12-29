@@ -47,6 +47,8 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 .card img, #pane img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none; user-select:none}
 .card img {filter:grayscale(var(--grey-out,0))}
 .card::after {content:""; position:absolute; inset:0; background:var(--paper); opacity:var(--veil,0)}
+.card .moving {position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .3s}
+.card .moving.on {opacity:1; transition-duration:.7s}
 .names {position:absolute; inset:0 auto 0 var(--edge); width:44vw; pointer-events:none}
 .names button {
   position:absolute; left:0; top:50%; height:1.2em; margin-top:-.6em; white-space:nowrap; pointer-events:auto;

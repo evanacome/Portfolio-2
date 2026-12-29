@@ -111,7 +111,16 @@ function draw() {
     labels.forEach((l, i) => i === near ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
   }
   front.classList.toggle("turning", Math.abs(place - Math.round(place)) > .12);
+  move();
 }
+
+// The computation drawing in the middle moves. The others hold still in black and white.
+function move() {
+  const settled = Math.abs(place - Math.round(place)) < .015 && Math.abs(goal - place) < .03;
+  if (deck.kind === "computation" && settled && !calm.matches && !wheel.classList.contains("swapping")) wheelMotion.play(cards[shown], deck.items[shown].slug);
+  else wheelMotion.stop();
+}
+window.addEventListener("studymotion", () => { if (!running) move(); });
 
 function tick(now) {
   const dt = Math.min(50, now - last);
@@ -227,7 +236,9 @@ function swap(kind, write = true) {
     measure();
     go(goal);
     wheel.classList.remove("swapping");
+    if (kind === "computation" && !calm.matches) wheelMotion.prepare();
   };
+  wheelMotion.stop();
   clearTimeout(swapping);
   if (calm.matches) return change();
   wheel.classList.add("swapping");
@@ -373,8 +384,8 @@ menu.onclick = () => unfold(!tabs.classList.contains("shown"));
 document.addEventListener("click", event => { if (!event.target.closest("header")) unfold(false); });
 
 // Fetch the drawings once the page is quiet, so the tab answers at once.
-window.addEventListener("load", () => setTimeout(() => decks.computation.cards.forEach(c => { c.firstElementChild.loading = "eager"; }), 600));
-window.addEventListener("resize", measure);
+window.addEventListener("load", () => setTimeout(() => { decks.computation.cards.forEach(c => { c.firstElementChild.loading = "eager"; }); if (!calm.matches) wheelMotion.prepare(); }, 600));
+window.addEventListener("resize", () => { measure(); wheelMotion.resize(); });
 measure();
 document.fonts?.ready.then(measure);
 if (framed) document.querySelectorAll("nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });

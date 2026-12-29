@@ -133,3 +133,9 @@ h2, .section-head h1, .computation h1, #cv-title,
   #cv {row-gap:22px}
   #cv dl div {padding-block:7px; line-height:1.3}
 }
+
+/* Portfolio on a computer: six covers in one row. */
+@media (min-width:761px) and (min-height:501px) {
+  #catalog #projects-sheets[data-layout=grid] {grid-template-columns:repeat(6,minmax(0,1fr)); column-gap:clamp(12px,1.75vw,34px)}
+  #catalog #projects-sheets[data-layout=grid] .frame {aspect-ratio:4/5}
+}

@@ -1,0 +1,28 @@
+/* About and CV beside the wheel: the live site's own layout under the wheel's top bar. */
+.wheel-about {--bar:76px; --side:clamp(18px,3.1vw,60px)}
+.wheel-about main {padding-top:var(--bar)}
+.wheel-about main > section {scroll-margin-top:var(--bar)}
+.wheel-about .bio {border-top:0}
+.wheel-bar {
+  position:fixed; z-index:6; inset:0 0 auto; height:var(--bar); padding-inline:var(--side);
+  display:flex; align-items:center; justify-content:space-between; background:#fff; letter-spacing:-.01em;
+}
+.wheel-name {display:block; line-height:1.25; color:#11110f; text-decoration:none}
+.wheel-name strong {display:block; font-size:17px; font-weight:450; letter-spacing:-.02em}
+.wheel-name span {color:#6b6b66; font-size:13px}
+.wheel-bar nav {display:flex; gap:clamp(16px,2.2vw,44px)}
+.wheel-bar nav a {color:#6b6b66; font-size:13px; text-transform:lowercase; text-decoration:none; min-height:44px; display:flex; align-items:center; transition:color .2s}
+.wheel-bar nav a:is(:hover,[aria-current]) {color:#11110f}
+.wheel-bar #menu {display:none; min-height:44px; min-width:44px; text-align:right; font-size:15px}
+.wheel-bar :focus-visible {outline:1.5px solid #11110f; outline-offset:5px}
+@media (min-width:761px) {
+  .wheel-about #about {min-height:calc(100svh - var(--bar)); display:grid; align-items:center}
+}
+@media (max-width:760px) {
+  .wheel-about {--bar:62px}
+  .wheel-bar #menu {display:block}
+  .wheel-bar nav {display:none; position:absolute; top:100%; right:0; background:#fff; border:1px solid #dadbd7; border-right:0; padding:8px 24px; flex-direction:column; gap:0}
+  .wheel-bar nav.shown {display:flex}
+  .wheel-bar nav a {font-size:15px; min-height:48px}
+  .wheel-about .bio {padding-top:28px}
+}

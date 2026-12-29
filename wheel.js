@@ -377,8 +377,8 @@ window.addEventListener("load", () => setTimeout(() => decks.computation.cards.f
 window.addEventListener("resize", measure);
 measure();
 document.fonts?.ready.then(measure);
-if (framed) document.querySelectorAll("nav a:not([data-wheel]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+if (framed) document.querySelectorAll("nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
-else if (!framed && location.hash === "#computation") swap("computation", false);
+else if (location.hash === "#computation") swap("computation", false);
 else cards[0].firstElementChild.decode().catch(() => {}).then(() => go(goal));
 }

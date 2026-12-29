@@ -8,6 +8,7 @@ const list = order.map(slug => projects.find(p => p.slug === slug));
 const count = list.length;
 const $ = id => document.getElementById(id);
 const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");
+const framed = Boolean(document.documentElement.dataset.site); // The draft link shows this page inside another one.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const phone = matchMedia("(max-width:760px)");
 const mod = n => ((n % count) + count) % count;
@@ -242,6 +243,7 @@ function open(i, write = true) {
     li.append(main, more);
     return li;
   }));
+  if (framed) $("choices").querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
   $("choices").onpointerleave = () => show(first, focus);
   const from = box(cards[i]);
   pane.hidden = opened.hidden = false;
@@ -257,11 +259,12 @@ function open(i, write = true) {
   $("opened-name").focus({preventScroll:true});
   // Fetch the other pictures now, so moving along the list answers at once.
   setTimeout(() => choices(p).forEach(row => { new Image().src = row.picture; }), 900);
-  if (write && location.hash !== "#" + p.slug) try { turning ? history.replaceState(history.state, "", "#" + p.slug) : history.pushState({wheel:1}, "", "#" + p.slug); } catch { location.hash = p.slug; }
+  if (write && !framed && location.hash !== "#" + p.slug) try { turning ? history.replaceState(history.state, "", "#" + p.slug) : history.pushState({wheel:1}, "", "#" + p.slug); } catch { location.hash = p.slug; }
 }
 
 async function close() {
   if (!isOpen) return;
+  if (opened.hidden) return;
   const i = shown, p = list[i];
   show(cover(p), covers[p.slug][1] + "% 50%");
   document.body.classList.remove("open");
@@ -269,23 +272,25 @@ async function close() {
   if (!calm.matches) {
     growing?.cancel();
     growing = pane.animate([box(pane), box(cards[i])], slow);
-    try { await growing.finished; } catch { return; }
+    await Promise.race([growing.finished.catch(() => {}), new Promise(done => setTimeout(done, slow.duration + 200))]);
+    if (!opened.hidden) return;
   }
   pane.hidden = true;
   isOpen = false;
   labels[i].focus({preventScroll:true});
 }
-// Back in the browser and "All projects" do the same thing.
+// "All projects" closes the project itself and never waits for the browser's history,
+// which some frames ignore.
 function leave() {
-  if (history.state?.wheel) history.back();
-  else { try { history.replaceState(null, "", location.pathname + location.search); } catch {} close(); }
+  if (!framed) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  close();
 }
 $("back").onclick = leave;
 function follow() {
   const i = order.indexOf(location.hash.slice(1));
   if (i < 0) close(); else open(i, false);
 }
-window.addEventListener("popstate", follow);
+if (!framed) window.addEventListener("popstate", follow);
 document.querySelector(".brand").onclick = event => { event.preventDefault(); if (isOpen) leave(); };
 
 const menu = $("menu"), tabs = $("tabs");
@@ -296,6 +301,7 @@ document.addEventListener("click", event => { if (!event.target.closest("header"
 window.addEventListener("resize", measure);
 measure();
 document.fonts?.ready.then(measure);
-if (order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
+if (framed) document.querySelectorAll("nav a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
 else cards[0].firstElementChild.decode().catch(() => {}).then(() => go(goal));
 }

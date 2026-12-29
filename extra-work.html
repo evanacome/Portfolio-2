@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Studies | Evan Acome</title>
+  <title>Archive | Evan Acome</title>
 </head>
 <body>
-  <a href="studies.html">View all studies</a>
+  <a href="archive.html">Open the archive</a>
   <script>
     // Keep both the old project links and numbered book spreads working.
     const spread = location.hash.match(/^#([a-z-]+)\/(\d+)$/);
     location.replace(spread
       ? "extra-book.html?work=" + spread[1] + "#" + spread[2]
-      : "studies.html" + location.search + location.hash);
+      : "archive.html" + location.search + location.hash);
   </script>
 </body>
 </html>

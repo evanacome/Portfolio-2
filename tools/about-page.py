@@ -30,7 +30,7 @@ page = f'''<!doctype html>
       <a href="index.html">Projects</a>
       <a href="index.html#computation">Computation</a>
       <a href="index.html#physical-models">Models</a>
-      <a href="studies.html">Studies</a>
+      <a href="archive.html">Archive</a>
       <a href="about.html" aria-current="page">About &amp; CV</a>
       <a href="project.html?work=all">Full Portfolio</a>
     </nav>

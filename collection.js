@@ -36,8 +36,8 @@ function openCollection() {
   byId("book-back").textContent = "Projects";
   byId("book-gallery").textContent = "Project Book";
   const workIndex = document.querySelector(".toc-links a");
-  workIndex.href = "studies.html";
-  workIndex.textContent = "Studies";
+  workIndex.href = "archive.html";
+  workIndex.textContent = "Archive";
   byId("toc-model").remove();
   byId("following").href = "index.html";
   byId("following").textContent = "Home";

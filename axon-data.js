@@ -1,8 +1,8 @@
 "use strict";
 // These projects are indexed independently of the portfolio book and model gallery.
 const computationReplacements={
-  catasta:{slug:"the-rise",title:"The Rise",book:"extra-book.html?work=the-rise",link:"studies.html#the-rise",linkText:"Studies"},
-  "water-cherry":{slug:"designed-friction",title:"Designed Friction",book:"studies.html#designed-friction",link:"studies.html",linkText:"Studies"}
+  catasta:{slug:"the-rise",title:"The Rise",book:"extra-book.html?work=the-rise",link:"archive.html#the-rise",linkText:"Archive"},
+  "water-cherry":{slug:"designed-friction",title:"Designed Friction",book:"archive.html#designed-friction",link:"archive.html",linkText:"Archive"}
 };
 const computationWorks=projects.map(p=>computationReplacements[p.slug]||p);
 // The second line and starting parameter belong to the plate, not the project title.

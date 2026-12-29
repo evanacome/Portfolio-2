@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive | Evan Acome</title>
+  <meta name="description" content="Every project and study by Evan Acome, from first-year models to current work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://evanacome.com/archive.html">
+  <meta property="og:title" content="Archive | Evan Acome">
+  <meta property="og:description" content="Every project and study by Evan Acome, from first-year models to current work.">
+  <meta property="og:image" content="https://evanacome.com/assets/share/archive.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Projects and studies from Evan Acome’s archive">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css?v=110">
+  <link rel="stylesheet" href="signature.css">
+  <script defer src="journey.js?v=113"></script>
+  <script defer src="cover-pen.js?v=51"></script>
+  <script defer src="signature.js?v=110"></script>
+  <script defer src="extra-data.js?v=42"></script>
+  <script defer src="archive.js?v=1"></script>
+  <link rel="stylesheet" href="navigation.css?v=101">
+  <link rel="stylesheet" href="mobile.css?v=52">
+  <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="light.css?v=11">
+  <link rel="stylesheet" href="about.css?v=1">
+  <link rel="stylesheet" href="archive.css?v=1">
+</head>
+<body id="top" class="wheel-about archive-page">
+  <a class="skip" href="#archive">Skip to projects</a>
+  <!-- Not shown here: the façade study "A curtain on Tryon" reads its lines from this drawing. -->
+  <svg class="cover-drawing" aria-hidden="true" focusable="false" viewBox="0 0 1584 1224" preserveAspectRatio="xMinYMid slice"></svg>
+  <header class="wheel-bar">
+    <a class="wheel-name" href="index.html"><strong>Evan Acome</strong><span>Architecture &amp; Computation</span></a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+    <nav id="tabs" aria-label="Main">
+      <a href="index.html">Projects</a>
+      <a href="index.html#computation">Computation</a>
+      <a href="index.html#physical-models">Models</a>
+      <a href="archive.html" aria-current="page">Archive</a>
+      <a href="about.html">About &amp; CV</a>
+      <a href="project.html?work=all">Full Portfolio</a>
+    </nav>
+  </header>
+  <main>
+    <div class="section-head">
+      <h1>Archive</h1>
+      <div class="switch" role="group" aria-label="Filter the archive">
+        <button aria-pressed="true">All</button>
+        <button aria-pressed="false">Projects</button>
+        <button aria-pressed="false">Studies</button>
+        <button aria-pressed="false">Built work</button>
+        <button aria-pressed="false">Computation</button>
+      </div>
+    </div>
+    <section id="archive" aria-label="Projects and studies"></section>
+  </main>
+  <footer>
+    <a class="brand" href="index.html"><img src="assets/preview/velare-linework.png" alt="" width="44" height="34">Evan Acome</a>
+    <a href="#top" class="link">Back to top</a>
+  </footer>
+  <dialog id="study-reader" aria-labelledby="study-name">
+    <header>
+      <span id="study-source"></span>
+      <button id="fit">Zoom in</button>
+      <button class="close" autofocus aria-label="Close study"></button>
+    </header>
+    <div class="study-layout">
+      <div class="study-image"><img draggable="false" alt=""></div>
+      <article>
+        <div id="picks" role="group" aria-label="Study images"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="study-name"></h2>
+          <p id="observation"></p>
+        </div>
+        <p id="medium"></p>
+        <a id="related" class="text-link"></a>
+      </article>
+    </div>
+  </dialog>
+  <script>
+  {
+    const menu = document.getElementById("menu"), tabs = document.getElementById("tabs");
+    const unfold = on => { tabs.classList.toggle("shown", on); menu.setAttribute("aria-expanded", String(on)); };
+    menu.onclick = () => unfold(!tabs.classList.contains("shown"));
+    document.addEventListener("click", event => { if (!event.target.closest(".wheel-bar")) unfold(false); });
+  }
+  </script>
+</body>
+</html>

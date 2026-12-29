@@ -479,7 +479,7 @@ const openAssembly=(()=>{
   q("#axon-sheet").onclick=()=>{
     bench?.stopSweep?.();finishMotion();draw();
     if(work.book){
-      journey.go(spec.room?"studies.html?room="+spec.room+"#designed-friction":work.book);
+      journey.go(spec.room?"archive.html?room="+spec.room+"#designed-friction":work.book);
       return;
     }
     const collection=dialog.classList.contains("project-study")?[work]:computationWorks.filter(p=>!p.book);

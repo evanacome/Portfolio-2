@@ -259,7 +259,9 @@ function showProject(project, images) {
     award.href = "#" + recognition.id;
     award.querySelector("span").textContent = recognition.querySelector("h3").textContent;
   }
-  field("title").href = projectLink(project);
+  for (const link of [field("title"), field("project"), document.getElementById("study-project")]) {
+    link.href = projectLink(project);
+  }
   warmWhenQuiet();
 }
 

@@ -17,7 +17,11 @@ const stories = {
         {src: "step-4", w: 357, h: 648, cap: "Each fold becomes the edge of a floor"},
         {src: "step-5", w: 357, h: 648, cap: "The cloth hangs around the floors"},
         {src: "step-6", w: 357, h: 648, cap: "The same points part the fins at the balconies"}]},
+      {set: 2, name: "models", items: [
+        {src: "model-front", w: 1650, h: 2200, cap: "Model", alt: "Physical model of the tower, white fins crossing its curved floors"},
+        {src: "model-middle", w: 1650, h: 2200, cap: "The fins open around the balconies", alt: "Close view of the model’s middle floors, with the fins pinching together and opening again"}]},
       {src: "site", w: 1938, h: 1361, wide: "l", cap: "North Tryon and East Sixth"},
+      {src: "model-lit", w: 1650, h: 2200, wide: "l", cap: "Model with the lower floors lit", alt: "The whole model on its base, with warm light behind the fins and small trees along the streets"},
       {heading: "The tower and the theatre", text: "The tower rises beside the historic auditorium. The lobby connects the two at street level."},
       {src: "section", w: 1833, h: 1462, wide: "l", cap: "Longitudinal section"},
       {heading: "Lobby to balcony", text: "A free plan of columns, benches and one round platform, open to the old auditorium. The black wall marks where the addition meets the theatre."},
@@ -34,13 +38,19 @@ const stories = {
       {pair: [
         {src: "east-sixth", w: 2200, h: 1657, cap: "East Sixth Street"},
         {src: "north-tryon", w: 2200, h: 1657, cap: "North Tryon Street"}]},
+      {set: 2, name: "models", items: [
+        {src: "model-corner", w: 1650, h: 2311, cap: "Model, the corner at street level", alt: "The model’s corner, with fins gathering into thin strands before they reach the ground"},
+        {src: "model-base", w: 1650, h: 2200, cap: "Fins part at the ground", alt: "Close view of the model’s lowest floors, with the fins crossing in front of the entrance"}]},
       {heading: "Behind the curtain", text: "Fins clip to brackets at every floor, and the brackets bolt to the steel behind. Half the curtain is drawn aside to show the frame that carries it. Structure by Danielle Heckler. The steel layout and joints shown are proposed."},
       {src: "structure", w: 1600, h: 1700, wide: "m", cap: "The tower with half the curtain drawn aside"},
       {set: 3, name: "joints", items: [
         {src: "joint-1", w: 610, h: 550, cap: "Bracket. Bolts to the floor edge through a thermal pad"},
         {src: "joint-2", w: 610, h: 550, cap: "Fin splice. Fixed at one floor, free to slide at the next"},
         {src: "joint-3", w: 610, h: 550, cap: "Column. Girders bolt to plates welded to a round column"}]},
-      {src: "above", w: 2200, h: 1579, wide: "l", cap: "From above North Tryon"}
+      {src: "above", w: 2200, h: 1579, wide: "l", cap: "From above North Tryon"},
+      {set: 2, name: "models", items: [
+        {src: "model-crown", w: 1650, h: 2200, cap: "Model, the top floors", alt: "Close view of the top of the model, with the fins rising past the roof edge"},
+        {src: "model-up", w: 1650, h: 2200, cap: "Looking up", alt: "The model seen from below, narrowing toward the roof"}]}
     ]
   },
   "sana-nova": {

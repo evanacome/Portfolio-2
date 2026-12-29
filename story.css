@@ -28,7 +28,7 @@ body.telling {background:#fff; overflow:auto}
 #story h2 {margin:0; font-size:26px; font-weight:300; line-height:1.25; letter-spacing:-.028em; color:#1a1a18}
 #story .words p {grid-column:span 2; max-width:36em; padding-top:.2em; text-wrap:pretty}
 #story figure {position:relative; margin-block:0}
-#story > figure + figure, #story > figure + .set, #story > .set + figure {margin-top:clamp(64px,8vw,120px)}
+#story > figure + figure, #story > figure + .set, #story > .set + figure, #story > .pair + .set {margin-top:clamp(64px,8vw,120px)}
 /* Every picture shows whole, with white space around it. */
 #story :is(figure,.pair) {--fit:calc(max(var(--tall),240px) * var(--shape))}
 #story > figure {--wide:min(var(--page),var(--pic),var(--fit)); width:var(--wide)}
@@ -52,6 +52,8 @@ body.telling {background:#fff; overflow:auto}
 /* Six steps read as one drawing, no larger than the others on the page. */
 #story .set.forms {--fit:calc(max(var(--tall),240px) * 1.7); width:min(var(--page),var(--pic),var(--fit)); gap:32px clamp(20px,2.4vw,36px)}
 #story .forms figcaption {margin-top:8px}
+/* Two upright model photos side by side. */
+#story .set.models {--fit:calc(max(var(--tall),240px) * 1.54); width:min(var(--page),var(--pic),var(--fit)); grid-template-columns:var(--cols); gap:clamp(12px,2.4vw,32px)}
 #story .set + .set {margin-top:clamp(64px,8vw,120px)}
 .labels {position:absolute; inset:0; pointer-events:none}
 .labels span {position:absolute; transform:translateY(-50%); white-space:nowrap; font-size:14px; line-height:1.2; color:#4f4f4b}
@@ -85,6 +87,7 @@ body.telling {background:#fff; overflow:auto}
   #story .set.strip {gap:32px 0}
   #story .strip figcaption {padding-right:8px}
   #story .set.two {grid-template-columns:1fr; gap:44px}
+  #story .set.models {width:var(--page); grid-template-columns:var(--cols); gap:12px}
   #story .set.forms {width:var(--page); grid-template-columns:1fr 1fr; gap:32px 20px}
   #story .set.four {gap:32px 14px}
   #story .steps .plate {width:70%}

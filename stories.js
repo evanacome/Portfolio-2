@@ -274,6 +274,38 @@ const stories = {
       {src: "front", w: 2045, h: 363, wide: "full", cap: "Garden front"}
     ]
   },
+  "the-rise": {
+    facts: ["Chimney Rock, NC", "Summer 2026", "UNC Charlotte", "Selected and built"],
+    even: true,
+    rows: [
+      {src: "opening", w: 2120, h: 1061, wide: "l", alt: "A curved wall of rust-colored ribs rising beside a river, with people sitting and walking around it and mountains behind"},
+      {lead: "After Hurricane Helene, we traced the ridgeline above Chimney Rock in a line of vertical ribs. They curve around a place to sit together and look out toward the Broad River."},
+      {heading: "Mountain, river, trees", text: "The land around the village gives the wall its shape. The ridge sets the height of the ribs, the river sets the curve on the ground and the forest sets their rhythm."},
+      {set: 3, name: "plans", items: [
+        {src: "mountain", w: 1050, h: 323, cap: "The ridge becomes the top of the wall"},
+        {src: "river", w: 1050, h: 323, cap: "The river becomes its path"},
+        {src: "forest", w: 1050, h: 323, cap: "The trees become the ribs"}]},
+      {heading: "One line, two sides", text: "The wall bends back on itself. The tall curve shelters the people inside, and the ribs step down beside a bench filled with stone."},
+      {set: 2, name: "two", items: [
+        {src: "model-1", w: 740, h: 600, cap: "Inside the curve", alt: "White model of the wall seen from the open side, with two people standing inside"},
+        {src: "model-2", w: 740, h: 620, cap: "Around the outside", alt: "White model of the wall seen from above and outside"}]},
+      {src: "site", w: 2120, h: 1193, wide: "l", cap: "Between the village and the river", alt: "Site plan above a section that runs from a storefront to the riverbank, with the memorial at the edge"},
+      {heading: "A site that could change", text: "The village was still rebuilding, so the memorial had to work in more than one place. We tested it in different positions along the river."},
+      {src: "inside", w: 2200, h: 1238, wide: "l", cap: "Open to the river", alt: "Rendering of people sitting and standing inside the curved wall beside the river"},
+      {src: "outside", w: 2200, h: 1238, wide: "l", cap: "The tall curve", alt: "Rendering of the tallest ribs at the bend, with people behind them"},
+      {src: "end", w: 2200, h: 1238, wide: "l", cap: "Bench and ribs together", alt: "Rendering from the bend, with the low ribs on one side and the stone bench on the other"},
+      {heading: "What it led to", text: "The design was selected and carried on into a longer wall of metal tubing, 34 feet by 16. One bend faces the town and holds an exhibition. The other faces the mountains and holds a place to gather."},
+      {src: "proposal", w: 2400, h: 1484, wide: "l", cap: "The July 2026 proposal to the village", alt: "Axonometric of a winding wall of thin metal tubes around two seating areas"},
+      {src: "plan", w: 2400, h: 1295, wide: "l", cap: "From above", alt: "The winding wall seen from directly above, with benches on both sides"},
+      {src: "perspective", w: 2400, h: 812, wide: "l", cap: "Along the exhibition side", alt: "Eye-level view of the tubes rising and falling around people on benches"},
+      {src: "elevation", w: 2400, h: 590, wide: "l", cap: "The wall rises to 8.5 feet", alt: "Elevation of the wall with its heights marked: 8, 8.5, 7 and 8 feet"},
+      {heading: "In the village", text: "The memorial stands by the Rocky Broad River in Chimney Rock Village. It was unveiled on September 27, 2026, two years after the storm."},
+      {src: "built-1", w: 1639, h: 922, wide: "l", cap: "On the Riverwalk. Photos: Lake Lure and the Blue Ridge Foothills", alt: "Two people sitting on a metal bench inside the built memorial, a curved wall of thin metal tubes with wooded mountains behind"},
+      {set: 2, name: "two match", items: [
+        {src: "built-2", w: 1638, h: 2048, cap: "The wall rises and falls like the ridge behind it", alt: "Two people standing in front of the built wall, whose top follows the line of the mountain behind"},
+        {src: "built-3", w: 1638, h: 2048, cap: "The panel names the team", alt: "Close view of the information panel on a stand of metal tubes, with the wall behind it"}]}
+    ]
+  },
   "schwarz-diamond": {
     facts: ["Computational Practice", "Spring 2025", "With Kim Truong, Ali Chaaraoui and Danielle Heckler"],
     even: true,

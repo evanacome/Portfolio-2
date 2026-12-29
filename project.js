@@ -6,14 +6,15 @@ const el = id => document.getElementById(id);
 function renderProject() {
   document.title = project.title + " | Evan Acome";
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const onWheel = wheelOrder.includes(slug), following = wheelOrder[(wheelOrder.indexOf(slug) + 1) % wheelOrder.length];
   const params=new URLSearchParams(location.search);
   const bar=document.querySelector(".project-bar"),room=el("model-room");
   bar.hidden=false;
   document.body.classList.add("has-project");
   el("trail-name").textContent=project.title;
-  el("return").href="index.html#"+(hasBook?project.slug:"computation");
-  // A project without a book is reached from the Computation wheel.
-  if (!hasBook) el("return").textContent = "Computation";
+  el("return").href="index.html#"+(onWheel?project.slug:"computation");
+  // A project that is not on the Projects wheel is reached from the Computation wheel.
+  if (!onWheel) el("return").textContent = "Computation";
   const source = params.get("from");
   if (source === "models" || source === "walkthroughs") {
     el("return").href = "index.html#" + source;
@@ -29,7 +30,7 @@ function renderProject() {
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   // A project with a story opens on it, and keeps its book one tab away.
-  const story=stories[slug]&&createStory({project,next,room:el("story"),links:[...(hasBook?[["#portfolio","Project book"],["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[])]});
+  const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"],["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[]),...(project.links||[])]});
   const tabs=new Map(hasBook?[["portfolio",el("to-book")],["model",el("model")]]:[]);
   // With only its own page to show, a project needs no tabs.
   if(!hasBook)nav.hidden=true;

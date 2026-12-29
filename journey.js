@@ -4,7 +4,7 @@
 const journey=(()=>{
   const key="ea-navigation";
   const page=location.pathname.split("/").pop()||"index.html";
-  const works="sana-nova|limen-station|velare|catasta|paramorphic|water-cherry";
+  const works="sana-nova|limen-station|velare|catasta|paramorphic|water-cherry|the-rise";
   const isProject=new RegExp("^(?:project|"+works+")\\.html$");
   const previous=history.state?.position;
   const archive=[];

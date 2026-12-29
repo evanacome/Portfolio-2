@@ -81,8 +81,14 @@ const projects = [
   }
 ];
 
-// Projects with a scrolling page but no book, 3D model or place on the home page yet.
+// Projects with a scrolling page but no book or 3D model. Those with a "text" are on the Projects wheel.
 const pageProjects = [
+  {
+    slug: "the-rise", title: "The Rise", type: "Hurricane Helene memorial",
+    context: "Chimney Rock, NC · Summer 2026",
+    text: "Vertical ribs trace the mountain ridgeline above Chimney Rock. They curve around a place to sit together and look out toward the Broad River. The design led to the memorial built for the village.",
+    links: [["computation.html#the-rise", "Computation study"]]
+  },
   {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication"}
 ];
 
@@ -92,6 +98,9 @@ function asset(project, index = 0, variant = "") {
   const version = project.slug === "catasta" && index < 3 ? "?v=74" : "";
   return "assets/" + project.slug + "-" + (index + 1) + variant + ".webp" + version;
 }
+
+// The order of the Projects wheel. The project pages follow it too.
+const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "the-rise", "water-cherry"];
 
 // Each project has its own page, so a shared link shows that project's picture.
 // The pages are copies of project.html made by tools/project-pages.py.

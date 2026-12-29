@@ -1,8 +1,8 @@
 "use strict";
 {
-// Same six covers and order as the live home page.
-const order = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry"];
-const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44]};
+// The order is in projects.js, shared with the project pages.
+const order = wheelOrder;
+const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44], "the-rise":["light",50]};
 const computed = {"sana-nova":"Filtering daylight", "wave-station":"Weaving the roof", velare:"Parting the veil", paramorphic:"Curves in tension"};
 // The computation wheel: name, project, what the study does, and where the working drawing lives.
 const studyList = [
@@ -29,7 +29,7 @@ const hashes = {projects:"", computation:"#computation", models:"#physical-model
 const modelLink = m => (document.documentElement.dataset.site || "") + "physical-models.html#" + m.slug;
 const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
   (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
-const list = order.map(slug => projects.find(p => p.slug === slug));
+const list = order.map(slug => projects.concat(pageProjects).find(p => p.slug === slug));
 const $ = id => document.getElementById(id);
 const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");
 const framed = Boolean(document.documentElement.dataset.site); // The draft link shows this page inside another one.
@@ -297,13 +297,16 @@ window.addEventListener("keydown", event => {
 // Opening a project: its picture grows into place and the three ways in appear beside it.
 function choices(p) {
   const page = (document.documentElement.dataset.site || "") + projectPage(p.slug);
+  const study = studyList.find(s => s.slug === p.slug);
+  const studyRow = study && {name:"Computation", href:studyLink(study), picture:"axons/" + p.slug + "-plate.webp", links:[[study.title, studyLink(study)]]};
+  // Without a book or a 3D model there is only the project page, and a study if it has one.
+  if (!projects.includes(p)) return [{name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"]]}, studyRow].filter(Boolean);
   const rows = [
     {name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"], ["Project book", page + "#portfolio"]]},
     {name:"Immersive", href:page + "#model", picture:"assets/preview/model-" + p.slug + "-light.webp",
       links:[["3D model", page + "#model"], ["Walkthrough", page + "#walkthrough", "assets/preview/walk-" + p.slug + "-light.webp"]]}
   ];
-  if (computed[p.slug]) rows.push({name:"Computation", href:page + "#computation", picture:"axons/" + p.slug + "-plate.webp", links:[[computed[p.slug], page + "#computation"]]});
-  return rows;
+  return rows.concat(studyRow || []);
 }
 const pictures = new Map();
 function show(src, position = "50% 50%") {

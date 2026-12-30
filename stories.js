@@ -300,6 +300,8 @@ const stories = {
       {heading: "One open road", text: "The road stays open to the sky, so you can see from the bridge through to Via Giulia. Lanes on both sides hold the stalls. Gardens and green steps fill the ground where the roofs come down."},
       {src: "floor", w: 2600, h: 1676, wide: "l", cap: "Market floor", alt: "Plan of the market floor, with stalls under the covered lanes, gardens between them and the road curving through"},
       {src: "roofs", w: 2600, h: 1676, wide: "l", cap: "Roofs and gardens", alt: "Roof plan with eight curving brick roofs, round skylights and planted steps"},
+      {heading: "River to street, in one cut", text: "The ground falls about 12 feet from the river road to Via Giulia, and the market follows it down. This section runs along one lane, then steps into the road to pass through the glass floor. The stables below and their level are imagined, and the river bed, quay and wall sizes are by eye."},
+      {src: "long-4", w: 3400, h: 1443, wide: "full", cap: "From the Tiber to Via Giulia, looking upstream toward St Peter’s", alt: "Long section from the quay on the Tiber, across the river road and under a curved brick roof to Via Giulia, with people in red at the stalls and St Peter’s dome in the distance"},
       {src: "above", w: 1800, h: 1800, wide: "l", cap: "From above the river road", alt: "The market seen from above between its neighbors, with the domes and rooftops of Rome behind"},
       {heading: "Under the roofs", text: "The roofs are brick, held up by travertine columns. Round skylights bring daylight down to the stalls, and gardens run alongside the lanes."},
       {set: 2, name: "two match", items: [

@@ -114,7 +114,7 @@ function asset(project, index = 0, variant = "") {
 }
 
 // The order of the Projects wheel. The project pages follow it too.
-const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "mercato-trigario", "the-rise", "garden-veils", "water-cherry"];
+const wheelOrder = ["sana-nova", "wave-station", "velare", "mercato-trigario", "catasta", "paramorphic", "the-rise", "garden-veils", "water-cherry"];
 
 // Each project has its own page, so a shared link shows that project's picture.
 // The pages are copies of project.html made by tools/project-pages.py.

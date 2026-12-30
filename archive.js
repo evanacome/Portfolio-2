@@ -113,9 +113,7 @@
         [extra("station-1"),"A roof of ribs","A row of tree-like supports carries the long roof over the buses, with room for offices and a workshop beside them."],
         [extra("station-2"),"Learning from Valencia","We rebuilt one bay of Santiago Calatrava’s science museum to see how the tree, the base and the roof hold each other up."],
         [extra("station-3"),"Across the station","The roof arches from one side to the other and leaves the floor below open for buses."],
-        [extra("station-4"),"Along the station","The bays repeat, and the roof steps up along the length of the building."],
-        [extra("station-5"),"The first shed","An earlier version, with a curved truss roof over branching columns."],
-        [extra("station-6"),"A stop at night","A small shelter that lights the place where you wait."]
+        [extra("station-4"),"Along the station","The bays repeat, and the roof steps up along the length of the building."]
       ]
     },
     {

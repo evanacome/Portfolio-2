@@ -30,7 +30,7 @@ function renderProject() {
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   // A project with a story opens on it, and keeps its book one tab away.
-  const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"]]:[]),...(hasModel(project)?[["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[]),...(project.links||[])]});
+  const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"]]:[]),...(hasModel(project)?[["#model","Explorable"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Playable"]]:[]),...(project.links||[])]});
   const tabs=new Map(hasBook?[["portfolio",el("to-book")]]:[]);
   if(hasModel(project))tabs.set("model",el("model"));
   else el("model").remove();
@@ -51,7 +51,7 @@ function renderProject() {
     tabs.set(id,link);
     extras.append(link);
   }
-  if (walkthroughs[slug]) addView("walkthrough","Walkthrough");
+  if (walkthroughs[slug]) addView("walkthrough","Playable");
   if (["sana-nova","wave-station","velare","paramorphic","schwarz-diamond"].includes(slug)) addView("computation","Computation");
   function expand(on) { more.setAttribute("aria-expanded",String(on)) }
   // One tab alone needs no menu.

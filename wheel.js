@@ -296,7 +296,41 @@ window.addEventListener("keydown", event => {
   rest = goal;
 });
 
-// Opening a project: its picture grows into place and the three ways in appear beside it.
+// The 3D model and the walkthrough, under one name. Clicking it offers both.
+function immersive(p, page) {
+  const halves = [
+    {name:"Explorable", say:"Turn the 3D model", href:page + "#model", picture:"assets/preview/model-" + p.slug + "-light.webp"},
+    {name:"Playable", say:"Walk through it", href:page + "#walkthrough", picture:"assets/preview/walk-" + p.slug + "-light.webp"}
+  ];
+  return {name:"Immersive", href:halves[0].href, picture:halves[0].picture, halves, links:halves.map(half => [half.name, half.href, half.picture])};
+}
+// The picture parts in two: the building from outside, and from inside.
+let joining = 0;
+function part(halves) {
+  let both = pane.querySelector(".halves");
+  if (!both) {
+    both = document.createElement("div");
+    both.className = "halves";
+    halves.forEach(half => {
+      const a = document.createElement("a"), img = new Image(), name = document.createElement("strong"), say = document.createElement("span");
+      a.href = half.href;
+      img.src = half.picture;
+      img.alt = "";
+      name.textContent = half.name;
+      say.textContent = half.say;
+      if (framed) { a.target = "_blank"; a.rel = "noopener"; }
+      a.append(img, name, say);
+      both.append(a);
+    });
+    pane.append(both);
+    both.offsetWidth;
+  }
+  clearTimeout(joining);
+  pane.classList.add("parted");
+  pane.removeAttribute("aria-hidden");
+}
+
+// Opening a project: its picture grows into place and the ways in appear beside it.
 function choices(p) {
   const page = (document.documentElement.dataset.site || "") + projectPage(p.slug);
   const study = studyList.find(s => s.slug === p.slug);
@@ -306,8 +340,7 @@ function choices(p) {
     p.more && {name:p.more[0], href:(document.documentElement.dataset.site || "") + p.more[1], picture:cover(p), links:[[p.more[2], (document.documentElement.dataset.site || "") + p.more[1]]]}, studyRow].filter(Boolean);
   const rows = [
     {name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"], ["Project book", page + "#portfolio"]]},
-    {name:"Immersive", href:page + "#model", picture:"assets/preview/model-" + p.slug + "-light.webp",
-      links:[["3D model", page + "#model"], ["Walkthrough", page + "#walkthrough", "assets/preview/walk-" + p.slug + "-light.webp"]]}
+    immersive(p, page)
   ];
   return rows.concat(studyRow || []);
 }
@@ -347,13 +380,30 @@ function open(i, write = true) {
   $("next").textContent = "Next: " + following.title;
   $("next").onclick = () => open(mod(i + 1));
   if (!turning) { pictures.clear(); pane.replaceChildren(); }
+  else pane.querySelector(".halves")?.remove();
   const first = cover(p), focus = covers[p.slug][1] + "% 50%";
   $("choices").replaceChildren(...choices(p).map(row => {
     const li = document.createElement("li"), main = document.createElement("a"), more = document.createElement("p");
     main.className = "main-choice";
     main.href = row.href;
     main.textContent = row.name;
-    const see = src => () => show(src, src === first ? focus : undefined);
+    const see = src => () => {
+      if (row.halves) return part(row.halves);
+      const join = () => {
+        pane.classList.remove("parted");
+        pane.setAttribute("aria-hidden", "true");
+        show(src, src === first ? focus : undefined);
+      };
+      // Crossing another row on the way to the two pictures doesn't close them.
+      clearTimeout(joining);
+      if (pane.classList.contains("parted")) joining = setTimeout(join, 260); else join();
+    };
+    if (row.halves) {
+      li.className = "strong";
+      main.setAttribute("role", "button");
+      main.onclick = event => { event.preventDefault(); part(row.halves); pane.querySelector(".halves a").focus({preventScroll:true}); };
+      main.onkeydown = event => { if (event.key === " ") main.onclick(event); };
+    }
     main.onpointerenter = main.onfocus = see(row.picture);
     li.onpointerenter = see(row.picture);
     row.links.forEach(([text, href, picture]) => {
@@ -367,7 +417,9 @@ function open(i, write = true) {
     return li;
   }));
   if (framed) $("choices").querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
-  $("choices").onpointerleave = () => show(first, focus);
+  $("choices").onpointerleave = () => { clearTimeout(joining); if (!pane.classList.contains("parted")) show(first, focus); };
+  pane.classList.remove("parted");
+  pane.setAttribute("aria-hidden", "true");
   const from = box(cards[i]);
   pane.hidden = opened.hidden = false;
   opened.scrollTop = 0;
@@ -389,6 +441,8 @@ async function close(quick) {
   if (!isOpen) return;
   if (opened.hidden) return;
   const i = shown, p = list[i];
+  pane.classList.remove("parted");
+  pane.setAttribute("aria-hidden", "true");
   show(cover(p), covers[p.slug][1] + "% 50%");
   document.body.classList.remove("open");
   opened.hidden = true;

@@ -105,8 +105,8 @@ function createColumn({books, next, front = false, reader}) {
       if (i === all.length - 1 && hasModel(work)) {
         const nav = make("nav", "enter");
         nav.setAttribute("aria-label", work.title + " in 3D");
-        if (walkthroughs[work.slug]) nav.append(action(front ? projectLink(work) + "#walkthrough" : "#walkthrough", "Walk through", true));
-        nav.append(action(front ? projectLink(work) + "#model" : "#model", "3D Model", !walkthroughs[work.slug]));
+        if (walkthroughs[work.slug]) nav.append(action(front ? projectLink(work) + "#walkthrough" : "#walkthrough", "Playable", true));
+        nav.append(action(front ? projectLink(work) + "#model" : "#model", "Explorable", !walkthroughs[work.slug]));
         part.append(nav);
       }
       section.append(part);

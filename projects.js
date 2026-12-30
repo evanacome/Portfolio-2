@@ -85,7 +85,7 @@ const projects = [
 const pageProjects = [
   {
     slug: "mercato-trigario", title: "Mercato Trigario", type: "Market hall and garden",
-    context: "Rome, Italy · 2026",
+    context: "Rome, Italy · 2026", book: true, // Lists its project book on the wheel.
     text: "Racehorses once trained by this stretch of the Tiber. Eight brick roofs now rise and fall over market stalls, with gardens between. One open road runs through them, from the bridge to Via Giulia."
   },
   {

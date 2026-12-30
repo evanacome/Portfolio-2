@@ -335,8 +335,8 @@ function choices(p) {
   const page = (document.documentElement.dataset.site || "") + projectPage(p.slug);
   const study = studyList.find(s => s.slug === p.slug);
   const studyRow = study && {name:"Computation", href:studyLink(study), picture:"axons/" + p.slug + "-plate.webp", links:[[study.title, studyLink(study)]]};
-  // Without a book or a 3D model there is only the project page, and a study if it has one.
-  if (!projects.includes(p)) return [{name:p.row || "Portfolio", href:page + "#project", picture:p.row ? "assets/preview/" + p.slug + "-light-1280.webp" : cover(p), links:[["Project page", page + "#project"]]},
+  // Without a 3D model there is the project page, its book if it has one, and a study if it has one.
+  if (!projects.includes(p)) return [{name:p.row || "Portfolio", href:page + "#project", picture:p.row ? "assets/preview/" + p.slug + "-light-1280.webp" : cover(p), links:[["Project page", page + "#project"], ...(p.book ? [["Project book", page + "#portfolio"]] : [])]},
     p.more && {name:p.more[0], href:(document.documentElement.dataset.site || "") + p.more[1], picture:cover(p), links:[[p.more[2], (document.documentElement.dataset.site || "") + p.more[1]]]}, studyRow].filter(Boolean);
   const rows = [
     {name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"], ["Project book", page + "#portfolio"]]},

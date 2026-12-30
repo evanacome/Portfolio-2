@@ -140,7 +140,7 @@ const stories = {
       {heading: "Street to tracks", text: "One roof rises over the hall, dips at the offices and lifts again over the trains."},
       {src: "section-wide", w: 2982, h: 1067, wide: "edge", cap: "Longitudinal section"},
       {heading: "The shell arrives by train", text: "The columns and roof frame stand first. Shell strips come in by rail, bolt into one bay, then hang from the ring. The joints, strips and delivery by rail are proposed."},
-      {src: "shell", w: 2200, h: 1700, wide: "l", cap: "One bay, cut on grid A"},
+      {src: "shell", w: 2200, h: 1700, wide: "l", cap: "One shell bay, lifted into place"},
       {set: 4, name: "joints four", items: [
         {src: "joint-1", w: 561, h: 760, cap: "Foot. A casting welds to four tubes and bolts to the slab"},
         {src: "joint-2", w: 561, h: 760, cap: "Ring. One casting takes five tubes and pins to the shell"},
@@ -318,7 +318,7 @@ const stories = {
     ]
   },
   "the-rise": {
-    facts: ["Chimney Rock, NC", "Summer 2026", "UNC Charlotte", "Selected and built"],
+    facts: ["Chimney Rock, NC", "Summer 2026", "Initial concept by Evan Acome", "Developed and built with a team at UNC Charlotte"],
     even: true,
     rows: [
       {src: "opening", w: 2120, h: 1061, wide: "l", alt: "A curved wall of rust-colored ribs rising beside a river, with people sitting and walking around it and mountains behind"},

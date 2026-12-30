@@ -200,7 +200,7 @@ const stories = {
   "paramorphic": {
     facts: ["Design-build studio", "Fall 2025", "With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui", "Design Excellence Award for Aesthetic & Craft Merit"],
     rows: [
-      {src: "frame", w: 1101, h: 763, wide: "m", alt: "Paramorphic’s bench, display and canopy in one timber frame"},
+      {src: "elevation", w: 2039, h: 928, wide: "full", alt: "Elevation of the exhibit in the schoolyard, with children sitting, standing and playing around it"},
       {lead: "We built a chemistry exhibit at the scale of a child. Timber frames and taut strings form a bench, a display and a canopy."},
       {src: "exhibit", w: 2600, h: 1394, wide: "full", alt: "Children around the chemistry exhibit in a schoolyard"},
       {heading: "Starting from a molecule", text: "The exhibit teaches children about metal-organic frameworks, or MOFs. These crystals repeat one small unit of metal and organic links until it forms a network full of pores. The pores work like a sieve, letting some molecules through and holding others back."},
@@ -238,7 +238,6 @@ const stories = {
         {src: "build-4", w: 551, h: 341, cap: "Thread. Over 500 pins, three hours"}]},
       {src: "finished", w: 2200, h: 1700, wide: "l", cap: "The finished exhibit"},
       {heading: "In the schoolyard", text: "Children can gather around a demonstration or watch from the low edge of the structure."},
-      {src: "elevation", w: 2039, h: 928, wide: "l", cap: "Elevation"},
       {src: "front", w: 2200, h: 1700, wide: "l", cap: "Built at full scale", alt: "The built exhibit from the front, with Evan sitting on the bench"}
     ]
   },

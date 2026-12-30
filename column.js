@@ -102,7 +102,7 @@ function createColumn({books, next, front = false, reader}) {
       } else {
         part.append(make("h3", "", heading), make("p", "", note), ...pictures);
       }
-      if (i === all.length - 1) {
+      if (i === all.length - 1 && hasModel(work)) {
         const nav = make("nav", "enter");
         nav.setAttribute("aria-label", work.title + " in 3D");
         if (walkthroughs[work.slug]) nav.append(action(front ? projectLink(work) + "#walkthrough" : "#walkthrough", "Walk through", true));

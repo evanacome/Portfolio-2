@@ -5,8 +5,8 @@ const el = id => document.getElementById(id);
 
 function renderProject() {
   document.title = project.title + " | Evan Acome";
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const onWheel = wheelOrder.includes(slug), following = wheelOrder[(wheelOrder.indexOf(slug) + 1) % wheelOrder.length];
+  const next = hasModel(project) ? projects[(projects.indexOf(project) + 1) % projects.length] : projects.concat(pageProjects).find(p => p.slug === following);
   const params=new URLSearchParams(location.search);
   const bar=document.querySelector(".project-bar"),room=el("model-room");
   bar.hidden=false;
@@ -30,8 +30,10 @@ function renderProject() {
   el("following").href=projectLink(next)+"#portfolio";
   const nav=bar.querySelector("nav");
   // A project with a story opens on it, and keeps its book one tab away.
-  const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"],["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[]),...(project.links||[])]});
-  const tabs=new Map(hasBook?[["portfolio",el("to-book")],["model",el("model")]]:[]);
+  const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"]]:[]),...(hasModel(project)?[["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[]),...(project.links||[])]});
+  const tabs=new Map(hasBook?[["portfolio",el("to-book")]]:[]);
+  if(hasModel(project))tabs.set("model",el("model"));
+  else el("model").remove();
   if(story){
     const link=document.createElement("a");
     link.href="#project";
@@ -52,9 +54,9 @@ function renderProject() {
   if (walkthroughs[slug]) addView("walkthrough","Walkthrough");
   if (["sana-nova","wave-station","velare","paramorphic","schwarz-diamond"].includes(slug)) addView("computation","Computation");
   function expand(on) { more.setAttribute("aria-expanded",String(on)) }
-  // Without a book there is no book or model tab, and one tab alone needs no menu.
+  // One tab alone needs no menu.
   if(!hasBook){
-    el("to-book").remove();el("model").remove();
+    el("to-book").remove();
     nav.hidden=tabs.size<2;
   }
   if (extras.childElementCount===1) {

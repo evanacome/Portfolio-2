@@ -81,7 +81,7 @@ const projects = [
   }
 ];
 
-// Projects with a scrolling page but no book or 3D model. Those with a "text" are on the Projects wheel.
+// Projects with a scrolling page but no 3D model. Mercato Trigario also has a book. Those with a "text" are on the Projects wheel.
 const pageProjects = [
   {
     slug: "mercato-trigario", title: "Mercato Trigario", type: "Market hall and garden",
@@ -105,6 +105,8 @@ const pageProjects = [
   {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication",
     links: [["#computation", "Interactive model"]]}
 ];
+
+const hasModel = project => projects.includes(project);
 
 function asset(project, index = 0, variant = "") {
   const plate = project.galleryPlates?.[index];

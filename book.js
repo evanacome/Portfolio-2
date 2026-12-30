@@ -5,7 +5,8 @@ const projectCredits = {
   paramorphic: "Design Excellence Award for Aesthetic & Craft Merit. With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui.",
   "wave-station": "A proposal for Charlotte Gateway Station.",
   catasta: "Single-room occupancy housing in Wilmore, Charlotte.",
-  "water-cherry": "Case study of a house by Kengo Kuma."
+  "water-cherry": "Case study of a house by Kengo Kuma.",
+  "mercato-trigario": "First scheme with Hilleary Wray and Calla Smith. Renders finished with Higgsfield."
 };
 function projectPages(work) {
   const pages = [], sections = [];
@@ -24,7 +25,8 @@ function projectPages(work) {
 function createBook(work, nextWork, onPage) {
   const $ = id => document.getElementById(id);
   const {pages, sections} = projectPages(work);
-  $("book-model").href = modelLink(work);
+  if (hasModel(work)) $("book-model").href = modelLink(work);
+  else { $("book-model").remove(); $("toc-model").remove(); }
   $("book-back").href = "index.html#" + work.slug;
   $("following").href = projectLink(nextWork);
   $("following").title = nextWork.title;

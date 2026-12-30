@@ -28,6 +28,14 @@
       ]
     },
     {name:"The Rise", type:"Hurricane Helene memorial", date:"Summer 2026", tags:["Projects", "Built work", "Computation"], page:"the-rise.html", cover:"assets/preview/the-rise-light-1280.webp", ratio:1.34},
+    {
+      kind:"project", id:"research-co-design", source:"Research Co-design", name:"Research Co-design", type:"Design research", date:"2026",
+      tags:["Projects","Computation"], cover:extra("co-design-1"), ratio:1.4, process:"Co-research designer · 2026",
+      images:[
+        [extra("co-design-1"),"A surface that curls","Tiles lift away from the wall and show the color on their undersides. I helped develop the tiles as a co-research designer."],
+        [extra("co-design-9"),"A smaller tile","The same curl at a smaller size gives the wall a finer texture."]
+      ]
+    },
     {name:"Garden Veils", type:"Garden walk sculpture", date:"Summer 2026", tags:["Projects", "Computation"], page:"garden-veils.html", cover:"assets/preview/garden-veils-light-1280.webp", ratio:0.86, focus:"42% 50%"},
     {
       type:"Study for The Rise", date:"Summer 2026", tags:["Studies","Computation"],

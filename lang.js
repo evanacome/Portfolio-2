@@ -5,8 +5,11 @@
 // To add a language, write lang/<code>.js and add a line here.
 (() => {
   const languages = {
-    en: {button: "English", say: "Read in English"},
-    "zh-HK": {button: "中文", say: "Read in Hong Kong Chinese", file: "zh-HK.js?v=1"}
+    en: {name: "English"},
+    "zh-HK": {name: "中文", file: "zh-HK.js?v=1"},
+    fr: {name: "Français", file: "fr.js?v=1"},
+    it: {name: "Italiano", file: "it.js?v=1"},
+    es: {name: "Español", file: "es.js?v=1"}
   };
   const root = document.documentElement, here = document.currentScript.src;
   const store = {
@@ -22,25 +25,31 @@
   }
   const code = [asked, store.get(), root.dataset.lang].find(one => languages[one]) || "en";
 
-  // The switch goes at the end of whichever top bar the page has.
+  // The language menu goes at the end of whichever top bar the page has.
   function addSwitch() {
     if (document.querySelector(".language")) return;
     const bar = document.querySelector("header:has(> #tabs)") || document.querySelector(".project-bar:not([hidden])");
     if (!bar) return;
-    const other = Object.keys(languages).find(one => one !== code), button = document.createElement("button");
-    button.type = "button";
-    button.className = "language";
-    button.lang = other;
-    button.textContent = languages[other].button;
-    button.setAttribute("aria-label", languages[other].say);
-    button.onclick = () => {
-      store.set(other);
-      if (store.get() === other) return location.reload();
-      const to = new URL(location.href);
-      to.searchParams.set("lang", other);
-      location.href = to;
+    const menu = document.createElement("select");
+    menu.className = "language";
+    menu.setAttribute("aria-label", "Language");
+    for (const [one, {name}] of Object.entries(languages)) {
+      const option = new Option(name, one, one === code, one === code);
+      option.lang = one;
+      menu.add(option);
+    }
+    menu.onkeydown = event => event.stopPropagation(); // The home page uses the arrow keys too.
+    menu.onchange = () => {
+      const to = menu.value;
+      store.set(to);
+      if (store.get() === to) return location.reload();
+      const link = new URL(location.href);
+      link.searchParams.set("lang", to);
+      location.href = link;
     };
-    (bar.querySelector(":scope > #tabs") || bar).append(button);
+    // The browser may bring back an earlier choice when someone presses Back.
+    addEventListener("pageshow", () => { menu.value = code; });
+    (bar.querySelector(":scope > #tabs") || bar).append(menu);
   }
   const ready = run => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
   // The books build their top bar after the page has loaded.
@@ -62,7 +71,8 @@
   script.onload = () => ready(() => { start(window.siteWords); show(); });
   document.head.append(script);
 
-  function start({words, blocks = {}, rules = [], joiner = ", ", untouched = []}) {
+  const wrote = new WeakMap(); // What this script last wrote in each place, so it is never translated twice.
+  function start({words, blocks = {}, rules = [], joiner = ", ", lower, untouched = []}) {
     const known = new Map(), missing = window.siteWordsMissing = new Set();
     const keep = new Set(untouched), chinese = /[\u3400-\u9fff]/;
     const tidy = text => text.replace(/\u2060/g, "").replace(/[\s\u00a0]+/g, " ").trim();
@@ -86,6 +96,8 @@
         let j = parts.length, made = null;
         for (; j > i; j--) if (made = look(parts.slice(i, j).join(mark))) break;
         if (!made) return null;
+        // "Velare, Printemps 2025" reads "Velare, printemps 2025" in languages that ask for it.
+        if (i && mark === ", " && lower?.test(made)) made = made[0].toLowerCase() + made.slice(1);
         done.push(made);
         i = j;
       }
@@ -106,20 +118,36 @@
     const write = node => {
       const parent = node.parentElement;
       if (!parent || parent.closest(skip)) return;
-      const text = node.data, made = translate(text);
-      if (made && made !== text && tidy(text) !== made) node.data = text.match(/^\s*/)[0] + made + text.match(/\s*$/)[0];
+      const text = node.data;
+      if (wrote.get(node) !== text) {
+        const made = translate(text);
+        if (made && tidy(text) !== tidy(made)) {
+          const full = text.match(/^\s*/)[0] + made + text.match(/\s*$/)[0];
+          wrote.set(node, full);
+          node.data = full;
+        }
+      }
       if (chinese.test(node.data)) parent.dataset.translated = "";
       else if ("translated" in parent.dataset && !chinese.test(parent.textContent)) delete parent.dataset.translated;
     };
     const named = ["alt", "aria-label", "title"];
     function label(el) {
       if (el.matches(".language")) return;
+      const mine = wrote.get(el) || {};
+      wrote.set(el, mine);
       for (const name of named) {
-        const text = el.getAttribute(name), made = text && translate(text);
-        if (made && made !== text) el.setAttribute(name, made);
+        const text = el.getAttribute(name);
+        if (!text || mine[name] === text) continue;
+        const made = translate(text);
+        if (made && made !== text) el.setAttribute(name, mine[name] = made);
       }
     }
     // A sentence with links inside is translated whole, because its words change places.
+    const own = text => {
+      const node = document.createTextNode(text);
+      wrote.set(node, text);
+      return node;
+    };
     function block(el) {
       if (!el.firstElementChild || ![...el.childNodes].some(node => node.nodeType === 3 && node.data.trim())) return;
       const inner = [...el.children];
@@ -127,10 +155,10 @@
       if (!Object.hasOwn(blocks, key)) return;
       const parts = blocks[key].split(/\{(\d)\}(.*?)\{\/\}/), out = [];
       for (let i = 0; i < parts.length; i += 3) {
-        if (parts[i]) out.push(parts[i]);
+        if (parts[i]) out.push(own(parts[i]));
         if (i + 1 < parts.length) {
           const child = inner[parts[i + 1]];
-          child.textContent = parts[i + 2];
+          child.replaceChildren(own(parts[i + 2]));
           out.push(child);
         }
       }

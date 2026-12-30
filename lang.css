@@ -1,10 +1,15 @@
-/* The language switch in the top bar, and how Chinese text sits in the site's type. */
+/* The language menu in the top bar, and how Chinese text sits in the site's type. */
 @font-face {
   font-family:"Inter Site"; src:url("assets/fonts/noto-sans-hk.woff2") format("woff2");
   font-weight:100 900; font-display:swap; unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;
 }
 .translating body {visibility:hidden}
-.language {font:inherit; font-family:"PingFang HK","Microsoft JhengHei","Noto Sans CJK HK",sans-serif; letter-spacing:0; color:inherit; background:none; border:0; padding:0; cursor:pointer; min-height:44px; min-width:44px; text-align:left}
+.language {
+  appearance:none; font:inherit; letter-spacing:0; color:inherit; border:0; border-radius:0; margin:0; padding:0 14px 0 0; cursor:pointer; min-height:44px;
+  background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 5px top calc(50% + 1px)/4px 4px no-repeat,
+    linear-gradient(-45deg,transparent 50%,currentColor 50%) right 1px top calc(50% + 1px)/4px 4px no-repeat;
+}
+.language option {color:#11110f; background:#fff}
 #tabs .language {color:#6b6b66; font-size:13px; transition:color .2s}
 .dark #tabs .language {color:#a6a6a1}
 #tabs .language:hover {color:#11110f}

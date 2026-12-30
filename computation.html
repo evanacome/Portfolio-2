@@ -6,8 +6,8 @@
   <script>
     // Project pages embed this page to show one study. Any other visit goes to
     // the computation wheel on the home page, so there is only one of them.
-    // The Rise, Designed Friction and Voronoi Canopy have no project page, so their studies open here.
-    if (window === parent && !["#the-rise", "#designed-friction", "#voronoi-canopy"].includes(location.hash)) {
+    // The Rise, Designed Friction, Voronoi Canopy and Mercato Palinsesto have no project page, so their studies open here.
+    if (window === parent && !["#the-rise", "#designed-friction", "#voronoi-canopy", "#mercato-palinsesto"].includes(location.hash)) {
       const study = new URLSearchParams(location.search).get("study") || (location.hash === "#paramorphic-weave" ? "paramorphic" : "");
       const page = {"sana-nova":"sana-nova", "wave-station":"limen-station", velare:"velare", paramorphic:"paramorphic", "schwarz-diamond":"schwarz-diamond"}[study];
       location.replace(page ? page + ".html#computation" : "index.html#computation");
@@ -50,6 +50,7 @@
   <script defer src="made-studies.js?v=1"></script>
   <script defer src="diamond-study.js?v=1"></script>
   <script defer src="canopy-study.js?v=1"></script>
+  <script defer src="mercato-study.js?v=1"></script>
   <script defer src="computation.js?v=112"></script>
   <link rel="stylesheet" href="navigation.css?v=101">
   <script defer src="navigation.js?v=91"></script>

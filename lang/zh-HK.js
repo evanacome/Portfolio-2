@@ -168,6 +168,8 @@ words: {
 "A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.": "一個曲面分成 40 條長片。每條先展平、加上接合片，再與相鄰的長片重新連接。",
 "Growing a pattern": "生成圖案",
 "Scattered points divide each column into Voronoi cells. Every cell shrinks to make an opening.": "散佈的點把每根柱子劃分成 Voronoi 單元，每個單元再向內收縮，形成開口。",
+"Draping a weave": "讓編織覆成屋頂",
+"A flat weave of timber drapes over three curved roofs and runs down into their columns. It began with Shigeru Ban’s Centre Pompidou-Metz.": "一張平面的木編織網覆在三個弧形屋頂上，再順勢垂落成柱。構想源自坂茂設計的龐畢度中心梅斯分館。",
 // ---- Velare
 "We turned the theater curtain toward the street. White fins part at the lobby and balconies, putting the audience in view of passersby.": "我們把劇院的帷幕轉向街道。白色鰭片在大堂和露台前分開，讓途人看見觀眾。",
 "North Tryon and East Sixth": "North Tryon 街與 East Sixth 街",

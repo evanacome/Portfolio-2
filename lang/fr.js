@@ -168,6 +168,8 @@ words: {
 "A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.": "Une surface courbe se divise en 40 bandes. Chacune se déroule à plat, reçoit ses languettes et retrouve ses voisines.",
 "Growing a pattern": "Faire croître un motif",
 "Scattered points divide each column into Voronoi cells. Every cell shrinks to make an opening.": "Des points dispersés divisent chaque colonne en cellules de Voronoï. Chaque cellule rétrécit pour créer une ouverture.",
+"Draping a weave": "Draper un tissage",
+"A flat weave of timber drapes over three curved roofs and runs down into their columns. It began with Shigeru Ban’s Centre Pompidou-Metz.": "Un tissage de bois, plat au départ, se drape sur trois toits courbes et descend jusque dans leurs poteaux. Point de départ : le Centre Pompidou-Metz de Shigeru Ban.",
 // ---- Velare
 "We turned the theater curtain toward the street. White fins part at the lobby and balconies, putting the audience in view of passersby.": "Nous avons tourné le rideau du théâtre vers la rue. Des lames blanches s’écartent au niveau du hall et des balcons, et rendent le public visible aux passants.",
 "North Tryon and East Sixth": "North Tryon et East Sixth",

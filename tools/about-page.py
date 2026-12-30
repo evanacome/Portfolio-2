@@ -21,7 +21,7 @@ page = f'''<!doctype html>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
 {"".join(styles)}  <link rel="stylesheet" href="about.css?v=2">
-  <script src="lang.js?v=2"></script>
+  <script src="lang.js?v=3"></script>
   <link rel="stylesheet" href="lang.css?v=2">
 </head>
 <body class="wheel-about">

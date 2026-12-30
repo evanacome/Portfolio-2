@@ -6,10 +6,10 @@
 (() => {
   const languages = {
     en: {name: "English"},
-    "zh-HK": {name: "中文", file: "zh-HK.js?v=1"},
-    fr: {name: "Français", file: "fr.js?v=1"},
-    it: {name: "Italiano", file: "it.js?v=1"},
-    es: {name: "Español", file: "es.js?v=1"}
+    "zh-HK": {name: "中文", file: "zh-HK.js?v=2"},
+    fr: {name: "Français", file: "fr.js?v=2"},
+    it: {name: "Italiano", file: "it.js?v=2"},
+    es: {name: "Español", file: "es.js?v=2"}
   };
   const root = document.documentElement, here = document.currentScript.src;
   const store = {

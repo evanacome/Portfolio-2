@@ -13,7 +13,8 @@ const studyList = [
   {slug:"paramorphic", title:"Curves in tension", type:"Paramorphic", line:"Straight threads between tilted timbers read as a curve. Each timber turns 10° from the last."},
   {slug:"designed-friction", title:"Framing a view", type:"Designed Friction", line:"The frames line up from one eye position. Step aside and the view slips apart."},
   {slug:"schwarz-diamond", title:"Unrolling a surface", type:"Schwarz Diamond", line:"A curved surface splits into 40 strips. Each one unrolls flat, gets its tabs, and joins its neighbors again.", link:"schwarz-diamond.html#computation"},
-  {slug:"voronoi-canopy", title:"Growing a pattern", type:"Voronoi Canopy", line:"Scattered points divide each column into Voronoi cells. Every cell shrinks to make an opening."}
+  {slug:"voronoi-canopy", title:"Growing a pattern", type:"Voronoi Canopy", line:"Scattered points divide each column into Voronoi cells. Every cell shrinks to make an opening."},
+  {slug:"mercato-palinsesto", title:"Draping a weave", type:"Mercato Palinsesto", line:"A flat weave of timber drapes over three curved roofs and runs down into their columns. It began with Shigeru Ban’s Centre Pompidou-Metz."}
 ];
 // The models wheel: name, credit, main photograph (small and large widths) and the part of it to keep in view.
 // All of a model's photographs are on physical-models.html, made by tools/models-page.py.

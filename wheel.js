@@ -24,7 +24,7 @@ const modelList = [
   {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-galleries", 900, 704, 1409, 36]},
   {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-detail", 900, 900, 1708]},
   {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-front-detail", 900, 900, 1232]},
-  {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-frame-detail", 900, 900, 1603]}
+  {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-side", 900, 900, 1800, 87]}
 ];
 const hashes = {projects:"", computation:"#computation", models:"#physical-models"};
 const modelLink = m => (document.documentElement.dataset.site || "") + "physical-models.html#" + m.slug;

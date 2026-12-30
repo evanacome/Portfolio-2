@@ -111,7 +111,7 @@ const stories = {
     ]
   },
   "wave-station": {
-    facts: ["Charlotte, NC", "2025 to 2026"],
+    facts: ["Charlotte, NC", "2025 to 2026", "Individual project"],
     edges: true,
     rows: [
       {src: "above-wide", w: 2200, h: 1375, wide: "edge", alt: "Limen Station and the public lawn from above"},
@@ -308,7 +308,7 @@ const stories = {
         {src: "road", w: 1800, h: 2404, cap: "On the road, toward Via Giulia", alt: "The travertine road between a tall brick roof and planted steps, with an umbrella pine and a church front behind"}]},
       {src: "doors", w: 1800, h: 1348, wide: "l", cap: "Lockers for the stalls sit inside the green steps", alt: "A wooden stable door in a brick wall beneath the end of a roof, beside a flower stall and planted beds"},
       {src: "section-4", w: 3000, h: 1163, wide: "full", cap: "Looking back to the river, with Trastevere and the Gianicolo behind", alt: "Section perspective through eight lanes of different heights, with people at the stalls, the neighboring buildings on both sides and the rooftops across the river behind"},
-      {heading: "Steel inside the stone", text: "The first model would not have stood. The brick is now thinner, and steel rods and cables run inside the stone and squeeze it together. Shallow ground beams keep the digging above the stables. This is a student check, and an engineer would set the final sizes."},
+      {heading: "Steel inside the stone", text: "Steel rods and cables run hidden inside the stone and squeeze it together. The brick roofs are thin, to keep the weight down. Shallow ground beams keep the digging above the stables. The sizes come from a student check, and an engineer would set the final ones."},
       {set: 2, name: "two match", items: [
         {src: "structure", w: 2000, h: 2443, cap: "Roofs, frame and ground beams", alt: "Exploded axonometric of the structure, with brick roofs above, red steel inside the frame and ground beams below"},
         {src: "joint", w: 1500, h: 2763, cap: "One joint, taken apart", alt: "A column, beam and brick roof pulled apart to show the steel rods running through the stone blocks"}]},

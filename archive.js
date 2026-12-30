@@ -19,7 +19,7 @@
     {
       type:"Study for Sana Nova", date:"Fall 2026", tags:["Studies"],
       name:"Light along the garden", cover:"assets/investigations/garden-light.svg", source:"Sana Nova", ratio:1.05,
-      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery · Fall 2026", link:"sana-nova.html?page=13",
+      process:"ACE Studio · Evan Acome, Carly Ly-Hang and Alex Montgomery · Fall 2026", link:"sana-nova.html?page=15",
       images:[
         [drawing("sana-nova-17"),"Solstice","The sun path traces the exposure of the two wings around a garden that stays open to the neighborhood."],
         [drawing("sana-nova-11"),"Growing in section","Planting beds rise up the south wall, carrying the garden to the research floors."],

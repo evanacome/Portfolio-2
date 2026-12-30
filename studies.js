@@ -27,7 +27,7 @@ const studies = {
   "sana-nova": {
     question: "How can a research center keep its garden open to the neighborhood?",
     cover: [
-      ["Greenhouse", pageDrawing("sana-nova", "vertical-garden", "A vertical garden", "Planting beds step up the edge of the greenhouse, floor by floor.", 8, "Greenhouse")],
+      ["Greenhouse", pageDrawing("sana-nova", "vertical-garden", "A vertical garden", "Planting beds step up the edge of the greenhouse, floor by floor.", 10, "Greenhouse")],
       ["Street edge", pageDrawing("sana-nova", "opening", "The garden beneath the labs", "The lab wings lift off to show the public garden underneath, where people walk, picnic and garden.", 1, "Perforated screen")],
       ["Garden path", pageDrawing("sana-nova", "garden-axon", "Section axon", "The wings are cut open above the garden, showing the atrium stair and the greenhouse.", 1, "Entry garden")]
     ],
@@ -47,7 +47,7 @@ const studies = {
   velare: {
     question: "What if the theatre curtain opened onto the street?",
     cover: [
-      ["Balcony", pageDrawing("velare", "section-gallery", "Section through the gallery", "Small rooms for art sit along the solid wall, and the middle stays open to the lobby.", 16, "Restaurant balcony")],
+      ["Balcony", pageDrawing("velare", "section-gallery", "Section through the gallery", "Small rooms for art sit along the solid wall, and the middle stays open to the lobby.", 18, "Restaurant balcony")],
       ["Façade", pageDrawing("velare", "curtain", "Behind the fins", "A cutaway of the lower floors, with the fins parting around the balconies.", 6, "Street entrance")],
       ["Theatre steps", pageDrawing("velare", "section", "The tower and the theatre", "The tower rises beside the historic auditorium. The lobby connects the two at street level.", 7, "Lobby and mezzanine")]
     ],
@@ -68,8 +68,8 @@ const studies = {
     question: "How many ways can timber and string support a chemistry exhibition?",
     cover: [
       ["Structure", pageDrawing("paramorphic", "frame", "One timber frame", "Timber frames and taut strings form a bench, a display and a canopy.", 1, "Timber & string")],
-      ["Exhibition", pageDrawing("paramorphic", "elevation", "Elevation", "Children can gather around a demonstration or watch from the low edge of the structure.", 9, "Four prototypes")],
-      ["Shade", pageDrawing("paramorphic", "actions", "Form studies", "Studies for sitting, demonstrating, displaying and shading, tested one at a time before they were joined.", 3, "Shade")]
+      ["Exhibition", pageDrawing("paramorphic", "elevation", "Elevation", "Children can gather around a demonstration or watch from the low edge of the structure.", 13, "Four prototypes")],
+      ["Shade", pageDrawing("paramorphic", "actions", "Form studies", "Studies for sitting, demonstrating, displaying and shading, tested one at a time before they were joined.", 7, "Shade")]
     ],
     drawings: previewCrop(pairedDrawings.paramorphicExhibition, 42, 56, 210),
     computation: plate("paramorphic-3", "Form studies", "The four groups compare variations for seating, demonstration, display and shade.", 3, "studies", 24)

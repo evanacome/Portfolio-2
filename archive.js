@@ -117,14 +117,14 @@
       ]
     },
     {
-      kind:"project", id:"perforated-tree-canopy", source:"Perforated Tree Canopy", name:"Perforated Tree Canopy",
+      kind:"project", id:"voronoi-canopy", source:"Voronoi Canopy", name:"Voronoi Canopy",
       type:"Computational design", date:"Fall 2024", tags:["Projects","Computation"], cover:extra("canopy-1"), ratio:1.4,
       process:"With Razan and Navya · Fall 2024",
       images:[
-        [extra("canopy-1"),"Under the canopy","The columns widen as they rise, until they meet the roof like the crowns of trees."],
-        [extra("canopy-3"),"The model","Light passes through the openings in the columns and catches their edges."],
-        [extra("canopy-2"),"Finding the openings","Each row changes the density of the pattern on one column, from a few cuts to a fine mesh."],
-        [extra("canopy-4"),"Putting it together","The column pattern and the overall form come together under a single curved roof."]
+        [extra("canopy-1"),"Under the canopy","The openings are Voronoi cells. The columns widen as they rise, until they meet the roof like the crowns of trees."],
+        [extra("canopy-3"),"The model","Light passes through the Voronoi cells and catches their edges."],
+        [extra("canopy-2"),"Finding the openings","A Voronoi diagram divides each column into cells. More points make the cells smaller and the mesh finer."],
+        [extra("canopy-4"),"Putting it together","The Voronoi pattern and the overall form come together under a single curved roof."]
       ]
     },
     {name:"Catasta", type:"Single-room occupancy housing", date:"Spring 2024", tags:["Projects"], page:"catasta.html", cover:"assets/preview/catasta-kingston-1280.webp", ratio:0.95},

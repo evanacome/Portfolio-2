@@ -25,7 +25,9 @@ MODELS = [
     ("water-cherry", "Water Cherry House", "water-cherry.html", "Study of a house by Kengo Kuma, Fall 2025", [
         [(M+"water-cherry-detail", "Paper screens and furniture under the long roof"), (M+"water-cherry", "The whole section model on its green base")]]),
     ("cardboard-confessional", "Cardboard Confessional", "", "With Jack, Andrew, Lysander and Winni, Fall 2023", [
-        [(M+"cardboard-confessional-front-detail", "Folded cardboard meeting over the entrance"), (M+"cardboard-confessional-side", "The booth from the side, with its narrow opening"), (M+"cardboard-confessional-close", "Folded cardboard panels at the edge")]]),
+        [(M+"cardboard-confessional-booth-inside", "Inside the booth, with daylight coming in along the folded roof"), (M+"cardboard-confessional-booth-side", "The finished booth, with its narrow opening on the side")],
+        [(M+"cardboard-confessional-booth-open", "The folded panels reaching past the roof"), (M+"cardboard-confessional-booth-front", "The booth from the front"), (M+"cardboard-confessional-booth-back", "The back, with a slit between the folds")],
+        [(M+"cardboard-confessional-front-detail", "The small study model, with panels folding over the entrance"), (M+"cardboard-confessional-side", "The study model from the side"), (M+"cardboard-confessional-close", "Folded cardboard panels at the edge")]]),
     ("handbox", "Handbox", "", "First-year studio, Fall 2022", [
         [(M+"handbox-frame-detail", "White fabric stretched over the wood frame"), (M+"handbox-side", "The frame from the side, with fabric panels and thin cords")]]),
 ]

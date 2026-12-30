@@ -1,7 +1,12 @@
-/* The language menu in the top bar, and how Chinese text sits in the site's type. */
+/* The language menu in the top bar, and how Chinese and Polish text sits in the site's type. */
 @font-face {
   font-family:"Inter Site"; src:url("assets/fonts/noto-sans-hk.woff2") format("woff2");
   font-weight:100 900; font-display:swap; unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+/* The Polish letters missing from inter-4.woff2, from the same version of Inter. */
+@font-face {
+  font-family:"Inter Site"; src:url("assets/fonts/inter-4-polish.woff2") format("woff2");
+  font-weight:100 900; font-display:swap; unicode-range:U+104-107,U+118-119,U+141-144,U+15A-15B,U+179-17C;
 }
 .translating body {visibility:hidden}
 .language {
@@ -26,3 +31,5 @@
   .project-bar .language {position:absolute; top:0; right:clamp(14px,4.8vw,28px); margin:0; text-align:right}
 }
 [data-translated] {letter-spacing:.01em!important; text-transform:none!important; line-break:strict}
+/* German nouns keep their capitals in the tabs. */
+html[lang=de] :is(#tabs,.wheel-bar,.project-bar), html[lang=de] :is(#tabs,.wheel-bar,.project-bar) a {text-transform:none!important}

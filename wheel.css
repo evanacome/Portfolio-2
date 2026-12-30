@@ -66,6 +66,9 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 #front #front-line {color:var(--ink); max-width:38ch; margin-top:4px}
 #front-study {display:inline-flex; align-items:center}
 #front-open, #front-study {min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+/* Only for visitors whose device asks for less motion. */
+#motion {display:none; position:absolute; z-index:1; right:var(--edge); bottom:8px; min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+@media (prefers-reduced-motion:reduce) {#motion {display:block}}
 .swapping {opacity:0}
 
 /* Computation: the same wheel on black, with the whole drawing in view. */
@@ -135,6 +138,8 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
   #front {right:var(--edge)}
   #front p {max-width:42ch}
   .credits {bottom:16px}
+  #motion {bottom:58px}
+  .tall #motion {bottom:8px}
   #pane {left:0; bottom:auto; height:36svh}
   #opened {inset:calc(var(--bar) + 36svh) 0 0}
   .opened-text {padding:6px var(--edge) 24px}
@@ -147,6 +152,6 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
   #choices .strong p a {font-size:16px}
   .main-choice {font-size:25px; min-height:44px; display:flex; align-items:center}
 }
-@media (max-width:760px) and (max-height:620px) {.credits {display:none}}
+@media (max-width:760px) and (max-height:620px) {.credits {display:none} #motion {bottom:4px}}
 @media (max-height:560px) and (min-width:761px) {:root {--bar:58px} .credits {display:none}}
-@media (prefers-reduced-motion:reduce) {*, ::after {transition:none!important; animation:none!important}}
+@media (prefers-reduced-motion:reduce) {html:not(.motion) *, html:not(.motion) ::after {transition:none!important; animation:none!important}}

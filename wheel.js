@@ -35,7 +35,9 @@ const list = order.map(slug => projects.concat(pageProjects).find(p => p.slug ==
 const $ = id => document.getElementById(id);
 const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");
 const framed = Boolean(document.documentElement.dataset.site); // The draft link shows this page inside another one.
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
+// "calm" is on when the device asks for less motion, until the visitor presses "Play motion".
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)"), root = document.documentElement;
+const calm = {get matches() { return lessMotion.matches && !root.classList.contains("motion"); }};
 const phone = matchMedia("(max-width:760px)");
 const mod = n => ((n % count) + count) % count;
 const cover = (p, width = 1280) => "assets/preview/" + p.slug + "-" + covers[p.slug][0] + "-" + width + ".webp";
@@ -161,9 +163,10 @@ function tick(now) {
   draw();
   running = place === goal ? 0 : requestAnimationFrame(tick);
 }
-function go(to) {
+// A drag always moves the wheel with the finger, since the visitor sets the pace.
+function go(to, byHand) {
   goal = to;
-  if (calm.matches) { place = goal = Math.round(goal); draw(); return; }
+  if (calm.matches && !byHand) { place = goal = Math.round(goal); draw(); return; }
   if (!running) { last = performance.now(); running = requestAnimationFrame(tick); }
 }
 function step(by) { document.body.classList.add("turned"); go(Math.round(goal) + by); }
@@ -222,7 +225,7 @@ window.addEventListener("pointermove", event => {
   grip.speed = .7 * (grip.at - event.clientY) / dt + .3 * grip.speed;
   grip.t = event.timeStamp;
   grip.at = event.clientY;
-  if (!calm.matches) go(grip.from + travel / stride());
+  go(grip.from + travel / stride(), true);
 });
 function release(event) {
   if (!grip || event.pointerId !== grip.id) return;
@@ -232,7 +235,7 @@ function release(event) {
   const moved = (y - event.clientY) / stride();
   let to = Math.round(from + moved + Math.max(-.8, Math.min(.8, speed * .35)));
   if (to === from && Math.abs(moved) > .1) to += Math.sign(moved);
-  go(to);
+  go(to, true);
   rest = goal;
 }
 window.addEventListener("pointerup", release);
@@ -479,6 +482,23 @@ function follow() {
 }
 if (!framed) window.addEventListener("popstate", follow);
 document.querySelector(".brand").onclick = event => { event.preventDefault(); if (isOpen) leave(); else swap("projects"); };
+
+// Reduce Motion on the device holds the page still. This button lets the visitor play it anyway.
+const player = $("motion");
+function sayMotion() { player.textContent = calm.matches ? "Play motion" : "Pause motion"; }
+player.onclick = () => {
+  const on = root.classList.toggle("motion");
+  try { on ? localStorage.setItem("motion", "on") : localStorage.removeItem("motion"); } catch {}
+  changeMotion();
+};
+function changeMotion() {
+  sayMotion();
+  if (!calm.matches) wheelMotion.prepare();
+  move();
+  window.dispatchEvent(new Event("motionchange"));
+}
+lessMotion.addEventListener("change", changeMotion);
+sayMotion();
 
 const menu = $("menu"), tabs = $("tabs");
 const unfold = on => { tabs.classList.toggle("shown", on); menu.setAttribute("aria-expanded", String(on)); };

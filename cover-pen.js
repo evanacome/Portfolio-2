@@ -4,7 +4,9 @@ const coverPen = (() => {
   const drawing = document.querySelector("svg.cover-drawing");
   const inverseSection = document.querySelector("section#computations");
   const duration = 12000;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // The home page's "Play motion" button adds the class "motion", which lets the lines draw anyway.
+  const reduced = {get matches() { return lessMotion.matches && !document.documentElement.classList.contains("motion"); }};
   const strokes = [];
   function plot(layer, curves) {
     const group = document.createElementNS(drawing.namespaceURI, "g");
@@ -144,7 +146,8 @@ const coverPen = (() => {
     window.addEventListener("pagehide",stop);
     window.addEventListener("pageshow",sync);
     document.addEventListener("visibilitychange",sync);
-    reduced.addEventListener("change",sync);
+    lessMotion.addEventListener("change",sync);
+    window.addEventListener("motionchange",sync);
     resize();
     sync();
     return strokes;

@@ -20,6 +20,8 @@ words: {
 "Open study": "查看研究",
 "See the photos": "查看照片",
 "All projects": "所有項目",
+"Play motion": "播放動態",
+"Pause motion": "暫停動態",
 "Next project": "下一個項目",
 "Project page": "項目頁面",
 "Project book": "項目圖冊",

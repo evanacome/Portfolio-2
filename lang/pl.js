@@ -20,6 +20,8 @@ words: {
 "Open study": "Otwórz studium",
 "See the photos": "Zobacz zdjęcia",
 "All projects": "Wszystkie projekty",
+"Play motion": "Włącz animację",
+"Pause motion": "Wstrzymaj animację",
 "Next project": "Następny projekt",
 "Project page": "Strona projektu",
 "Project book": "Książka projektu",

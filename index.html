@@ -16,6 +16,10 @@
       else if (/^(top|catalog|projects)(-.+)?$/.test(name)) history.replaceState(null, "", location.pathname);
     })();
   </script>
+  <script>
+    // Someone whose device asks for less motion can still choose to see the page move (the button is in wheel.js).
+    try { if (localStorage.getItem("motion") === "on") document.documentElement.classList.add("motion"); } catch {}
+  </script>
   <title>Evan Acome | Architecture Portfolio</title>
   <meta name="description" content="Architectural work by Evan Acome, Master of Architecture candidate at UNC Charlotte and architectural intern at Cline Design Associates.">
   <meta property="og:type" content="website">
@@ -29,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="wheel.css?v=4">
+  <link rel="stylesheet" href="wheel.css?v=5">
   <script defer src="projects.js?v=120"></script>
   <script defer src="wheel-motion.js?v=1"></script>
   <script defer src="wheel-motion-schwarz-diamond.js?v=1"></script>
@@ -38,9 +42,9 @@
   <script defer src="wheel-motion-voronoi-canopy.js?v=1"></script>
   <script defer src="mercato-study.js?v=1"></script>
   <script defer src="wheel-motion-mercato-palinsesto.js?v=1"></script>
-  <script defer src="cover-pen.js?v=73"></script>
-  <script defer src="wheel.js?v=17"></script>
-  <script src="lang.js?v=4"></script>
+  <script defer src="cover-pen.js?v=74"></script>
+  <script defer src="wheel.js?v=18"></script>
+  <script src="lang.js?v=5"></script>
   <link rel="stylesheet" href="lang.css?v=3">
 </head>
 <body>
@@ -68,6 +72,7 @@
       <a id="front-study" hidden>Open study</a>
     </div>
     <p class="credits">M.Arch candidate at UNC Charlotte<br>Architectural intern at Cline Design Associates</p>
+    <button type="button" id="motion">Play motion</button>
   </main>
 
   <section id="opened" aria-labelledby="opened-name" hidden>

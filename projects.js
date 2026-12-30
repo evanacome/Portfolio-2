@@ -92,7 +92,10 @@ const pageProjects = [
   {
     slug: "garden-veils", title: "Garden Veils", type: "Garden walk sculpture",
     context: "Spirit Square, Charlotte, NC · 2026",
-    text: "Metal pipes lean and part like a veil along the garden walk at Spirit Square. Clusters stand apart, with room for people to pass between them."
+    text: "Metal pipes lean and part like a veil along the garden walk at Spirit Square. Clusters stand apart, with room for people to pass between them.",
+    // On the wheel it shares one entry, half and half, with a second research piece.
+    wheel: {title: "Research Co-design", type: "Tiled wall and garden sculpture", context: "2026", row: "Garden Veils", more: ["Tiled wall", "archive.html#research-co-design", "In the Archive"],
+      text: "Two research pieces, each grown from a script. Tiles curl away from a wall to show the color beneath them. Outside, metal pipes lean and part like a veil along a garden walk."}
   },
   {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication"}
 ];

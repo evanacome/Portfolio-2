@@ -2,7 +2,7 @@
 {
 // The order is in projects.js, shared with the project pages.
 const order = wheelOrder;
-const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44], "the-rise":["light",50], "garden-veils":["light",50]};
+const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44], "the-rise":["light",50], "garden-veils":["split",50]};
 const computed = {"sana-nova":"Filtering daylight", "wave-station":"Weaving the roof", velare:"Parting the veil", paramorphic:"Curves in tension"};
 // The computation wheel: name, project, what the study does, and where the working drawing lives.
 const studyList = [
@@ -29,7 +29,7 @@ const hashes = {projects:"", computation:"#computation", models:"#physical-model
 const modelLink = m => (document.documentElement.dataset.site || "") + "physical-models.html#" + m.slug;
 const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
   (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
-const list = order.map(slug => projects.concat(pageProjects).find(p => p.slug === slug));
+const list = order.map(slug => projects.concat(pageProjects).find(p => p.slug === slug)).map(p => p.wheel ? {...p, ...p.wheel} : p);
 const $ = id => document.getElementById(id);
 const wheel = $("wheel"), front = $("front"), opened = $("opened"), pane = $("pane"), names = $("names");
 const framed = Boolean(document.documentElement.dataset.site); // The draft link shows this page inside another one.
@@ -300,7 +300,8 @@ function choices(p) {
   const study = studyList.find(s => s.slug === p.slug);
   const studyRow = study && {name:"Computation", href:studyLink(study), picture:"axons/" + p.slug + "-plate.webp", links:[[study.title, studyLink(study)]]};
   // Without a book or a 3D model there is only the project page, and a study if it has one.
-  if (!projects.includes(p)) return [{name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"]]}, studyRow].filter(Boolean);
+  if (!projects.includes(p)) return [{name:p.row || "Portfolio", href:page + "#project", picture:p.row ? "assets/preview/" + p.slug + "-light-1280.webp" : cover(p), links:[["Project page", page + "#project"]]},
+    p.more && {name:p.more[0], href:(document.documentElement.dataset.site || "") + p.more[1], picture:cover(p), links:[[p.more[2], (document.documentElement.dataset.site || "") + p.more[1]]]}, studyRow].filter(Boolean);
   const rows = [
     {name:"Portfolio", href:page + "#project", picture:cover(p), links:[["Project page", page + "#project"], ["Project book", page + "#portfolio"]]},
     {name:"Immersive", href:page + "#model", picture:"assets/preview/model-" + p.slug + "-light.webp",

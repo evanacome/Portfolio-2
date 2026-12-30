@@ -2,7 +2,7 @@
 {
 // The order is in projects.js, shared with the project pages.
 const order = wheelOrder;
-const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44], "the-rise":["light",50], "garden-veils":["split",50]};
+const covers = {"sana-nova":["light",50], "wave-station":["park-walk",42], velare:["light",49], catasta:["kingston",50], paramorphic:["motion-light",50], "water-cherry":["light",44], "mercato-trigario":["light",50], "the-rise":["light",50], "garden-veils":["split",50]};
 const computed = {"sana-nova":"Filtering daylight", "wave-station":"Weaving the roof", velare:"Parting the veil", paramorphic:"Curves in tension"};
 // The computation wheel: name, project, what the study does, and where the working drawing lives.
 const studyList = [

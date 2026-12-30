@@ -27,6 +27,7 @@
         ["assets/sana-nova-3.webp","Inside the greenhouse","From the path below, the edge of the room reads as a vertical garden."]
       ]
     },
+    {name:"Mercato Trigario", type:"Market hall and garden in Rome", date:"2026", tags:["Projects"], page:"mercato-trigario.html", cover:"assets/preview/mercato-trigario-light-1280.webp", ratio:1.34},
     {name:"The Rise", type:"Hurricane Helene memorial", date:"Summer 2026", tags:["Projects", "Built work", "Computation"], page:"the-rise.html", cover:"assets/preview/the-rise-light-1280.webp", ratio:1.34},
     {
       kind:"project", id:"research-co-design", source:"Research Co-design", name:"Research Co-design", type:"Design research", date:"2026",

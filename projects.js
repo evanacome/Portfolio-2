@@ -84,6 +84,11 @@ const projects = [
 // Projects with a scrolling page but no book or 3D model. Those with a "text" are on the Projects wheel.
 const pageProjects = [
   {
+    slug: "mercato-trigario", title: "Mercato Trigario", type: "Market hall and garden",
+    context: "Rome, Italy · 2026",
+    text: "Racehorses once trained by this stretch of the Tiber. Eight brick roofs now rise and fall over market stalls, with gardens between. One open road runs through them, from the bridge to Via Giulia."
+  },
+  {
     slug: "the-rise", title: "The Rise", type: "Hurricane Helene memorial",
     context: "Chimney Rock, NC · Summer 2026",
     text: "Vertical ribs trace the mountain ridgeline above Chimney Rock. They curve around a place to sit together and look out toward the Broad River. The design led to the memorial built for the village.",
@@ -109,7 +114,7 @@ function asset(project, index = 0, variant = "") {
 }
 
 // The order of the Projects wheel. The project pages follow it too.
-const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "the-rise", "garden-veils", "water-cherry"];
+const wheelOrder = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "mercato-trigario", "the-rise", "garden-veils", "water-cherry"];
 
 // Each project has its own page, so a shared link shows that project's picture.
 // The pages are copies of project.html made by tools/project-pages.py.

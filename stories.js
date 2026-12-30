@@ -273,6 +273,40 @@ const stories = {
       {src: "front", w: 2045, h: 363, wide: "full", cap: "Garden front"}
     ]
   },
+  "mercato-trigario": {
+    facts: ["Rome, Italy", "2026", "Redesign of a Spring 2026 studio project", "First scheme with Hilleary Wray and Calla Smith"],
+    even: true,
+    rows: [
+      {src: "opening", w: 2200, h: 1238, wide: "l", cap: "From Ponte Mazzini. Renders finished with Higgsfield", alt: "Brick roofs edged in pale stone rising like waves between two older buildings, seen from the bridge over the Tiber"},
+      {lead: "Racehorses once trained by this stretch of the Tiber. Eight brick roofs now rise and fall over market stalls, with gardens between."},
+      {heading: "Lanes from river to street", text: "The name comes from the Trigarium, the field where Rome trained its chariot horses. Stables from the age of Augustus were found just off Via Giulia, then covered again. The market’s long lanes recall both."},
+      {set: 3, name: "forms", items: [
+        {src: "step-1", w: 900, h: 719, cap: "An empty lot slopes from river to street"},
+        {src: "step-2", w: 900, h: 719, cap: "One block follows the slope"},
+        {src: "step-3", w: 900, h: 719, cap: "A road cuts through from the bridge"},
+        {src: "step-4", w: 900, h: 719, cap: "The block becomes eight curving lanes"},
+        {src: "step-5", w: 900, h: 719, cap: "The lanes lift into roofs"},
+        {src: "step-6", w: 900, h: 719, cap: "Stalls and gardens fill the lanes"}]},
+      {src: "axon", w: 2400, h: 2432, wide: "tall", cap: "The roofs lift off their stone columns", alt: "Exploded axonometric of the market, with eight curved brick roofs floating above the columns, stalls, gardens, river road and Tiber"},
+      {heading: "One open road", text: "The road stays open to the sky, so you can see from the bridge through to Via Giulia. Lanes on both sides hold the stalls. Gardens and green steps fill the ground where the roofs come down."},
+      {src: "floor", w: 2600, h: 1676, wide: "l", cap: "Market floor", alt: "Plan of the market floor, with stalls under the covered lanes, gardens between them and the road curving through"},
+      {src: "roofs", w: 2600, h: 1676, wide: "l", cap: "Roofs and gardens", alt: "Roof plan with eight curving brick roofs, round skylights and planted steps"},
+      {src: "above", w: 1800, h: 1800, wide: "l", cap: "From above the river road", alt: "The market seen from above between its neighbors, with the domes and rooftops of Rome behind"},
+      {heading: "Under the roofs", text: "The roofs are brick, held up by travertine columns. Round skylights bring daylight down to the stalls, and gardens run alongside the lanes."},
+      {set: 2, name: "two match", items: [
+        {src: "roof", w: 1800, h: 2404, cap: "Along a market lane", alt: "Flower and book stalls beneath a brick roof with round skylights, with blurred figures walking between stone columns"},
+        {src: "road", w: 1800, h: 2404, cap: "On the road, toward Via Giulia", alt: "The travertine road between a tall brick roof and planted steps, with an umbrella pine and a church front behind"}]},
+      {src: "doors", w: 1800, h: 1348, wide: "l", cap: "Lockers for the stalls sit inside the green steps", alt: "A wooden stable door in a brick wall beneath the end of a roof, beside a flower stall and planted beds"},
+      {src: "section", w: 3000, h: 1163, wide: "full", cap: "Looking back to the river. Red marks the steel", alt: "Section perspective through eight lanes of different heights, with people at the stalls and the neighboring buildings on both sides"},
+      {heading: "Steel inside the stone", text: "The first model would not have stood. The brick is now thinner, and steel rods and cables run inside the stone and squeeze it together. Shallow ground beams keep the digging above the stables. This is a student check, and an engineer would set the final sizes."},
+      {set: 2, name: "two match", items: [
+        {src: "structure", w: 2000, h: 2443, cap: "Roofs, frame and ground beams", alt: "Exploded axonometric of the structure, with brick roofs above, red steel inside the frame and ground beams below"},
+        {src: "joint", w: 1500, h: 2763, cap: "One joint, taken apart", alt: "A column, beam and brick roof pulled apart to show the steel rods running through the stone blocks"}]},
+      {heading: "Between the bridge and Via Giulia", text: "The market sits between a former prison, the Carceri Nuove, and the Liceo Virgilio. Its roofs stay lower than both."},
+      {src: "street", w: 2200, h: 1238, wide: "l", cap: "Along the river road", alt: "The brick roofs behind a garden wall on the river road, with cars passing in a blur"},
+      {src: "giulia", w: 1800, h: 2404, wide: "l", cap: "From Via Giulia", alt: "A stone frame with bronze weights beside the road, with a brick roof on the right and the river beyond"}
+    ]
+  },
   "the-rise": {
     facts: ["Chimney Rock, NC", "Summer 2026", "UNC Charlotte", "Selected and built"],
     even: true,

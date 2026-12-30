@@ -71,7 +71,7 @@ const entries=computationWorks.map((project,index)=>{
       <span class="enlarge" aria-hidden="true">+</span>
     </button>
     <h3><button type="button" aria-haspopup="dialog">${project.title}</button></h3>
-    <p class="study-kind">${studyLines[project.slug]}</p>`;
+    <p class="study-kind">${drawing.line||studyLines[project.slug]}</p>`;
   studyGallery.append(card);
   const art=card.querySelector(".technical");
   card.querySelectorAll("button").forEach(b=>b.onclick=()=>showAssembly(project,art));
@@ -79,7 +79,7 @@ const entries=computationWorks.map((project,index)=>{
   return {project,art};
 });
 const studySlug=new URLSearchParams(location.search).get("study");
-const selectedStudy=!inlineStudies&&entries.find(({project})=>project.slug===studySlug&&!project.book);
+const selectedStudy=!inlineStudies&&entries.find(({project})=>project.slug===studySlug&&(!project.book||project.hosted));
 if(selectedStudy && window.parent!==window) {
   // A project hosts the same working drawing as the main computation gallery.
   // Keep book and model links in the parent project instead of nesting pages.
@@ -88,7 +88,7 @@ if(selectedStudy && window.parent!==window) {
   for (const id of ["plate-prev","plate-next"]) document.getElementById(id).style.display="none";
   const send=(projectView,page,modelView)=>parent.postMessage({projectView,page,modelView},"*");
   const close=assembly.querySelector(".close");
-  close.title="Back to Project Book";
+  close.title=selectedStudy.project.book?"Back to the project page":"Back to Project Book";
   close.setAttribute("aria-label",close.title);
   assembly.addEventListener("close",()=>send("#portfolio"));
   for(const id of ["axon-book","plate-book","plate-model"]) {

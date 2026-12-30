@@ -32,8 +32,6 @@ function renderProject() {
   // A project with a story opens on it, and keeps its book one tab away.
   const story=stories[slug]&&createStory({project,next:projects.concat(pageProjects).find(p=>p.slug===following),room:el("story"),links:[...(hasBook?[["#portfolio","Project book"],["#model","3D model"]]:[]),...(walkthroughs[slug]?[["#walkthrough","Walkthrough"]]:[]),...(project.links||[])]});
   const tabs=new Map(hasBook?[["portfolio",el("to-book")],["model",el("model")]]:[]);
-  // With only its own page to show, a project needs no tabs.
-  if(!hasBook)nav.hidden=true;
   if(story){
     const link=document.createElement("a");
     link.href="#project";
@@ -52,8 +50,13 @@ function renderProject() {
     extras.append(link);
   }
   if (walkthroughs[slug]) addView("walkthrough","Walkthrough");
-  if (["sana-nova","wave-station","velare","paramorphic"].includes(slug)) addView("computation","Computation");
+  if (["sana-nova","wave-station","velare","paramorphic","schwarz-diamond"].includes(slug)) addView("computation","Computation");
   function expand(on) { more.setAttribute("aria-expanded",String(on)) }
+  // Without a book there is no book or model tab, and one tab alone needs no menu.
+  if(!hasBook){
+    el("to-book").remove();el("model").remove();
+    nav.hidden=tabs.size<2;
+  }
   if (extras.childElementCount===1) {
     nav.append(extras.firstElementChild);
   } else if (extras.childElementCount) {

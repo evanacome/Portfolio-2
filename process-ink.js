@@ -13,6 +13,7 @@ const processDrawing=(()=>{
    return lerp(path[j],path[j+1],i-j);
  }
  function draw(canvas,spec,state,w,h,compact,focus,plate=false){
+   if(spec.draw)return spec.draw(canvas,spec,state,w,h,compact,focus);
    if(spec.kind==="rooms")return roomDrawing.draw(canvas,spec,state,w,h,compact,focus,plate);
    const ctx=canvas.getContext("2d",{alpha:false});
    const {kind,palette:{accent,light}}=spec, k=state.amount, v=state.values||(kind==="timber"?timberStudy.defaults():spec.controls.map(c=>c[3]));

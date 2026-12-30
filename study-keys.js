@@ -17,6 +17,11 @@ function studyKey(spec,part,values) {
   function rect(x,y,w,h,c,weight){
     path([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],c,weight);
   }
+  if(spec.key){
+    spec.key(part,values,{path,dot,rect,hot,silver,low});
+    svg.innerHTML=paths.join("");
+    return svg;
+  }
   const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i/(n-1),i));
   const sample=(data,t)=>data[Math.round(t*(data.length-1))];
   if(spec.kind==="screen"){

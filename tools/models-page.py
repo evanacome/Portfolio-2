@@ -23,7 +23,8 @@ MODELS = [
         [(M+"catasta-stairs-detail", "Stairs folding down between the terraces"), (M+"catasta-terrace-detail", "Two small figures on a shared terrace below angled windows")],
         [(M+"catasta-windows-detail", "Angled window boxes on the upper wing"), (M+"catasta-galleries", "Open walkways and a stair along the back wing"), (M+"catasta-whole", "The whole model on its cardboard base")]]),
     ("water-cherry", "Water Cherry House", "water-cherry.html", "Study of a house by Kengo Kuma, Fall 2025", [
-        [(M+"water-cherry-detail", "Paper screens and furniture under the long roof"), (M+"water-cherry", "The whole section model on its green base")]]),
+        [(M+"water-cherry-deck", "The whole model from the deck side, with paper screens under the long roof"), (M+"water-cherry-deck-end", "Looking down the deck, with a small sprig in a pot"), (M+"water-cherry", "The whole section model on its green base")],
+        [(M+"water-cherry-detail", "Paper screens and furniture under the long roof"), (M+"water-cherry-bath", "The bathroom, with a tub, shelves and ribbed walls")]]),
     ("cardboard-confessional", "Cardboard Confessional", "", "With Jack, Andrew, Lysander and Winni, Fall 2023", [
         [(M+"cardboard-confessional-booth-inside", "Inside the booth, with daylight coming in along the folded roof"), (M+"cardboard-confessional-booth-side", "The finished booth, with its narrow opening on the side")],
         [(M+"cardboard-confessional-booth-open", "The folded panels reaching past the roof"), (M+"cardboard-confessional-booth-front", "The booth from the front"), (M+"cardboard-confessional-booth-back", "The back, with a slit between the folds")],

@@ -22,7 +22,7 @@ const modelList = [
   {slug:"paramorphic", title:"Paramorphic", type:"With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui, Fall 2025", photo:["paramorphic-net-detail", 900, 900, 1154]},
   {slug:"sana-nova", title:"Sana Nova", type:"With Carly Ly-Hang and Alex Montgomery", photo:["sana-nova-plan", 1000, 1000, 2200]},
   {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-galleries", 900, 704, 1409, 36]},
-  {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-detail", 900, 900, 1708]},
+  {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-deck", 900, 900, 1800]},
   {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-booth-inside", 900, 679, 1357, 42]},
   {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-side", 900, 900, 1800, 87]}
 ];

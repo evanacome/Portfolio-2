@@ -15,13 +15,13 @@ function portfolioCollection() {
       pages.push({...page, work, offset});
     });
   }
-  const order = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry", "mercato-trigario"];
+  const order = ["sana-nova", "wave-station", "velare", "catasta", "mercato-trigario", "paramorphic", "water-cherry"];
   order.forEach((slug, i) => {
     const work = projects.concat(pageProjects).find(project => project.slug === slug);
     append(work, projectPages(work, true), i === 0 ? "Projects" : null);
   });
   sections.push({start: pages.length, label: "Contact"});
-  pages.push(front(114, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
+  pages.push(front(112, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
     {blank: true, heading: "Contact", note: "evan.acome@gmail.com"});
   return {pages, sections};
 }
@@ -46,7 +46,7 @@ function openCollection() {
   }
 
   const reader = createReader({
-    name: "Portfolio", pages, sections, numbered: 114,
+    name: "Portfolio", pages, sections, numbered: 112,
     onPage(index) {
       const {work, number} = pages[index];
       // The project's name beside the page number opens its own page.
@@ -63,7 +63,7 @@ function openCollection() {
   });
   const column = createColumn({
     front: true, reader,
-    books: ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry", "mercato-trigario"]
+    books: ["sana-nova", "wave-station", "velare", "catasta", "mercato-trigario", "paramorphic", "water-cherry"]
       .map(slug => projects.concat(pageProjects).find(project => project.slug === slug))
   });
   reader.setVisible(true, linkedPage());

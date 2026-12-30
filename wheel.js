@@ -21,7 +21,7 @@ const modelList = [
   {slug:"velare", title:"Velare", type:"With Danielle Heckler, Spring 2025", photo:["velare-corner-detail", 900, 900, 1800]},
   {slug:"paramorphic", title:"Paramorphic", type:"With Kimberly Truong, Carly Ly-Hang and Ali Chaaraoui, Fall 2025", photo:["paramorphic-net-detail", 900, 900, 1154]},
   {slug:"sana-nova", title:"Sana Nova", type:"With Carly Ly-Hang and Alex Montgomery", photo:["sana-nova-plan", 1000, 1000, 2200]},
-  {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-stairs-detail", 900, 821, 1642]},
+  {slug:"catasta", title:"Catasta", type:"Team of four", photo:["catasta-galleries", 900, 704, 1409, 36]},
   {slug:"water-cherry", title:"Water Cherry House", type:"Study of a house by Kengo Kuma, Fall 2025", photo:["water-cherry-detail", 900, 900, 1708]},
   {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-front-detail", 900, 900, 1232]},
   {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-frame-detail", 900, 900, 1603]}
@@ -50,8 +50,9 @@ function build(items, kind) {
     img.loading = "lazy";
     img.src = "axons/" + p.slug + "-plate.webp";
   } else if (kind === "models") {
-    const [name, small, width, full] = p.photo, base = "pages/models/" + name;
+    const [name, small, width, full, down = 50] = p.photo, base = "pages/models/" + name;
     img.loading = "lazy";
+    img.style.objectPosition = "50% " + down + "%"; // How far down a tall photograph the card looks.
     img.srcset = `${base}-${small}.webp ${width}w, ${base}.webp ${full}w`;
     img.src = `${base}-${small}.webp`;
   } else {

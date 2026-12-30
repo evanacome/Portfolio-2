@@ -282,6 +282,7 @@
   }
   arrange();
   const filters=[...document.querySelectorAll(".switch button")];
+  const kinds=["All","Projects","Studies","Built work","Computation"]; // The buttons may show another language.
   const select=document.createElement("select");
   select.className="study-filter";
   select.setAttribute("aria-label","Filter the archive");
@@ -291,7 +292,7 @@
   filters.forEach((button,i)=>button.onclick=()=>{
     filters.forEach(b=>b.setAttribute("aria-pressed",String(button===b)));
     select.selectedIndex=i;
-    items.forEach((item,n)=>archive.children[n].hidden=i!==0&&!item.tags.includes(button.textContent));
+    items.forEach((item,n)=>archive.children[n].hidden=i!==0&&!item.tags.includes(kinds[i]));
     later();
   });
   let study, at, touch;

@@ -1,0 +1,23 @@
+/* The language switch in the top bar, and how Chinese text sits in the site's type. */
+@font-face {
+  font-family:"Inter Site"; src:url("assets/fonts/noto-sans-hk.woff2") format("woff2");
+  font-weight:100 900; font-display:swap; unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+.translating body {visibility:hidden}
+.language {font:inherit; font-family:"PingFang HK","Microsoft JhengHei","Noto Sans CJK HK",sans-serif; letter-spacing:0; color:inherit; background:none; border:0; padding:0; cursor:pointer; min-height:44px; min-width:44px; text-align:left}
+#tabs .language {color:#6b6b66; font-size:13px; transition:color .2s}
+.dark #tabs .language {color:#a6a6a1}
+#tabs .language:hover {color:#11110f}
+.dark #tabs .language:hover {color:#f4f4f1}
+.project-bar .language {color:#646460; margin-left:clamp(14px,1.65vw,34px)}
+.project-bar .language:hover {color:#11110f; text-decoration:underline; text-underline-offset:.3em}
+.project-bar.inverse .language {color:#d8d8d6}
+.project-bar nav {margin-left:auto}
+@media (max-width:760px) {
+  #tabs .language {font-size:15px; min-height:48px}
+}
+@media (max-width:760px) and (min-height:521px) {
+  .project-bar nav {margin-left:0}
+  .project-bar .language {position:absolute; top:0; right:clamp(14px,4.8vw,28px); margin:0; text-align:right}
+}
+[data-translated] {letter-spacing:.01em!important; text-transform:none!important; line-break:strict}

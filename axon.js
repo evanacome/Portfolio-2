@@ -122,7 +122,7 @@ const openAssembly=(()=>{
       q("#axon-state").textContent=bench.weave?.label||"Drag a timber tip";
     }else if(wrapped&&spec.kind&&!q(".model-grip").hidden){
       const tip={room:"Drag the eye point",rooms:"Drag the eye point",screen:"Drag the sun point",station:"Drag the roof point",ridge:"Drag the ridge point"};
-      q("#axon-state").textContent=tip[spec.kind];
+      q("#axon-state").textContent=spec.tip||tip[spec.kind];
     }
     if(spec.kind==="room"){
       const n=pose.visibleThrough;
@@ -374,7 +374,7 @@ const openAssembly=(()=>{
     bench?.whole?.();
     motion=null;typing=0;focus=-1;markFocus();notes.hidden=true;
     if(target===1&&state.amount===0&&spec.kind){
-      const duration={station:4700,timber:3150,ridge:4030,rooms:3800,room:3680,screen:2550}[spec.kind];
+      const duration={station:4700,timber:3150,ridge:4030,rooms:3800,room:3680,screen:2550}[spec.kind]||spec.duration;
       state.phase=0;
       motion={kind:"intro",duration,target,elapsed:0};
       if(spec.kind==="rooms"){
@@ -437,7 +437,7 @@ const openAssembly=(()=>{
   canvas.onpointerdown=e=>{
     if(!model)return;
     if(!motion&&!points.size&&bench?.pick?.(e))return;
-    const tap=!motion&&state.amount===0&&!points.size&&!e.shiftKey&&e.button===0;
+    const tap=!motion&&(state.amount===0||!!spec.pick)&&!points.size&&!e.shiftKey&&e.button===0;
     if(points.size)for(const p of points.values())p.tap=false;
     finishMotion();update();
     canvas.setPointerCapture(e.pointerId);
@@ -447,7 +447,10 @@ const openAssembly=(()=>{
   canvas.onpointerup=e=>{
     const p=points.get(e.pointerId);
     points.delete(e.pointerId);
-    if(p?.tap&&p.travel<6&&state.amount===0)spreadTo(1);
+    if(!p?.tap||p.travel>=6)return;
+    if(state.amount===0)return spreadTo(1);
+    const box=canvas.getBoundingClientRect(),id=spec.pick(pose,e.clientX-box.left,e.clientY-box.top);
+    if(id)bench.choose(spec.picked(id,values));
   };
   canvas.onpointermove=e=>{
     const old=points.get(e.pointerId);if(!old)return bench?.move?.(e);
@@ -530,6 +533,7 @@ const openAssembly=(()=>{
     dialog.classList.toggle("tower-view",!!spec.tower);
     q("#axon-book").href=work.book?work.link:projectLink(work,"page="+studies[work.slug].computation.page);
     q("#axon-book").textContent=work.book?work.linkText:"Project Book";
+    q("#axon-sheet").style.display=spec.draw?"none":"";
     q("#axon-sheet").textContent=work.book?(work.slug==="the-rise"?"Memorial book":"Room studies"):"Original drawing";
     drawing.hidden=!spec.kind;
     canvas.style.opacity=spec.kind?"0":"1";

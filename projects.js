@@ -97,7 +97,8 @@ const pageProjects = [
     wheel: {title: "Research Co-design", type: "Tiled wall and garden sculpture", context: "2026", row: "Garden Veils", more: ["Tiled wall", "archive.html#research-co-design", "In the Archive"],
       text: "Two research pieces, each grown from a script. Tiles curl away from a wall to show the color beneath them. Outside, metal pipes lean and part like a veil along a garden walk."}
   },
-  {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication"}
+  {slug: "schwarz-diamond", title: "Schwarz Diamond", type: "Form finding and fabrication",
+    links: [["#computation", "Interactive model"]]}
 ];
 
 function asset(project, index = 0, variant = "") {

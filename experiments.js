@@ -66,7 +66,7 @@ const experiment=(()=>{
     return {el,update};
   }
   function mount(dock,spec,values,change){
-    const {kind,controls}=spec,{axes:[a,b],action,options,sweep}=recipes[kind];
+    const {kind,controls}=spec,{axes:[a,b],action,options,sweep}=spec.recipe||recipes[kind];
     const initial=controls.map(c=>c[3]),sets=[["Original",initial],...options];
     dock.innerHTML='<div class="gesture"><svg class="mapper" viewBox="0 0 220 98" preserveAspectRatio="none" role="group" tabindex="0"></svg></div>'+
       '<div class="variations"><div class="gesture-title"><span>'+action+'</span><button class="sweep" type="button"></button></div><div class="recipes"></div></div><div class="tuning"></div>';
@@ -92,7 +92,7 @@ const experiment=(()=>{
     function sync(send=true){
       fields.forEach((f,i)=>f.update(values[i]));
       sets.forEach(([,set],i)=>presets.children[i].setAttribute("aria-pressed",String(values.every((n,j)=>n===set[j]))));
-      map.innerHTML=diagram(kind,values,10+200*norm(a),88-78*norm(b));
+      map.innerHTML=(spec.diagram||((...rest)=>diagram(kind,...rest)))(values,10+200*norm(a),88-78*norm(b));
       if(send)change();
     }
     function move(e){
@@ -165,8 +165,21 @@ const experiment=(()=>{
       knob.classList.toggle("west",p[0]>stage.clientWidth*.6);
       knob.querySelector("span").textContent=start?controls[a][0]+" "+values[a]+controls[a][4]+" · "+controls[b][0]+" "+values[b]+controls[b][4]:action;
     }
+    // A part chosen on the model itself: take its values, then play one of them through.
+    function choose({values:next,play:[i,from,to]}){
+      stop();
+      const begin=performance.now(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const step=now=>{
+        const t=still?1:clamp((now-begin)/1500,0,1);
+        values.splice(0,values.length,...next);
+        values[i]=Math.round(from+(to-from)*t*t*(3-2*t));
+        tick=t<1?requestAnimationFrame(step):0;
+        sync();
+      };
+      step(begin);
+    }
     stop();sync(false);
-    return {stop(){stop();knob.remove()},stopSweep:stop,locate};
+    return {stop(){stop();knob.remove()},stopSweep:stop,locate,choose};
   }
   return {mount,range};
 })();

@@ -111,7 +111,7 @@ const stories = {
     ]
   },
   "wave-station": {
-    facts: ["Charlotte, NC", "2025 to 2026", "Individual project"],
+    facts: ["Charlotte, NC", "2024 to 2026", "Individual project"],
     edges: true,
     rows: [
       {src: "above-wide", w: 2200, h: 1375, wide: "edge", alt: "Limen Station and the public lawn from above"},

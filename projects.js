@@ -17,7 +17,7 @@ const projects = [
   {
     slug: "wave-station", title: "Limen Station", type: "Charlotte Gateway Station proposal",
     galleryPlates: {4: "limen-roof"},
-    context: "Charlotte, NC · 2025 to 2026", focus: "62%",
+    context: "Charlotte, NC · 2024 to 2026", focus: "62%",
     text: "Limen Station connects Third Ward to Uptown across the rail lines at Charlotte Gateway. The hall widens over the tracks and curves around a public park where neighbors and passengers share a lawn, a stage and a place to eat.",
     views: [
       "Station entrance beneath the curved roof",

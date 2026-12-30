@@ -74,7 +74,7 @@
         [extra("mercato-9"),"A closer look","Steel plates connect the individual timber members where the column divides."]
       ]
     },
-    {name:"Limen Station", type:"Charlotte Gateway Station proposal", date:"2025 to 2026", tags:["Projects", "Computation"], page:"limen-station.html", cover:"assets/preview/wave-station-park-walk-1280.webp", ratio:1.3, focus:"42% 50%"},
+    {name:"Limen Station", type:"Charlotte Gateway Station proposal", date:"2024 to 2026", tags:["Projects", "Computation"], page:"limen-station.html", cover:"assets/preview/wave-station-park-walk-1280.webp", ratio:1.3, focus:"42% 50%"},
     {name:"Paramorphic", type:"Chemistry exhibition", date:"Fall 2025", tags:["Projects", "Built work", "Computation"], page:"paramorphic.html", cover:"assets/preview/paramorphic-motion-light-1280.webp", ratio:1.29},
     {
       type:"Study for Paramorphic", date:"Fall 2025", tags:["Studies","Computation"],

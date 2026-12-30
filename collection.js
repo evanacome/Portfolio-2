@@ -21,7 +21,7 @@ function portfolioCollection() {
     append(work, projectPages(work), i === 0 ? "Projects" : null);
   });
   sections.push({start: pages.length, label: "Contact"});
-  pages.push(front(118, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
+  pages.push(front(112, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
     {blank: true, heading: "Contact", note: "evan.acome@gmail.com"});
   return {pages, sections};
 }
@@ -46,7 +46,7 @@ function openCollection() {
   }
 
   const reader = createReader({
-    name: "Portfolio", pages, sections, numbered: 118,
+    name: "Portfolio", pages, sections, numbered: 112,
     onPage(index) {
       const {work, number} = pages[index];
       // The project's name beside the page number opens its own page.

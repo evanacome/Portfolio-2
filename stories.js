@@ -287,7 +287,7 @@ const stories = {
         {src: "step-4", w: 900, h: 719, cap: "The block becomes eight curving lanes"},
         {src: "step-5", w: 900, h: 719, cap: "The lanes lift into roofs"},
         {src: "step-6", w: 900, h: 719, cap: "Stalls and gardens fill the lanes"}]},
-      {src: "axon", w: 2400, h: 2432, wide: "tall", cap: "The roofs lift off their stone columns", alt: "Exploded axonometric of the market, with eight curved brick roofs floating above the columns, stalls, gardens, river road and Tiber"},
+      {src: "axon-4", w: 2400, h: 2432, wide: "tall", cap: "The roofs lift off their stone columns", alt: "Exploded axonometric of the market, with eight curved brick roofs floating above the columns, stalls, gardens, river road and Tiber"},
       {heading: "One open road", text: "The road stays open to the sky, so you can see from the bridge through to Via Giulia. Lanes on both sides hold the stalls. Gardens and green steps fill the ground where the roofs come down."},
       {src: "floor", w: 2600, h: 1676, wide: "l", cap: "Market floor", alt: "Plan of the market floor, with stalls under the covered lanes, gardens between them and the road curving through"},
       {src: "roofs", w: 2600, h: 1676, wide: "l", cap: "Roofs and gardens", alt: "Roof plan with eight curving brick roofs, round skylights and planted steps"},
@@ -297,7 +297,7 @@ const stories = {
         {src: "roof", w: 1800, h: 2404, cap: "Along a market lane", alt: "Flower and book stalls beneath a brick roof with round skylights, with blurred figures walking between stone columns"},
         {src: "road", w: 1800, h: 2404, cap: "On the road, toward Via Giulia", alt: "The travertine road between a tall brick roof and planted steps, with an umbrella pine and a church front behind"}]},
       {src: "doors", w: 1800, h: 1348, wide: "l", cap: "Lockers for the stalls sit inside the green steps", alt: "A wooden stable door in a brick wall beneath the end of a roof, beside a flower stall and planted beds"},
-      {src: "section", w: 3000, h: 1163, wide: "full", cap: "Looking back to the river. Red marks the steel", alt: "Section perspective through eight lanes of different heights, with people at the stalls and the neighboring buildings on both sides"},
+      {src: "section-3", w: 3000, h: 1163, wide: "full", cap: "Looking back to the river, with Trastevere and the Gianicolo behind", alt: "Section perspective through eight lanes of different heights, with people at the stalls, the neighboring buildings on both sides and the rooftops across the river behind"},
       {heading: "Steel inside the stone", text: "The first model would not have stood. The brick is now thinner, and steel rods and cables run inside the stone and squeeze it together. Shallow ground beams keep the digging above the stables. This is a student check, and an engineer would set the final sizes."},
       {set: 2, name: "two match", items: [
         {src: "structure", w: 2000, h: 2443, cap: "Roofs, frame and ground beams", alt: "Exploded axonometric of the structure, with brick roofs above, red steel inside the frame and ground beams below"},

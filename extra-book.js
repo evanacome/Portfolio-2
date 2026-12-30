@@ -3,6 +3,7 @@
 function openPortfolio(project) {
   document.title = project.title + " | Archive | Evan Acome";
   document.getElementById("reader").setAttribute("aria-label", project.title + " portfolio");
+  siteBar("Archive").classList.add("back-to-work");
   for (const link of document.querySelectorAll(".back-to-work")) {
     link.href = "archive.html#" + project.id;
   }

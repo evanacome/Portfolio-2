@@ -32,9 +32,7 @@ function openCollection() {
   document.body.classList.add("collection");
   document.title = "Full Portfolio | Evan Acome";
   byId("reader").setAttribute("aria-label", "Full portfolio");
-  document.querySelector(".book-head .signature span").textContent = "Evan Acome / Portfolio";
-  byId("book-back").textContent = "Projects";
-  byId("book-gallery").textContent = "Project Book";
+  siteBar("Full Portfolio");
   const workIndex = document.querySelector(".toc-links a");
   workIndex.href = "archive.html";
   workIndex.textContent = "Archive";
@@ -50,12 +48,14 @@ function openCollection() {
   const reader = createReader({
     name: "Portfolio", pages, sections, numbered: 96,
     onPage(index) {
-      const {work, offset, number} = pages[index];
-      byId("book-name").textContent = work?.title || "Portfolio";
-      byId("book-gallery").hidden = byId("book-model").hidden = !work;
+      const {work, number} = pages[index];
+      // The project's name beside the page number opens its own page.
+      byId("book-name").hidden = !work;
       if (work) {
-        byId("book-gallery").href = projectLink(work, "page=" + (offset + 1));
-        byId("book-model").href = projectLink(work) + "#model";
+        const link = document.createElement("a");
+        link.href = projectLink(work);
+        link.textContent = work.title;
+        byId("book-name").replaceChildren(link);
       }
       const hash = "#" + (number || pages[index+1]?.number || 1);
       if (location.hash !== hash && (index || location.hash)) history.replaceState(history.state, "", hash);

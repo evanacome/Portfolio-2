@@ -5,7 +5,7 @@
 .wheel-about .bio {border-top:0}
 .wheel-bar {
   position:fixed; z-index:6; inset:0 0 auto; height:var(--bar); padding-inline:var(--side);
-  display:flex; align-items:center; justify-content:space-between; background:#fff; letter-spacing:-.01em;
+  display:flex; align-items:center; justify-content:space-between; background:#fff; font-size:15px; line-height:1.45; letter-spacing:-.01em;
 }
 .wheel-name {display:block; line-height:1.25; color:#11110f; text-decoration:none}
 .wheel-name strong {display:block; font-size:17px; font-weight:450; letter-spacing:-.02em}

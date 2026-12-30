@@ -20,7 +20,7 @@ page = f'''<!doctype html>
   <meta name="description" content="About Evan Acome, Master of Architecture candidate at UNC Charlotte, with contact details and CV.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
-{"".join(styles)}  <link rel="stylesheet" href="about.css?v=1">
+{"".join(styles)}  <link rel="stylesheet" href="about.css?v=2">
 </head>
 <body class="wheel-about">
   <header class="wheel-bar">

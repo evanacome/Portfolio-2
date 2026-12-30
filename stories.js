@@ -279,7 +279,16 @@ const stories = {
     rows: [
       {src: "opening", w: 2200, h: 1238, wide: "l", cap: "From Ponte Mazzini. Renders finished with Higgsfield", alt: "Brick roofs edged in pale stone rising like waves between two older buildings, seen from the bridge over the Tiber"},
       {lead: "Racehorses once trained by this stretch of the Tiber. Eight brick roofs now rise and fall over market stalls, with gardens between."},
-      {heading: "Lanes from river to street", text: "The name comes from the Trigarium, the field where Rome trained its chariot horses. Stables from the age of Augustus were found just off Via Giulia, then covered again. The market’s long lanes recall both."},
+      {heading: "Rome’s racehorses", text: "Chariot horses trained on open ground by the Tiber, called the Trigarium. In 2009 archaeologists found one of the racing stables under this site. The market takes its name from the training ground and its rows from the stables."},
+      {src: "map", w: 2400, h: 724, wide: "full", cap: "Ancient places in red, over today’s city", alt: "Map of central Rome along the Tiber, with the Trigarium, the site and the Circus Maximus in red"},
+      {heading: "One lot, four times over", text: "Each time left something behind for the market. The plans of the stables and the lost houses are imagined, because no measured plan was available."},
+      {set: 2, name: "two match", items: [
+        {src: "time-1", w: 900, h: 514, cap: "Age of Augustus. Racing stables stand here", alt: "Drawing of the lot by the river with rows of stable piers and mosaic floors"},
+        {src: "time-2", w: 900, h: 514, cap: "1508. Via Giulia is cut through, and houses fill the lot", alt: "Drawing of the lot filled with blocks of houses beside the straight line of Via Giulia"}]},
+      {set: 2, name: "two match", items: [
+        {src: "time-3", w: 900, h: 514, cap: "1938. Two blocks come down for an avenue that never comes", alt: "Drawing of the lot with the outlines of the lost houses and an arrow for the unbuilt avenue"},
+        {src: "time-4", w: 900, h: 514, cap: "2009. A dig finds the stables, and they are covered again", alt: "Drawing of the empty lot with the stable remains uncovered"}]},
+      {heading: "Lanes from river to street", text: "A road from the bridge splits the lot. The ground on both sides becomes long lanes that lift into roofs and come back down as gardens."},
       {set: 3, name: "forms", items: [
         {src: "step-1", w: 900, h: 719, cap: "An empty lot slopes from river to street"},
         {src: "step-2", w: 900, h: 719, cap: "One block follows the slope"},

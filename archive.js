@@ -86,7 +86,62 @@
       cover:"assets/velare-linework.png", ratio:1.32, lab:true
     },
     {name:"Schwarz Diamond", type:"Form finding and fabrication", date:"Spring 2025", tags:["Projects", "Computation"], page:"schwarz-diamond.html", cover:"pages/scroll/schwarz-diamond/inside-1000.webp", ratio:1.6},
+    {
+      type:"Grasshopper studies", date:"Spring 2025", tags:["Studies","Computation"],
+      name:"Curves into surfaces", source:"Curves into surfaces", id:"curves-into-surfaces", ratio:.95,
+      process:"Rhino and Grasshopper · Spring 2025",
+      images:[
+        [extra("surfaces-1"),"A façade that twists","The script pulls rows of points apart along a curve. The lines between them bend with the points and become the fins of a façade."],
+        [extra("surfaces-2"),"The same façade in lines","The fins draw close and open again as they rise."],
+        [extra("surfaces-3"),"Form finding","A flat mesh lifts into layers. I dragged its corners, mirrored it and let the script smooth the edges."],
+        [extra("surfaces-4"),"Simple surfaces","Three small surfaces, each repeated and turned into a larger form."]
+      ]
+    },
+    {
+      kind:"project", id:"transportation-station", source:"Charlotte Transportation Station", name:"Charlotte Transportation Station",
+      type:"Bus station and workshop", date:"Fall 2024", tags:["Projects"], cover:extra("station-1"), ratio:1.75, focus:"50% 60%",
+      process:"South End, Charlotte · Precedent study with Erik · Fall 2024",
+      images:[
+        [extra("station-1"),"A roof of ribs","A row of tree-like supports carries the long roof over the buses, with room for offices and a workshop beside them."],
+        [extra("station-2"),"Learning from Valencia","We rebuilt one bay of Santiago Calatrava’s science museum to see how the tree, the base and the roof hold each other up."],
+        [extra("station-3"),"Across the station","The roof arches from one side to the other and leaves the floor below open for buses."],
+        [extra("station-4"),"Along the station","The bays repeat, and the roof steps up along the length of the building."],
+        [extra("station-5"),"The first shed","An earlier version, with a curved truss roof over branching columns."],
+        [extra("station-6"),"A stop at night","A small shelter that lights the place where you wait."]
+      ]
+    },
+    {
+      kind:"project", id:"perforated-tree-canopy", source:"Perforated Tree Canopy", name:"Perforated Tree Canopy",
+      type:"Computational design", date:"Fall 2024", tags:["Projects","Computation"], cover:extra("canopy-1"), ratio:1.4,
+      process:"With Razan and Navya · Fall 2024",
+      images:[
+        [extra("canopy-1"),"Under the canopy","The columns widen as they rise, until they meet the roof like the crowns of trees."],
+        [extra("canopy-3"),"The model","Light passes through the openings in the columns and catches their edges."],
+        [extra("canopy-2"),"Finding the openings","Each row changes the density of the pattern on one column, from a few cuts to a fine mesh."],
+        [extra("canopy-4"),"Putting it together","The column pattern and the overall form come together under a single curved roof."]
+      ]
+    },
     {name:"Catasta", type:"Single-room occupancy housing", date:"Spring 2024", tags:["Projects"], page:"catasta.html", cover:"assets/preview/catasta-kingston-1280.webp", ratio:0.95},
+    {
+      kind:"project", id:"spinal-house", source:"Spinal House", name:"Spinal House", type:"Guest house for the Farnsworth House", date:"Spring 2024",
+      tags:["Projects"], cover:extra("spinal-house-1"), ratio:1.44, process:"Farnsworth House site, Illinois · Spring 2024",
+      images:[
+        [extra("spinal-house-1"),"Four guests, one spine","Four rooms branch from a shared core. Horizontal boards follow movement, and vertical boards mark the places to stay still and look out."],
+        [extra("spinal-house-2"),"Four volumes","It began as one volume for each guest, joined by a spine where they gather."],
+        [extra("spinal-house-3"),"Breaking with the hill","The spine bends to follow the slope and turns the rooms toward the Farnsworth House."],
+        [extra("spinal-house-4"),"Section perspective","The stair climbs through the tall core."],
+        [extra("spinal-house-5"),"Through the entry","The rooms push outward from the center of the house."],
+        [extra("spinal-house-6"),"First floor","The plan fans open across the slope, between the trees."]
+      ]
+    },
+    {
+      type:"Hand drawing", date:"Spring 2024", tags:["Studies"],
+      name:"A bell tower by hand", source:"Bell Tower", id:"bell-tower", ratio:1.08,
+      process:"Beaux-Arts exercise in architectural history · Spring 2024",
+      images:[
+        [extra("bell-tower-1"),"One arch, many sizes","I repeated a pointed arch in the door, the window and the belfry, so the parts relate as the tower climbs."]
+      ]
+    },
     {
       kind:"project", id:"blueseum", source:"Blueseum", name:"Blueseum", type:"Blues museum", date:"Fall 2023",
       tags:["Projects"], cover:extra("blueseum-1"), ratio:1.5, focus:"45% 50%", process:"Chicago, IL · Fall 2023",
@@ -120,6 +175,15 @@
       ]
     },
     {
+      type:"Study of a house by Eileen Gray", date:"Spring 2023", tags:["Studies"],
+      name:"Reading E-1027", source:"E-1027", id:"e-1027", ratio:1.29,
+      process:"Diagrams of Eileen Gray’s house · Spring 2023",
+      images:[
+        [extra("e1027-1"),"Layers of the plan","Color separates the overlapping zones of the house. The darkest red marks its main space."],
+        [extra("e1027-2"),"The full set","Nine diagrams look at balance, enclosure, geometry and the order of the rooms."]
+      ]
+    },
+    {
       kind:"project", type:"Wire, light and shadow", date:"Fall 2022", tags:["Projects"],
       name:"Contour in wire", cover:"pages/models/handbox-frame-detail-900.webp", source:"Handbox", id:"handbox", ratio:1.36,
       process:"Wire, light and translucent panels · Fall 2022",
@@ -128,6 +192,16 @@
         [extra("handbox-2"),"The first line","The drawing follows the ridges of the knuckles and the spaces between the fingers."],
         [extra("handbox-5"),"Testing the screen","I placed translucent panels between the light and the wire to control how much of the hand was visible."],
         [extra("handbox-7"),"The lit frame","Inside the frame, the outline shifts as the light moves behind the panels."]
+      ]
+    },
+    {
+      kind:"project", id:"occupying-ground", source:"Occupying Ground", name:"Occupying Ground", type:"First-year model", date:"Fall 2022",
+      tags:["Projects"], cover:extra("occupying-ground-1"), ratio:1.3, process:"First-year studio · Fall 2022",
+      images:[
+        [extra("occupying-ground-1"),"From relief to room","My first studio model. Shallow layers of board grew into steps, walls and a roof with openings cut through it."],
+        [extra("occupying-ground-2"),"Under the roof","A small figure gives the space its scale."],
+        [extra("occupying-ground-3"),"Around the wall","Light falls along one wall and leaves the other side in shade."],
+        [extra("occupying-ground-4"),"Looking across","The levels step down between the two covered spaces."]
       ]
     }
   ];

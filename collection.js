@@ -18,10 +18,10 @@ function portfolioCollection() {
   const order = ["sana-nova", "wave-station", "velare", "catasta", "paramorphic", "water-cherry", "mercato-trigario"];
   order.forEach((slug, i) => {
     const work = projects.concat(pageProjects).find(project => project.slug === slug);
-    append(work, projectPages(work), i === 0 ? "Projects" : null);
+    append(work, projectPages(work, true), i === 0 ? "Projects" : null);
   });
   sections.push({start: pages.length, label: "Contact"});
-  pages.push(front(116, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
+  pages.push(front(114, "Contact", "Contact", "evan.acome@gmail.com", frontMatter.back),
     {blank: true, heading: "Contact", note: "evan.acome@gmail.com"});
   return {pages, sections};
 }
@@ -46,7 +46,7 @@ function openCollection() {
   }
 
   const reader = createReader({
-    name: "Portfolio", pages, sections, numbered: 116,
+    name: "Portfolio", pages, sections, numbered: 114,
     onPage(index) {
       const {work, number} = pages[index];
       // The project's name beside the page number opens its own page.

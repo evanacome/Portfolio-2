@@ -83,7 +83,7 @@ function createColumn({books, next, front = false, reader}) {
   function chapter(work) {
     const section = make("section", "chapter");
     section.id = "read-" + work.slug;
-    const {spreads, pages: sheets} = projectPages(work);
+    const {spreads, pages: sheets} = projectPages(work, front);
     spreads.forEach(({start, heading, note, figures}, i, all) => {
       const part = make("div", "part");
       part.dataset.page = start + 1;

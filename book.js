@@ -8,10 +8,11 @@ const projectCredits = {
   "water-cherry": "Case study of a house by Kengo Kuma.",
   "mercato-trigario": "First scheme with Hilleary Wray and Calla Smith. Renders finished with Higgsfield."
 };
-function projectPages(work) {
+// The Full Portfolio passes true for its own, sometimes shorter, chapter.
+function projectPages(work, inPortfolio = false) {
   const pages = [], sections = [];
   const spreads = [];
-  for (const [pair, heading, note, figures] of chapters[work.slug]) {
+  for (const [pair, heading, note, figures] of (!inPortfolio && ownChapters[work.slug]) || chapters[work.slug]) {
     sections.push({start: pages.length, label: heading});
     spreads.push({start: pages.length, heading, note, figures});
     for (const leaf of pair) {

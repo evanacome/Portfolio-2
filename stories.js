@@ -283,11 +283,11 @@ const stories = {
       {src: "map", w: 2400, h: 724, wide: "full", cap: "Ancient places in red, over today’s city", alt: "Map of central Rome along the Tiber, with the Trigarium, the site and the Circus Maximus in red"},
       {heading: "One lot, four times over", text: "Each time left something behind for the market. The plans of the stables and the lost houses are imagined, because no measured plan was available."},
       {set: 2, name: "two match", items: [
-        {src: "time-1", w: 900, h: 514, cap: "Age of Augustus. Racing stables stand here", alt: "Drawing of the lot by the river with rows of stable piers and mosaic floors"},
-        {src: "time-2", w: 900, h: 514, cap: "1508. Via Giulia is cut through, and houses fill the lot", alt: "Drawing of the lot filled with blocks of houses beside the straight line of Via Giulia"}]},
+        {src: "lot-1", w: 900, h: 514, cap: "Age of Augustus. Racing stables stand here", alt: "Drawing of the lot by the river with rows of stable piers and mosaic floors"},
+        {src: "lot-2", w: 900, h: 514, cap: "1508. Via Giulia is cut through, and houses fill the lot", alt: "Drawing of the lot filled with blocks of houses beside the straight line of Via Giulia"}]},
       {set: 2, name: "two match", items: [
-        {src: "time-3", w: 900, h: 514, cap: "1938. Two blocks come down for an avenue that never comes", alt: "Drawing of the lot with the outlines of the lost houses and an arrow for the unbuilt avenue"},
-        {src: "time-4", w: 900, h: 514, cap: "2009. A dig finds the stables, and they are covered again", alt: "Drawing of the empty lot with the stable remains uncovered"}]},
+        {src: "lot-3", w: 900, h: 514, cap: "1938. Two blocks come down for an avenue that never comes", alt: "Drawing of the lot with the outlines of the lost houses and an arrow for the unbuilt avenue"},
+        {src: "lot-4", w: 900, h: 514, cap: "2009. A dig finds the stables, and they are covered again", alt: "Drawing of the empty lot with the stable remains uncovered"}]},
       {heading: "Lanes from river to street", text: "A road from the bridge splits the lot. The ground on both sides becomes long lanes that lift into roofs and come back down as gardens."},
       {set: 3, name: "forms", items: [
         {src: "step-1", w: 900, h: 719, cap: "An empty lot slopes from river to street"},

@@ -239,7 +239,7 @@ const stories = {
       {src: "finished", w: 2200, h: 1700, wide: "l", cap: "The finished exhibit"},
       {heading: "In the schoolyard", text: "Children can gather around a demonstration or watch from the low edge of the structure."},
       {src: "elevation", w: 2039, h: 928, wide: "l", cap: "Elevation"},
-      {src: "schoolyard", w: 2200, h: 1700, wide: "l", alt: "Paramorphic in the schoolyard"}
+      {src: "front", w: 2200, h: 1700, wide: "l", cap: "Built at full scale", alt: "The built exhibit from the front, with Evan sitting on the bench"}
     ]
   },
   "water-cherry": {

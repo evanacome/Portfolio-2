@@ -119,7 +119,7 @@
     {
       kind:"project", id:"voronoi-canopy", source:"Voronoi Canopy", name:"Voronoi Canopy",
       type:"Computational design", date:"Fall 2024", tags:["Projects","Computation"], cover:extra("canopy-1"), ratio:1.4,
-      process:"With Razan and Navya · Fall 2024",
+      process:"With Razan and Navya · Fall 2024", link:"computation.html#voronoi-canopy", action:"Open the 3D model",
       images:[
         [extra("canopy-1"),"Under the canopy","The openings are Voronoi cells. The columns widen as they rise, until they meet the roof like the crowns of trees."],
         [extra("canopy-3"),"The model","Light passes through the Voronoi cells and catches their edges."],

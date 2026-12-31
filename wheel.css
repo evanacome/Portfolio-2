@@ -75,7 +75,11 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 .dark {--paper:#0c0b0e; --ink:#f4f4f1; --grey:#a6a6a1; --line:#35353a}
 .tall {--card-h:min(59svh,56vw)}
 .tall .drum {width:calc(var(--card-h) * .6); right:calc(var(--edge) + 9vw)}
-.tall .card {background:#0c0b0e}
+/* No box: black only behind the shape of the model (wheel-cut.js). */
+.tall .card {background:none}
+.tall .card::after {display:none}
+.tall .card img {filter:grayscale(var(--grey-out,0)) brightness(calc(1 - var(--veil,0))); -webkit-mask:var(--shape,none) 0 0/100% 100%; mask:var(--shape,none) 0 0/100% 100%; transition:opacity .3s}
+.tall .card:has(.moving.on) img {opacity:0; transition:opacity .1s .7s}
 .tall .credits {visibility:hidden}
 .credits {position:absolute; left:var(--edge); bottom:22px; color:var(--grey); font-size:13px}
 

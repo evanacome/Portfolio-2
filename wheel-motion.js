@@ -329,14 +329,14 @@ const bends = {
 };
 
 // The player. It lays one canvas over the front card and runs only while that card is centered.
-const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d", {alpha:false});
+const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
 canvas.className = "moving";
 let current = "", host, began = 0, spent = 0, frame = 0, fading = 0, prepared = false, cost = 0, odd = false;
 function size() {
   const scale = min(2, max(1.5, devicePixelRatio)), w = Math.round(host.clientWidth * scale), h = Math.round(w * H / W);
   if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
 }
-function paint() { ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); studies[current](ctx, spent); }
+function paint() { ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); ctx.globalCompositeOperation = "source-over"; studies[current](ctx, spent); if (window.wheelCut) wheelCut.frame(ctx, canvas); }
 function tick(now) {
   frame = 0;
   if (!current || !studies[current]) return;

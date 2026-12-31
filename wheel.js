@@ -51,7 +51,8 @@ function build(items, kind) {
   img.sizes = "(max-width:760px) 92vw, 52vw";
   if (kind === "computation") {
     img.loading = "lazy";
-    img.src = "axons/" + p.slug + "-plate.webp";
+    img.src = window.plateData?.[p.slug] || "axons/" + p.slug + "-plate.webp";
+    if (window.wheelCut) img.addEventListener("load", () => wheelCut.still(img), {once:true});
   } else if (kind === "models") {
     const [name, small, width, full, down = 50] = p.photo, base = "pages/models/" + name;
     img.loading = "lazy";

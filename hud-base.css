@@ -1,0 +1,67 @@
+/* One set of controls for every 3D model and walkthrough. This file holds what they share: the
+   font, the six project colors, the icons, and the bar, button and panel every page is built from.
+   hud.css (3D models) and walks/walk-hud.css (walkthroughs) put these on each page's own elements.
+
+   A new page can use the parts directly:
+     <html data-hud="catasta">                       picks the color
+     <div class="hud-bar">                           a bar that holds buttons
+       <button aria-pressed="true">Whole</button>    the chosen one fills with the project's color
+       <hr><label>Spacing <input type="range"></label>
+     </div>
+     <section class="hud-panel">                     a menu or a card */
+@font-face {
+  font-family:"Inter Site"; src:url("assets/fonts/inter-4.woff2") format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+}
+
+/* ---------- The only thing that changes from project to project.
+   a the color, k the same color deep enough for text, n its light version for night. */
+html[data-hud=sana-nova] body    {--a:#03808a; --k:#0f3f44; --n:#7fd6d4}
+html[data-hud=wave-station] body {--a:#2f7d4c; --k:#183a26; --n:#92d6a8}
+html[data-hud=velare] body       {--a:#7c1f3f; --k:#451325; --n:#eba3b8}
+html[data-hud=catasta] body      {--a:#d12a50; --k:#5a1226; --n:#ff97ad}
+html[data-hud=paramorphic] body  {--a:#4a4fb3; --k:#25285a; --n:#b0b4fb}
+html[data-hud=water-cherry] body {--a:#4a6b8a; --k:#1e3245; --n:#a9c8e6}
+
+/* ---------- Everything below is the same everywhere. */
+html[data-hud] body {
+  --p:#fffffff2; --on:#fff; --w:color-mix(in srgb,var(--a) 11%,#fff); --l:color-mix(in srgb,var(--k) 15%,transparent);
+  --r:12px; --in:8px; --edge:clamp(16px,2.5vw,44px); --bar:48px; --foot:max(var(--edge),env(safe-area-inset-bottom)); --above:calc(var(--foot) + var(--bar) + 10px);
+  --lift:0 1px 2px #0000000f,0 8px 26px -12px #00000047;
+  --type:"Inter Site","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-family:var(--type); font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+  --i-scene:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21V12M5 16a4 4 0 0 1-1-7 5 5 0 1 1 10 0 4 4 0 0 1-1 7M17 20v-4m.6-10c2.3.7 2.5 2.9 2.4 4.1 3.7 2.7 2 6-1.1 6.5M3 21h18'/%3E%3C/svg%3E");
+  --i-grid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E");
+  --i-pan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3'/%3E%3C/svg%3E");
+  --i-minus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 12h16'/%3E%3C/svg%3E");
+  --i-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M4 12h16M12 4v16'/%3E%3C/svg%3E");
+  --i-cube:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10'/%3E%3C/svg%3E");
+  --i-cut:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5'/%3E%3C/svg%3E");
+  --i-pin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M12 22s7-7.2 7-12.5a7 7 0 1 0-14 0C5 14.8 12 22 12 22z'/%3E%3Ccircle cx='12' cy='9.5' r='2.5'/%3E%3C/svg%3E");
+  --i-help:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.3'/%3E%3Cpath d='M9.3 9.5a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1-1.3 2M12 17v.1'/%3E%3C/svg%3E");
+  --i-full:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5'/%3E%3C/svg%3E");
+  --i-plan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16'/%3E%3C/svg%3E");
+  --i-set:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 7h10m6 0h2M3 17h2m6 0h10'/%3E%3Ccircle cx='16' cy='7' r='2.8'/%3E%3Ccircle cx='8' cy='17' r='2.8'/%3E%3C/svg%3E");
+  --i-sun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'/%3E%3C/svg%3E");
+}
+/* Night: the same bars, dark. */
+html[data-hud] body:is(.bluehour,.night,.dark) {
+  --a:var(--n); --k:#f1f4f6; --p:color-mix(in srgb,color-mix(in srgb,var(--n) 13%,#10141a) 94%,transparent); --w:color-mix(in srgb,var(--n) 24%,#161b22); --l:#ffffff2b; --on:#10141a;
+}
+
+/* The parts, ready to use in a new page. */
+.hud-bar,.hud-panel {background:var(--p); color:var(--k); border-radius:var(--r); box-shadow:var(--lift); font:400 14px/1.35 var(--type)}
+.hud-bar,.hud-bar *,.hud-panel {box-sizing:border-box}
+.hud-bar {display:flex; align-items:center; gap:2px; min-height:var(--bar); padding:4px; white-space:nowrap}
+.hud-bar hr {width:1px; height:20px; margin:0 5px; border:0; background:var(--l)}
+.hud-bar label {display:flex; align-items:center; gap:12px; padding:0 12px}
+.hud-bar button {height:40px; min-width:40px; padding:0 14px; border:0; border-radius:var(--in); background:none; color:inherit; font:inherit; cursor:pointer}
+.hud-bar button:hover {background:var(--w)}
+.hud-bar button:is([aria-pressed=true],[aria-expanded=true]) {background:var(--a); color:var(--on)}
+.hud-bar :is(button,input):focus-visible {outline:2px solid var(--a); outline-offset:2px}
+.hud-bar input[type=range] {appearance:none; width:120px; height:22px; margin:0; background:none; cursor:pointer}
+.hud-bar input[type=range]::-webkit-slider-runnable-track {height:2px; border-radius:2px; background:color-mix(in srgb,var(--k) 30%,transparent)}
+.hud-bar input[type=range]::-webkit-slider-thumb {appearance:none; width:14px; height:14px; margin-top:-6px; border-radius:50%; background:var(--a)}
+.hud-bar input[type=range]::-moz-range-track {height:2px; background:color-mix(in srgb,var(--k) 30%,transparent)}
+.hud-bar input[type=range]::-moz-range-thumb {width:14px; height:14px; border:0; border-radius:50%; background:var(--a)}
+.hud-panel {width:264px; padding:10px}

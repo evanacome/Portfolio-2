@@ -4,7 +4,7 @@
   const script=document.currentScript,{model,title,kind="model"}=script.dataset;
   const base=new URL("arrive/",script.src).href,walk=kind==="walk",version="?v=2";
   // The line that fills takes the project's color, the same one its controls use.
-  const color={"sana-nova":"#03808a","wave-station":"#2467c9",velare:"#8d2746",catasta:"#c4305c",paramorphic:"#a9691f","water-cherry":"#262423"}[model]||"#141413";
+  const color={"sana-nova":"#03808a","wave-station":"#2f7d4c",velare:"#7c1f3f",catasta:"#d12a50",paramorphic:"#4a4fb3","water-cherry":"#4a6b8a"}[model]||"#141413";
   // The site's own font, so the title is light on every computer.
   try{const face=new FontFace("Inter Site","url("+new URL("assets/fonts/inter-4.woff2",script.src).href+")",{weight:"100 900",display:"swap"});document.fonts.add(face);face.load().catch(()=>{})}catch{}
   const host=document.createElement("div");

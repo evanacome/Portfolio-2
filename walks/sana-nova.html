@@ -171,7 +171,7 @@ dialog{padding:18px}dialog header{margin-bottom:12px}#guide{gap:12px;grid-templa
  #notes p{font-size:13px;margin-top:10px}#plate{height:56vh}
 }
 
-</style><link rel="stylesheet" href="walk-hud.css?v=1"></head><body>
+</style><link rel="stylesheet" href="../hud-base.css?v=1"><link rel="stylesheet" href="walk-hud.css?v=2"></head><body>
 <canvas id="stage" tabindex="0" aria-label="Sana Nova, first-person view. Use W A S D to move and drag to look. Press M for the plan or H for help."></canvas>
 <div id="hud">
 <output id="meter" aria-live="off" hidden></output>
@@ -182,10 +182,10 @@ dialog{padding:18px}dialog header{margin-bottom:12px}#guide{gap:12px;grid-templa
 <div id="actions" class="glass">
 <button id="sun" class="round" title="Day or night (N)" aria-label="Day or night"></button><i></i>
 <button class="round" id="openBook" title="Field notes (I)" aria-label="Open field notes" data-icon="book"></button>
-<button class="round" id="sound" aria-pressed="false" title="Sound (F)" aria-label="Sound" data-icon="mute"></button>
 <button class="round" id="full" title="Fullscreen" aria-label="Fullscreen" data-icon="full"></button>
 <button class="round" id="how" title="Controls (H)" aria-label="Controls" data-icon="help"></button>
 </div>
+<button class="glass round" id="sound" aria-pressed="false" title="Sound (F)" aria-label="Sound" data-icon="mute"></button>
 <div id="hint" class="glass desktop-copy"><span><kbd>W A S D</kbd> Walk</span><span data-icon="mouse">Drag to look</span><span><kbd>M</kbd> Walk plan</span><span data-icon="talk">Approach a waving figure</span></div>
 <div id="routebar" class="glass" hidden><div><strong id="destination"></strong><span id="metres"></span></div><button id="advance" title="Walk or pause · Space">Walk</button><button id="cancelroute" data-icon="close" aria-label="End directions"></button></div>
 <button id="engage" hidden><kbd>X</kbd><span id="engageName"></span></button>
@@ -250,7 +250,7 @@ dialog{padding:18px}dialog header{margin-bottom:12px}#guide{gap:12px;grid-templa
 <footer><button id="home" data-icon="back">Return to entry</button><button data-close class="primary">Resume walk</button></footer></dialog>
 <dialog id="visit" aria-labelledby="visitTitle"><header><h2 id="visitTitle"></h2><button data-icon="close" class="close round" data-close aria-label="Close"></button></header><div id="choices"></div><p id="visitDetail"></p><button class="primary" data-close>Resume walk</button></dialog>
 <section id="loading"><h1>Sana <span>Nova</span></h1><div id="progress"></div><p id="status">Preparing the garden and interiors…</p></section>
-<script src="../model-loading.js?v=69" data-model="sana-nova" data-title="Sana Nova" data-kind="walk"></script>
+<script src="../model-loading.js?v=70" data-model="sana-nova" data-title="Sana Nova" data-kind="walk"></script>
 <!-- Sana Nova   /   Field notes
 ACE Studio   /   Evan Acome, Alex Montgomery and Carly Ly-Hang
 Project imagery from the BSI booklet, expanded BSI drawings, ACE Interim and final graphics. See README.md for page references.

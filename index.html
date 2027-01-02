@@ -13,7 +13,8 @@
       if (name === "about" || name === "contact") return location.replace("about.html");
       if (/^(cv|award-.+|.+-title)$/.test(name)) return location.replace("about.html" + hash);
       if (/^(computations|computation-heading|live-study|study-.+)$/.test(name)) history.replaceState(null, "", "#computation");
-      else if (/^(top|catalog|projects)(-.+)?$/.test(name)) history.replaceState(null, "", location.pathname);
+      else if (name === "top") history.replaceState(null, "", location.pathname);
+      else if (/^(catalog(-.+)?|projects-.+)$/.test(name)) history.replaceState(null, "", "#projects");
     })();
   </script>
   <script>
@@ -33,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="wheel.css?v=6">
+  <link rel="stylesheet" href="wheel.css?v=7">
   <script defer src="projects.js?v=120"></script>
   <script defer src="wheel-cut.js?v=1"></script>
   <script defer src="wheel-motion.js?v=2"></script>
@@ -44,17 +45,18 @@
   <script defer src="mercato-study.js?v=1"></script>
   <script defer src="wheel-motion-mercato-palinsesto.js?v=1"></script>
   <script defer src="cover-pen.js?v=74"></script>
-  <script defer src="wheel.js?v=19"></script>
+  <script defer src="wheel.js?v=20"></script>
   <script src="lang.js?v=5"></script>
   <link rel="stylesheet" href="lang.css?v=3">
 </head>
-<body>
+<body class="home">
+  <script>if (location.hash.length > 1) document.body.classList.remove("home");</script>
   <svg class="cover-drawing" aria-hidden="true" focusable="false" viewBox="0 0 1584 1224" preserveAspectRatio="xMinYMid slice"></svg>
   <header>
     <a class="brand" href="#"><h1>Evan Acome</h1><span>Architecture &amp; Computation</span></a>
     <button id="menu" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
     <nav id="tabs" aria-label="Main">
-      <a href="#projects" data-wheel="projects" aria-current="page">Projects</a>
+      <a href="#projects" data-wheel="projects">Projects</a>
       <a href="#computation" data-wheel="computation">Computation</a>
       <a href="#physical-models" data-wheel="models">Models</a>
       <a href="archive.html">Archive</a>
@@ -62,6 +64,26 @@
       <a href="project.html?work=all">Full Portfolio</a>
     </nav>
   </header>
+
+  <!-- The first page: a greeting and four ways in. Each picture grows into the wheel it opens (wheel.js). -->
+  <section id="hello" aria-labelledby="hello-name">
+    <div class="hello-text">
+      <h2 id="hello-name" tabindex="-1">Hi, my name is Evan.</h2>
+      <p>I design between logic and story. I’m a Master of Architecture candidate at UNC Charlotte and an architectural intern at Cline Design Associates.</p>
+    </div>
+    <!-- The same three photographs as on the About page. -->
+    <div class="me">
+      <img src="assets/evan-studio.webp" alt="Evan Acome beside a model and architectural drawings" width="896" height="1120">
+      <img src="assets/evan-acome.jpeg?v=46" alt="Evan in a black jacket and scarf" width="216" height="252">
+      <img src="assets/evan-storrs.webp" alt="Evan at the Storrs sign for the David R. Ravin School of Architecture" width="800" height="600">
+    </div>
+    <ul id="ways">
+      <li><a href="#projects" data-way="projects" data-first="sana-nova"><span class="thumb"><span class="still"><img src="assets/preview/sana-nova-light-1280.webp" alt=""></span></span><strong>Projects</strong></a></li>
+      <li><a href="#computation" data-way="computation" data-first="wave-station"><span class="thumb drawn"><span class="still"><img src="axons/wave-station-plate.webp" alt=""></span></span><strong>Computation</strong></a></li>
+      <li><a href="#physical-models" data-way="models" data-first="paramorphic"><span class="thumb"><span class="still"><img src="pages/models/paramorphic-net-detail-900.webp" alt=""></span></span><strong>Models</strong></a></li>
+      <li><a href="project.html?work=all"><span class="thumb book"><span class="still"><img src="pages/book/01.webp" alt=""></span></span><strong>Full Portfolio</strong></a></li>
+    </ul>
+  </section>
 
   <main id="wheel" aria-label="Projects">
     <div class="drum" id="pictures" aria-hidden="true"></div>
@@ -73,8 +95,8 @@
       <a id="front-study" hidden>Open study</a>
     </div>
     <p class="credits">M.Arch candidate at UNC Charlotte<br>Architectural intern at Cline Design Associates</p>
-    <button type="button" id="motion">Play motion</button>
   </main>
+  <button type="button" id="motion">Play motion</button>
 
   <section id="opened" aria-labelledby="opened-name" hidden>
     <div class="opened-text">

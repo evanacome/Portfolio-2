@@ -27,7 +27,7 @@ const modelList = [
   {slug:"cardboard-confessional", title:"Cardboard Confessional", type:"With Jack, Andrew, Lysander and Winni, Fall 2023", photo:["cardboard-confessional-booth-inside", 900, 679, 1357, 42]},
   {slug:"handbox", title:"Handbox", type:"First-year studio, Fall 2022", photo:["handbox-side", 900, 900, 1800, 87]}
 ];
-const hashes = {projects:"", computation:"#computation", models:"#physical-models"};
+const hashes = {projects:"#projects", computation:"#computation", models:"#physical-models"};
 const modelLink = m => (document.documentElement.dataset.site || "") + "physical-models.html#" + m.slug;
 const studyLink = s => s.link?.startsWith("https:") ? s.link : (document.documentElement.dataset.site || "") +
   (s.link ? s.link : computed[s.slug] ? projectPage(s.slug) + "#computation" : "computation.html#" + s.slug);
@@ -93,6 +93,7 @@ let deck = decks.projects, {cards, labels} = deck, count = list.length;
 
 // "place" is where the wheel is, "goal" where it is heading. One whole step is one project.
 let place = calm.matches ? 0 : -1, goal = 0, shown = -1, running = 0, last = 0, isOpen = false;
+let home = document.body.classList.contains("home"); // The greeting is on screen and the wheels wait behind it.
 const angle = 37;
 let radius = 0, nameRadius = 0, noteRoom = 0;
 
@@ -150,6 +151,7 @@ function draw() {
 
 // The computation drawing in the middle moves. The others hold still in black and white.
 function move() {
+  if (home) return greet();
   const settled = Math.abs(place - Math.round(place)) < .015 && Math.abs(goal - place) < .03;
   if (deck.kind === "computation" && settled && !calm.matches && !wheel.classList.contains("swapping")) wheelMotion.play(cards[shown], deck.items[shown].slug);
   else wheelMotion.stop();
@@ -180,7 +182,7 @@ function rollTo(i) {
 // A mouse wheel moves one project per click. A trackpad turns the wheel freely, then it settles.
 let rest = 0, lastWheel = 0, settle;
 window.addEventListener("wheel", event => {
-  if (isOpen || event.ctrlKey) return;
+  if (home || isOpen || event.ctrlKey) return;
   event.preventDefault();
   const delta = (Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * (event.deltaMode ? 33 : 1);
   const gap = event.timeStamp - lastWheel;
@@ -250,10 +252,79 @@ $("front-study").addEventListener("click", () => {
 // The front picture opens its project, its working drawing, or its model's photographs.
 function enter(i) { if (deck.kind === "projects") open(i); else if (deck.items[i].link !== "") $("front-study").click(); }
 
+// The greeting. Its computation drawing moves too.
+const hello = $("hello"), ways = [...document.querySelectorAll("[data-way]")];
+function greet() {
+  const still = document.querySelector("#ways .drawn .still");
+  if (calm.matches) wheelMotion.stop(); else wheelMotion.play(still, "wave-station");
+}
+document.querySelector("#ways .drawn img").addEventListener("load", () => { if (home) greet(); });
+function mark(kind) {
+  document.querySelectorAll("[data-wheel]").forEach(a => a.dataset.wheel === kind ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+// Leaving the greeting: the picture that was clicked grows into the front of its wheel.
+let flying;
+function depart(kind, way) {
+  const slug = way?.dataset.first, from = way && box(way.querySelector(".thumb"));
+  home = false;
+  wheelMotion.stop();
+  if (slug) decks[kind].place = decks[kind].items.findIndex(p => p.slug === slug);
+  cancelAnimationFrame(running);
+  running = 0;
+  deck = decks[kind];
+  document.body.classList.toggle("dark", kind === "computation");
+  document.body.classList.remove("home");
+  mark(kind);
+  use(0);
+  if (!way || calm.matches) return;
+  const copy = way.querySelector(".thumb").cloneNode(true), to = box(cards[mod(goal)]);
+  const picture = copy.querySelector("img"), real = cards[mod(goal)].firstElementChild;
+  copy.querySelector("canvas")?.remove();
+  copy.classList.add("flying");
+  document.body.append(copy);
+  const landing = cards[mod(goal)];
+  landing.classList.add("waiting"); // Only one copy of the picture shows at a time.
+  flying?.remove();
+  flying = copy;
+  // The crop slides along with the frame, so nothing jumps when the wheel takes over.
+  if (kind !== "computation") picture.animate([{objectPosition:getComputedStyle(picture).objectPosition}, {objectPosition:getComputedStyle(real).objectPosition}], {...slow, fill:"both"});
+  const trip = copy.animate([from, to], {...slow, fill:"both"});
+  Promise.race([trip.finished.catch(() => {}), new Promise(done => setTimeout(done, slow.duration + 200))])
+    .then(() => real.decode().catch(() => {})).then(() => { landing.classList.remove("waiting"); copy.remove(); move(); });
+}
+function goHome(write = true) {
+  if (isOpen) close(true);
+  if (home) return;
+  clearTimeout(settle);
+  clearTimeout(swapping);
+  wheel.classList.remove("swapping");
+  flying?.remove();
+  goal = place = rest = Math.round(goal);
+  deck.place = goal;
+  draw();
+  wheelMotion.stop();
+  home = true;
+  document.body.classList.remove("dark", "tall");
+  document.body.classList.add("home");
+  mark();
+  if (write && !framed) try { history.pushState({}, "", location.pathname + location.search); } catch {}
+  hello.scrollTop = 0;
+  $("hello-name").focus({preventScroll:true});
+  setTimeout(() => { if (home) greet(); }, 340); // After the wheel's own drawing has stopped.
+}
+ways.forEach(way => way.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  depart(way.dataset.way, way);
+  remember(way.dataset.way);
+});
+function remember(kind) { if (!framed) try { history.pushState({deck:kind}, "", hashes[kind]); } catch {} }
+
 // The tabs swap one wheel for another. The page turns black for computation, as it does on the site.
 let swapping = 0;
 function swap(kind, write = true) {
   if (isOpen) close(true);
+  if (home) { depart(kind); if (write) remember(kind); return; }
   if (deck.kind === kind) return;
   clearTimeout(settle);
   cancelAnimationFrame(running);
@@ -261,29 +332,31 @@ function swap(kind, write = true) {
   deck.place = Math.round(goal);
   deck = decks[kind];
   document.body.classList.toggle("dark", kind === "computation");
-  document.querySelectorAll("[data-wheel]").forEach(a => a.dataset.wheel === kind ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  if (write && !framed) try { history.pushState({deck:kind}, "", hashes[kind] || location.pathname + location.search); } catch {}
-  wheel.setAttribute("aria-label", {projects:"Projects", computation:"Computation", models:"Physical models"}[kind]);
-  const change = () => {
+  mark(kind);
+  if (write) remember(kind);
+  wheelMotion.stop();
+  clearTimeout(swapping);
+  if (calm.matches) return use(0);
+  wheel.classList.add("swapping");
+  swapping = setTimeout(use, 380, .8);
+}
+// Puts the chosen wheel on screen, rolling in from "roll" steps away.
+function use(roll) {
+    const kind = deck.kind;
+    wheel.setAttribute("aria-label", {projects:"Projects", computation:"Computation", models:"Physical models"}[kind]);
     document.body.classList.toggle("tall", kind === "computation");
     for (const one of Object.values(decks)) one.groups.forEach(g => g.hidden = one !== deck);
     ({cards, labels} = deck);
     count = cards.length;
     shown = -1;
     goal = rest = deck.place;
-    place = calm.matches ? goal : goal - .8;
+    place = calm.matches ? goal : goal - roll;
     $("front-open").hidden = kind !== "projects";
     $("front-study").hidden = kind === "projects";
     measure();
     go(goal);
     wheel.classList.remove("swapping");
     if (kind === "computation" && !calm.matches) wheelMotion.prepare();
-  };
-  wheelMotion.stop();
-  clearTimeout(swapping);
-  if (calm.matches) return change();
-  wheel.classList.add("swapping");
-  swapping = setTimeout(change, 380);
 }
 document.querySelectorAll("[data-wheel]").forEach(a => a.onclick = event => {
   event.preventDefault();
@@ -292,7 +365,7 @@ document.querySelectorAll("[data-wheel]").forEach(a => a.onclick = event => {
 });
 $("front-open").onclick = () => open(shown);
 window.addEventListener("keydown", event => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (home || event.altKey || event.metaKey || event.ctrlKey) return;
   if (isOpen) { if (event.key === "Escape") leave(); return; }
   const by = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1}[event.key];
   if (!by) return;
@@ -464,11 +537,12 @@ async function close(quick) {
 // "All projects" closes the project itself and never waits for the browser's history,
 // which some frames ignore.
 function leave() {
-  if (!framed) try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  if (!framed) try { history.replaceState(null, "", "#projects"); } catch {}
   close();
 }
 $("back").onclick = leave;
 function follow() {
+  if (location.hash.length < 2) return goHome(false);
   if (location.hash === hashes.computation) return swap("computation", false);
   if (location.hash === hashes.models) return swap("models", false);
   const model = modelList.findIndex(m => "#model-" + m.slug === location.hash);
@@ -482,7 +556,7 @@ function follow() {
   if (i < 0) close(); else open(i, false);
 }
 if (!framed) window.addEventListener("popstate", follow);
-document.querySelector(".brand").onclick = event => { event.preventDefault(); if (isOpen) leave(); else swap("projects"); };
+document.querySelector(".brand").onclick = event => { event.preventDefault(); goHome(); };
 
 // Reduce Motion on the device holds the page still. This button lets the visitor play it anyway.
 const player = $("motion");
@@ -511,8 +585,10 @@ window.addEventListener("load", () => setTimeout(() => { [decks.computation, dec
 window.addEventListener("resize", () => { measure(); wheelMotion.resize(); });
 measure();
 document.fonts?.ready.then(measure);
-if (framed) document.querySelectorAll("nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+if (!home && !/^#(computation|physical-models|model-)/.test(location.hash)) mark("projects");
+if (framed) document.querySelectorAll("#ways a:not([data-way]), nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
 else if (/^#(computation|physical-models|model-.+)$/.test(location.hash)) { goal = 0; follow(); if (deck.kind === "projects") go(0); }
+else if (home) { place = goal; draw(); }
 else cards[0].firstElementChild.decode().catch(() => {}).then(() => go(goal));
 }

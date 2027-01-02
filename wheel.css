@@ -39,24 +39,25 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 
 /* The greeting and its four ways in. */
 #hello {
-  /* Two blocks of the same size, one each side of the middle: the words and ways in, and the photographs. */
-  --half:min(42vw,86svh);
-  position:fixed; z-index:2; inset:var(--bar) 0 0; padding:16px var(--edge) calc(var(--bar) * .6); overflow-y:auto;
-  display:grid; grid-template:auto auto/var(--half) var(--half); justify-content:space-between; align-content:safe center; opacity:0; visibility:hidden; transition:opacity .4s, visibility 0s .4s;
+  /* The words and small photographs share the top. The four ways in take the rest. */
+  --photos:min(25svh,15vw);
+  position:fixed; z-index:2; inset:var(--bar) 0 0; padding:clamp(10px,2.6svh,32px) var(--edge) clamp(20px,4.4svh,52px); overflow-y:auto;
+  display:grid; grid-template:auto minmax(200px,1fr)/minmax(0,1fr) auto; gap:clamp(26px,6svh,72px) 40px; opacity:0; visibility:hidden; transition:opacity .4s, visibility 0s .4s;
 }
 .home #hello {opacity:1; visibility:visible; transition:opacity .6s .1s}
 .home #wheel {opacity:0; visibility:hidden; pointer-events:none}
-#hello h2 {font-size:calc(var(--half) * .112); font-weight:300; letter-spacing:-.04em; line-height:1; margin:-.14em 0 0 -.05em}
+.hello-text {align-self:center}
+#hello h2 {font-size:min(4.7vw,9svh,92px); font-weight:300; letter-spacing:-.04em; line-height:1; margin-left:-.05em}
 .hello-text p {max-width:46ch; margin-top:clamp(10px,2.2svh,22px); font-size:clamp(16px,1.15vw,20px); line-height:1.55; color:var(--grey)}
-.me {grid-area:1/2/3/3; position:relative; width:100%; aspect-ratio:5/4}
+.me {position:relative; height:var(--photos); aspect-ratio:5/4}
 .me img {position:absolute; height:auto; filter:grayscale(1)}
 .me img:nth-child(1) {width:64%; left:15%; top:0}
 .me img:nth-child(2) {width:30%; left:0; top:7%}
 .me img:nth-child(3) {width:42%; right:0; bottom:4%}
-.me img:not(:first-child) {outline:clamp(2px,.22vw,4px) solid var(--paper)}
-#ways {grid-area:2/1; align-self:end; list-style:none; padding:24px 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.5vw,28px)}
-#ways a {display:block}
-.thumb {position:relative; display:block; aspect-ratio:4/5; overflow:hidden; background:#f1f1ee; transition:filter .5s}
+.me img:not(:first-child) {outline:2px solid var(--paper)}
+#ways {grid-column:1/-1; list-style:none; padding:0; display:grid; grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr)); gap:clamp(14px,2.2vw,44px)}
+#ways a {height:100%; display:flex; flex-direction:column}
+.thumb {position:relative; flex:1; min-height:0; overflow:hidden; background:#f1f1ee; transition:filter .5s}
 .thumb .still {position:absolute; inset:0}
 .thumb img {width:100%; height:100%; object-fit:cover; display:block}
 .thumb.drawn {background:#0c0b0e}
@@ -66,10 +67,10 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 .thumb .moving {position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .3s}
 .thumb .moving.on {opacity:1; transition-duration:.7s}
 .thumb.drawn:has(.moving.on) img {opacity:0; transition:opacity .1s .7s}
-.thumb.book img {object-position:0 50%}
+.thumb.book img {object-position:9% 50%}
 .thumb.book::after {content:""; position:absolute; inset:0; border:1px solid var(--line)}
 .thumb.flying {position:fixed; z-index:5; pointer-events:none}
-#ways strong {display:block; margin-top:10px; font-size:clamp(14px,1.15vw,20px); font-weight:350; letter-spacing:-.025em; line-height:1}
+#ways strong {margin-top:12px; font-size:clamp(18px,1.6vw,28px); font-weight:300; letter-spacing:-.035em; line-height:1.15}
 /* As on the wheel, the one you are on keeps its color and the others drain to black and white. */
 .thumb::before {content:""; position:absolute; z-index:1; inset:0; background:var(--paper); opacity:0; transition:opacity .5s}
 @media (hover:hover) {
@@ -78,16 +79,19 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 }
 #ways:has(a:focus-visible) a:not(:focus-visible) .thumb {filter:grayscale(1)}
 .card.waiting {opacity:0}
-/* Upright tablets and phones: one column, with the ways two by two on phones. */
-@media (max-width:760px), (max-width:1100px) and (orientation:portrait) {
-  #hello {grid-template:none/minmax(0,600px); justify-content:center; align-content:start; padding-top:12px; padding-bottom:36px}
-  #hello :is(.hello-text,.me,#ways) {grid-area:auto}
-  #hello h2 {font-size:min(10vw,68px); margin-top:0}
-  .me {margin-top:30px}
-  #ways {padding-top:34px}
+/* Upright tablets and phones: the four ways two by two. */
+@media (max-width:1100px) and (orientation:portrait) {
+  #hello {--photos:min(25vw,210px); gap:5svh 28px}
+  #ways {grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr)); gap:26px 24px}
 }
-@media (max-width:760px) {#ways {grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 20px} #ways strong {font-size:17px}}
-@media (min-width:761px) and (max-width:1100px) and (orientation:portrait) {#hello {padding-top:5svh} .me {margin-top:48px} #ways {padding-top:56px}}
+@media (max-width:760px) {
+  #hello {--photos:33vw; grid-template:auto auto minmax(440px,1fr)/minmax(0,1fr) auto; gap:20px 18px; padding-block:10px 24px}
+  .hello-text {display:contents}
+  #hello h2 {grid-column:1/-1; font-size:10vw}
+  .hello-text p {align-self:center; margin:0; font-size:14px; line-height:1.45}
+  #ways {grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr)); gap:20px 14px; margin-top:8px}
+  #ways strong {margin-top:8px}
+}
 
 /* The wheel */
 #wheel {

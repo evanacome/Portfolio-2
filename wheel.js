@@ -172,11 +172,33 @@ function go(to, byHand) {
   if (calm.matches && !byHand) { place = goal = Math.round(goal); draw(); return; }
   if (!running) { last = performance.now(); running = requestAnimationFrame(tick); }
 }
-function step(by) { document.body.classList.add("turned"); go(Math.round(goal) + by); }
+function step(by) { scrolled(); go(Math.round(goal) + by); }
 function rollTo(i) {
-  document.body.classList.add("turned");
+  scrolled();
   const base = Math.round(goal);
   go(base + mod(i - base + count / 2) - count / 2);
+}
+
+// "Scroll" stands beside the front picture when someone first arrives on a wheel. It leaves as soon as they
+// turn that wheel, or after a while, and doesn't come back once they have turned it.
+const cue = $("cue"), turned = new Set();
+try { if (!framed) (sessionStorage.getItem("turned") || "").split(" ").forEach(kind => turned.add(kind)); } catch {}
+let cueing = 0;
+function invite(wait) {
+  clearTimeout(cueing);
+  cue.classList.remove("shown");
+  if (turned.has(deck.kind)) return;
+  cueing = setTimeout(() => {
+    cue.classList.add("shown");
+    cueing = setTimeout(() => cue.classList.remove("shown"), 12000);
+  }, wait);
+}
+function scrolled() {
+  clearTimeout(cueing);
+  cue.classList.remove("shown");
+  if (turned.has(deck.kind)) return;
+  turned.add(deck.kind);
+  try { if (!framed) sessionStorage.setItem("turned", [...turned].join(" ").trim()); } catch {}
 }
 
 // A mouse wheel moves one project per click. A trackpad turns the wheel freely, then it settles.
@@ -198,7 +220,7 @@ window.addEventListener("wheel", event => {
   drift(Math.max(-90, Math.min(90, delta)) / 560);
 }, {passive:false});
 function drift(by) {
-  document.body.classList.add("turned");
+  scrolled();
   go(goal + by);
   clearTimeout(settle);
   settle = setTimeout(land, 140);
@@ -223,7 +245,7 @@ window.addEventListener("pointermove", event => {
   const travel = grip.y - event.clientY;
   if (Math.abs(travel) > 6) dragged = true;
   if (!dragged) return;
-  document.body.classList.add("turned");
+  scrolled();
   const dt = Math.max(1, event.timeStamp - grip.t);
   grip.speed = .7 * (grip.at - event.clientY) / dt + .3 * grip.speed;
   grip.t = event.timeStamp;
@@ -304,6 +326,8 @@ function goHome(write = true) {
   draw();
   wheelMotion.stop();
   home = true;
+  clearTimeout(cueing);
+  cue.classList.remove("shown");
   document.body.classList.remove("dark", "tall");
   document.body.classList.add("home");
   mark();
@@ -357,6 +381,7 @@ function use(roll) {
     go(goal);
     wheel.classList.remove("swapping");
     if (kind === "computation" && !calm.matches) wheelMotion.prepare();
+    invite(1000); // Once the wheel has settled.
 }
 document.querySelectorAll("[data-wheel]").forEach(a => a.onclick = event => {
   event.preventDefault();
@@ -585,7 +610,7 @@ window.addEventListener("load", () => setTimeout(() => { [decks.computation, dec
 window.addEventListener("resize", () => { measure(); wheelMotion.resize(); });
 measure();
 document.fonts?.ready.then(measure);
-if (!home && !/^#(computation|physical-models|model-)/.test(location.hash)) mark("projects");
+if (!home && !/^#(computation|physical-models|model-)/.test(location.hash)) { mark("projects"); invite(1600); }
 if (framed) document.querySelectorAll("#ways a:not([data-way]), nav a:not([data-wheel],[data-own]), #front-study").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 if (!framed && order.includes(location.hash.slice(1))) { place = goal = order.indexOf(location.hash.slice(1)); follow(); }
 else if (/^#(computation|physical-models|model-.+)$/.test(location.hash)) { goal = 0; follow(); if (deck.kind === "projects") go(0); }

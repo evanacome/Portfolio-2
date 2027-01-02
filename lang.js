@@ -6,12 +6,12 @@
 (() => {
   const languages = {
     en: {name: "English"},
-    "zh-HK": {name: "中文", file: "zh-HK.js?v=3"},
-    fr: {name: "Français", file: "fr.js?v=3"},
-    it: {name: "Italiano", file: "it.js?v=3"},
-    es: {name: "Español", file: "es.js?v=3"},
-    de: {name: "Deutsch", file: "de.js?v=2"},
-    pl: {name: "Polski", file: "pl.js?v=2"}
+    "zh-HK": {name: "中文", file: "zh-HK.js?v=4"},
+    fr: {name: "Français", file: "fr.js?v=4"},
+    it: {name: "Italiano", file: "it.js?v=4"},
+    es: {name: "Español", file: "es.js?v=4"},
+    de: {name: "Deutsch", file: "de.js?v=3"},
+    pl: {name: "Polski", file: "pl.js?v=3"}
   };
   const root = document.documentElement, here = document.currentScript.src;
   const store = {
@@ -122,7 +122,8 @@
       if (!parent || parent.closest(skip)) return;
       const text = node.data;
       if (wrote.get(node) !== text) {
-        const made = translate(text);
+        // data-say gives the full meaning of a word that reads differently elsewhere on the site.
+        const made = translate(parent.dataset.say || text);
         if (made && tidy(text) !== tidy(made)) {
           const full = text.match(/^\s*/)[0] + made + text.match(/\s*$/)[0];
           wrote.set(node, full);

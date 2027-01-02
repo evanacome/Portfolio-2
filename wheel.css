@@ -122,6 +122,15 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 #front #front-line {color:var(--ink); max-width:38ch; margin-top:4px}
 #front-study {display:inline-flex; align-items:center}
 #front-open, #front-study {min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
+/* "Scroll", beside the front picture, with a line that keeps running down. */
+#cue {
+  --drum:calc(var(--card-h) * 1.44); position:absolute; right:calc(var(--edge) + var(--drum) + clamp(18px,2.4vw,46px)); bottom:calc(50% - 46px);
+  display:flex; flex-direction:column; align-items:center; gap:12px; font-size:clamp(18px,1.6vw,28px); font-weight:350; letter-spacing:-.025em; line-height:1.2; opacity:0; transition:opacity .6s; pointer-events:none;
+}
+#cue.shown {opacity:1; transition-duration:.9s}
+#cue::after {content:""; width:1px; height:clamp(54px,9svh,92px); background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 45% no-repeat var(--line); animation:run 2.2s cubic-bezier(.6,.02,.3,1) infinite}
+@keyframes run {from {background-position:0 -50%} to {background-position:0 150%}}
+.tall #cue {--drum:calc(var(--card-h) * .6 + 9vw)}
 /* Only for visitors whose device asks for less motion. */
 #motion {display:none; position:fixed; z-index:3; right:var(--edge); bottom:8px; min-height:44px; text-decoration:underline; text-underline-offset:.35em; text-decoration-thickness:1px}
 @media (prefers-reduced-motion:reduce) {#motion {display:block} .open #motion {display:none} .home #motion {bottom:auto; top:calc(var(--bar) + 4px)}}
@@ -198,6 +207,8 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
   #front {right:var(--edge)}
   #front p {max-width:42ch}
   .credits {bottom:16px}
+  #wheel #cue {right:var(--edge); bottom:16px; gap:8px}
+  #cue::after {height:36px}
   #motion {bottom:58px}
   .tall #motion {bottom:8px}
   #pane {left:0; bottom:auto; height:36svh}
@@ -215,3 +226,6 @@ nav a:is(:hover,[aria-current]) {color:var(--ink)}
 @media (max-width:760px) and (max-height:620px) {.credits {display:none} #motion {bottom:4px}}
 @media (max-height:560px) and (min-width:761px) {:root {--bar:58px} .credits {display:none}}
 @media (prefers-reduced-motion:reduce) {html:not(.motion) *, html:not(.motion) ::after {transition:none!important; animation:none!important}}
+/* Short phones keep only the word. The motion button, where it shows, sits below it. */
+@media (max-width:760px) and (max-height:700px) {#wheel #cue {bottom:8px} #cue::after {display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:760px) {#wheel #cue {bottom:106px} .tall #wheel #cue {bottom:56px} #cue::after {display:none}}

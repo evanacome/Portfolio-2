@@ -17,3 +17,4 @@ https://sketchfab.com/3d-models/mini-cooper-s-2baca439d2494e02b99596014b49ebd3
 
 Interactive viewers    Three.js, MIT license
 Sky and surface scans    Poly Haven, CC0
+Lettering on the 3D models    TeX Gyre Heros, GUST Font License

@@ -14,6 +14,10 @@
   font-weight:100 900; font-style:normal; font-display:swap;
 }
 
+/* Labels on the models are in Helvetica: the real one on Apple devices, and everywhere else this free
+   cut of it (TeX Gyre Heros, GUST Font License, shortened and renamed; see credits.txt). */
+@font-face {font-family:"Heros Labels"; src:url("assets/fonts/heros-labels.woff2") format("woff2"); font-display:swap}
+
 /* ---------- The only thing that changes from project to project.
    a the color, k the same color deep enough for text, n its light version for night. */
 html[data-hud=sana-nova] body    {--a:#03808a; --k:#0f3f44; --n:#7fd6d4}
@@ -65,3 +69,14 @@ html[data-hud] body:is(.bluehour,.night,.dark) {
 .hud-bar input[type=range]::-moz-range-track {height:2px; background:color-mix(in srgb,var(--k) 30%,transparent)}
 .hud-bar input[type=range]::-moz-range-thumb {width:14px; height:14px; border:0; border-radius:50%; background:var(--a)}
 .hud-panel {width:264px; padding:10px}
+
+/* Names on a model: floors, rooms and parts (#tags), and the names beside the numbered pins.
+   No box: a soft glow in the page's own paper color lifts the letters off the drawing. */
+html[data-hud] body :is(#tags i,#tags button,.pin span) {
+  --tag:var(--paper,var(--p)); font-family:"Helvetica Neue","Heros Labels",Helvetica,Arial,sans-serif; letter-spacing:0; background:none; box-shadow:none;
+  text-shadow:0 0 1px var(--tag),0 0 1px var(--tag),0 0 1px var(--tag),0 0 2px var(--tag),0 0 2px var(--tag),0 0 3px var(--tag),0 0 3px var(--tag),0 0 5px var(--tag),0 0 5px var(--tag),0 0 8px var(--tag),0 0 8px var(--tag),0 0 12px var(--tag);
+}
+/* Over a realistic scene, day or night: white with a dark glow, like the title. */
+html[data-hud] body :is(#none i,.pin span) {--tag:#0d1512; color:#fff}
+html[data-hud] body #tags i {color:var(--text)}
+html[data-hud] body #tags b {font-weight:400}

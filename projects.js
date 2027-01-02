@@ -81,11 +81,12 @@ const projects = [
   }
 ];
 
-// Projects with a scrolling page but no 3D model. Mercato Trigario also has a book. Those with a "text" are on the Projects wheel.
+// Projects with a scrolling page but no walkthrough. Mercato Trigario also has a book and a 3D model. Those with a "text" are on the Projects wheel.
 const pageProjects = [
   {
     slug: "mercato-trigario", title: "Mercato Trigario", type: "Market hall and garden",
     context: "Rome, Italy · 2026", book: true, // Lists its project book on the wheel.
+    model: "drawn-1", // Version of its 3D model, in mercato-trigario/.
     text: "Racehorses once trained by this stretch of the Tiber. Eight brick roofs now rise and fall over market stalls, with gardens between. One open road runs through them, from the bridge to Via Giulia."
   },
   {
@@ -106,7 +107,7 @@ const pageProjects = [
     links: [["#computation", "Interactive model"]]}
 ];
 
-const hasModel = project => projects.includes(project);
+const hasModel = project => projects.includes(project) || !!project.model;
 
 function asset(project, index = 0, variant = "") {
   const plate = project.galleryPlates?.[index];
@@ -141,7 +142,7 @@ const modelVersions = {
   catasta: "daylight-52", paramorphic: "daylight-51", "water-cherry": "daylight-51"
 };
 function modelLink(project) {
-  const version = modelVersions[project.slug];
+  const version = modelVersions[project.slug] || project.model;
   return version ? project.slug + "/index.html?v=" + version :
     "model.html?work=" + encodeURIComponent(project.slug);
 }

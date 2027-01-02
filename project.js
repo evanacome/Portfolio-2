@@ -6,7 +6,7 @@ const el = id => document.getElementById(id);
 function renderProject() {
   document.title = project.title + " | Evan Acome";
   const onWheel = wheelOrder.includes(slug), following = wheelOrder[(wheelOrder.indexOf(slug) + 1) % wheelOrder.length];
-  const next = hasModel(project) ? projects[(projects.indexOf(project) + 1) % projects.length] : projects.concat(pageProjects).find(p => p.slug === following);
+  const next = projects.includes(project) ? projects[(projects.indexOf(project) + 1) % projects.length] : projects.concat(pageProjects).find(p => p.slug === following);
   const params=new URLSearchParams(location.search);
   const bar=document.querySelector(".project-bar"),room=el("model-room");
   bar.hidden=false;
